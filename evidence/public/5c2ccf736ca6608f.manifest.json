@@ -1,0 +1,26 @@
+{
+  "manifest": {
+    "network": null,
+    "keys": {
+      "search": "8eb070f3b9ea7893188b47e61c513dec66e98bca0a1c8975fb0d871d9e4afad7",
+      "basic": "3979bae5ed38eb9d230354252307972b21bc6e7a6e03ea39b20fd4f9a42430b1",
+      "constant": "f5dc3340ceb69a81bd9aca7968c4c6327d383c83456c58ee777556877ec720ec"
+    },
+    "validator": "25c857e99c102e5aac61bc0a357690aa920bd4d0c916e1e0d431070ec0e97092",
+    "rules": {
+      "version": "pressure-1",
+      "cases": 8,
+      "train": 12,
+      "test": 32,
+      "noise_bp": 50,
+      "tolerance_bp": 500,
+      "similarity_bp": 50,
+      "free_tokens": 10,
+      "penalty_bp": 50
+    },
+    "training_hash": "2b1a8037590a03b402aac57fe82169fef0c59b23a438237e1116672161f2dc76",
+    "secret_hash": "120ada51ca10c9cc68054bf183823d9b00db1d89542a9c772a4a3c63c37bb6d9"
+  },
+  "commit": "5c2ccf736ca6608f290965cf7b61cc07fcf89eec5233a7631c696f38812d7f21",
+  "precommit": "1c6d032d0bd432a56e1aab8f5b2ba20ed0ec69d02df50b4be4bafec0a11bff033323bc0f82a09a2043b79954292fb97807ba9365121845b7b82cf7df41d99500"
+}
