@@ -9,3 +9,4 @@ pressure-*.json
 !evidence/pressure-local.json
 !evidence/registered/pressure-1ecb631f04eb7c4b.*.json
 cycles/
+private-pilot/

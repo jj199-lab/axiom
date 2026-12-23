@@ -75,7 +75,7 @@ def cpu():
     usage=[resource.getrusage(who) for who in (resource.RUSAGE_SELF,resource.RUSAGE_CHILDREN)]
     return sum(u.ru_utime+u.ru_stime for u in usage)
 
-def cycle(root,peers,local=False,dry_run=False,publish_dir=None,public_url=None):
+def cycle(root,peers,local=False,dry_run=False,publish_dir=None,public_url=None,minimum=0):
     start,work=time.monotonic(),cpu()
     stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     folder=root/stamp
@@ -93,12 +93,14 @@ def cycle(root,peers,local=False,dry_run=False,publish_dir=None,public_url=None)
             require(not peers and not dry_run,'Local mode has no peer or weight flags')
             with contest.services() as ports:r=contest.run(ports,announce=record)
         else:
-            r=contest.registered(peers,record)
+            r=contest.registered(peers,record,minimum)
         path=record('report',r)
         log.update(commit=r['commit'],report=path.name,board=r['results']['board'])
         bundle(path,r['commit'])
         if not local:
-            contest.verify_chain(r)
+            owners=contest.verify_chain(r,minimum)
+            log["external_coldkeys"]=owners
+            print("Distinct peer coldkeys outside owner",owners)
             log['historical_check']=True
             state,g=monitor760.observe()
             store(folder/'snapshot.json',state)
@@ -135,11 +137,13 @@ def main():
     parser.add_argument('--preview',action='store_true')
     parser.add_argument('--publish-dir',type=Path)
     parser.add_argument('--public-url')
+    parser.add_argument('--min-independent',type=int,default=0,help='Require distinct non-owner peer coldkeys')
     args=parser.parse_args()
+    require(0<=args.min_independent<=9 and (not args.min_independent or args.registered or args.verify_chain),'Peer threshold requires registered mode or historical verification')
     if args.verify or args.verify_chain:
         r=bundle(args.verify or args.verify_chain,args.expect)
         if args.verify_chain:
-            contest.verify_chain(r)
+            print('Distinct peer coldkeys outside owner',contest.verify_chain(r,args.min_independent))
             print('Historical roster and both finalized hashes matched')
         print('Three stages verified',r['commit'],json.dumps(r['results']['board'],indent=2))
         return
@@ -147,6 +151,6 @@ def main():
     require(bool(args.publish_dir)==bool(args.public_url),'Supply both publication options')
     for i in range(args.cycles):
         if i:time.sleep(args.interval)
-        cycle(contest.ROOT/'cycles',args.peer_port,args.local,args.preview,args.publish_dir,args.public_url)
+        cycle(contest.ROOT/'cycles',args.peer_port,args.local,args.preview,args.publish_dir,args.public_url,args.min_independent)
 
 if __name__=='__main__':main()

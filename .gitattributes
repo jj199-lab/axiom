@@ -4,3 +4,4 @@ pipeline.csv -text
 yacht_hydrodynamics.data -text
 evidence/field-*.json -text
 evidence/registered/*.json -text
+evidence/public/*.json -text

@@ -1,8 +1,36 @@
-# AXIOM 1.3 · A read-only validator for engineering models
+# AXIOM 1.4 · A read-only validator for engineering models
 
 Bittensor testnet · Subnet 760 · Build a Subnet
 
 AXIOM evaluates pressure-drop equations for extrapolation to higher flows. This release runs bounded competitions, records costs, checks registered identities and converts scores to a proposed weight vector. Scheduled runs cannot sign a weight transaction. The existing on-chain weight predates the pressure trial.
+
+## Replay a public commitment
+
+Run `python witness.py` after setup to check all three signed files and recompute the scores offline. In a full Git clone of main, `python witness.py --history` also checks the pinned commits, their order and the staged file contents. A ZIP lacks Git history.
+
+1. The [manifest](https://github.com/jj199-lab/axiom/commit/f0e9f561d43b4175768203ee602935d3d381f21f) was read back from GitHub before dispatch.
+2. The [sealed replies](https://github.com/jj199-lab/axiom/commit/96da4b0919b304b651ca14556dcc40a888586eb1) were read back before the validator asked for openings.
+3. The [report](evidence/public/5c2ccf736ca6608f.report.json) reveals the simulation seed. Search qualified on 8 of 8 simulated beds with 0.990511 credit. Basic and constant earned zero.
+
+This demonstration used temporary local keys. The operator paused for each GitHub publication. Regular runs do not push to GitHub. Git history lets reviewers inspect the order of recorded snapshots. The publisher controls the repository, so history alone cannot establish wall-clock timing, rule out earlier private runs or prove independent operation. This run sent no weight transaction.
+
+## Join an external trial
+
+Use the [miner intake form](https://github.com/jj199-lab/axiom/issues/new?template=miner.md) to coordinate before registering. For an already registered testnet miner, run the service described below with your own wallet. After arranging a private tunnel, the validator can run
+
+```bash
+python operator760.py --registered --peer-port 8872 --min-independent 1
+```
+
+Repeat --peer-port for other active peers. To audit the historical roster, use `python operator760.py --verify-chain FILE --min-independent 1` with the report path. This requires at least one distinct peer coldkey outside the subnet owner's wallet. Multiple UIDs under one coldkey count once. A separate wallet cannot establish a separate human operator. The archived registered round has zero external owners and should fail this threshold.
+
+## Try the pipeline pilot
+
+Run `python pilot.py` for the [public six-point example](https://doi.org/10.3390/mca25030056) or `python pilot.py private-pilot/run.csv` locally for one fixed pipeline. Supply a CSV with headers `Re,K` and at least six distinct positive Reynolds numbers with positive measured total loss coefficients. Both quantities are dimensionless. Keep private data outside the repository or in the ignored private-pilot directory.
+
+The highest third of distinct Reynolds numbers, rounded up, stays together for evaluation. Repeat measurements share a split and each row contributes equally. The existing reciprocal fit must beat both linear and power-law mean absolute percentage errors and stay within 5% on every held-out row. Credit loses 0.5% per expression token beyond ten. Invalid predictions stop the comparison. No missing values are filled. Public data is available to miners, so this tests the pipeline and cannot prove discovery. This screening exercise has no weight effect. Engineering approval requires separate review.
+
+**Pilot question.** Can a process engineer check a proposed correlation against two baselines in under 15 minutes? Ask three engineers to run the comparison privately, record time and compare with their current workflow. Seek two completed reviews and one request to repeat on another dataset before proposing a paid trial. These are targets. Customer demand remains unverified. [Share non-sensitive feedback](https://github.com/jj199-lab/axiom/issues/new?template=pilot.md).
 
 ## Verify a real registered round without a wallet
 

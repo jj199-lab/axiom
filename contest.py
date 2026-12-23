@@ -119,7 +119,14 @@ def complete_roster(g,addresses):
     require(set(ids.values())=={i for i,a in enumerate(g['active']) if a},'Missing active UID. Connect all active peers.')
     return ids
 
-def verify_chain(r):
+def external_owners(g, ids, minimum):
+    owners = {g['coldkeys'][uid] for role, uid in ids.items() if role.startswith('peer_')}
+    owners.discard(g['owner_coldkey'])
+    require(all(isinstance(k,str) and k.strip() for k in owners),'Missing peer owner')
+    require(0 <= minimum <= len(owners),'Insufficient distinct non-owner coldkeys')
+    return len(owners)
+
+def verify_chain(r, minimum=0):
     import subnet760 as s
     verify(r)
     n=r['manifest']['network']
@@ -128,7 +135,9 @@ def verify_chain(r):
     require(h==n['hash'] and complete_roster(g,n['addresses'])==n['uids'],'Historical roster mismatch')
     require(asyncio.run(s.target_hash(n['target']))==r['target_hash'],'Target block mismatch')
 
-def registered(peers,announce):
+    return external_owners(g,n['uids'],minimum)
+
+def registered(peers,announce,minimum=0):
     import subnet760 as s
     require(len(peers)<=9 and all(1024<=p<=65535 for p in peers),'Invalid peer ports')
     addresses={k:s.Wallet(name='axiom',hotkey=k).hotkey.ss58_address for k in s.ROLES}
@@ -138,6 +147,7 @@ def registered(peers,announce):
         g,h=asyncio.run(s.snapshot())
         n=dict(netuid=760,block=g['block'],hash=h,target=g['block']+3,addresses=addresses,
                sessions=proofs,uids=complete_roster(g,addresses))
+        external_owners(g,n['uids'],minimum)
         async def wait():
             return await asyncio.wait_for(s.target_hash(n['target'],True),150)
         return run(ports,n,validator,announce,lambda:asyncio.run(wait()))
