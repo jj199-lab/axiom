@@ -31,7 +31,8 @@ class Handler(BaseHTTPRequestHandler):
             import contest
             try:
                 if self.path=='/pressure-saved':
-                    paths=sorted(ROOT.glob('pressure-*.report.json'),key=lambda p:p.stat().st_mtime,reverse=True)
+                    files=list(ROOT.glob('pressure-*.report.json'))+list(ROOT.glob('cycles/*/*.report.json'))
+                    paths=sorted(files,key=lambda p:p.stat().st_mtime,reverse=True)
                     data=next(r for r in map(contest.file_json,paths) if r['manifest']['network'] is not None)
                 else:data=self.server.pressure
                 contest.verify(data)
@@ -51,6 +52,20 @@ class Handler(BaseHTTPRequestHandler):
                 else:self.send(json.dumps(data,indent=2).encode(),'application/json')
             except StopIteration:self.send_error(404)
             except Exception:self.send_error(422)
+        elif self.path=='/registered-evidence':
+            from operator760 import bundle
+            try:
+                data=bundle(ROOT/'evidence/registered/pressure-1ecb631f04eb7c4b.report.json')
+                self.send(json.dumps(data,indent=2).encode(),'application/json')
+            except Exception:self.send_error(422)
+        elif self.path=='/cycles':
+            rows=[]
+            for path in sorted(ROOT.glob('cycles/*/cycle.json'),reverse=True)[:10]:
+                try:
+                    item=json.loads(path.read_text())
+                    rows.append({k:item.get(k) for k in ('utc','mode','status','cpu_seconds','wall_seconds','submitted')})
+                except (OSError,ValueError):continue
+            self.send(json.dumps(rows).encode(),'application/json')
         elif self.path=='/snapshot':
             self.send((ROOT/'subnet760-snapshot.json').read_bytes(),'application/json')
         elif self.path=='/experiment':
@@ -123,6 +138,6 @@ if __name__=='__main__':
         server.field=field_round(ports)
         server.history=json.loads(HISTORY.read_text()) if HISTORY.exists() else []
         record(server)
-        print('AXIOM 1.2 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
+        print('AXIOM 1.3 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass

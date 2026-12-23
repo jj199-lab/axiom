@@ -1,0 +1,59 @@
+{
+  "network": "test",
+  "netuid": 760,
+  "block": 8724015,
+  "block_hash": "0x36d83460adb1d90b21f742e4b91ab25e91687adbc866c3155c405703c264ccf3",
+  "validator_uid": 0,
+  "peers": [
+    {
+      "uid": 0,
+      "hotkey": "5CfXJsNAaNxo5k1mAFYV5kqsGF9FTrvAzbgStsHWvTqozebq",
+      "active": true,
+      "permit": true,
+      "owner_controlled": true,
+      "advertised": false
+    },
+    {
+      "uid": 1,
+      "hotkey": "5FpyjxhZNWzR1RavG2pr21eitEKzBX5g58Gm9wZde6hBZTZ8",
+      "active": true,
+      "permit": false,
+      "owner_controlled": true,
+      "advertised": false
+    },
+    {
+      "uid": 2,
+      "hotkey": "5HpGCK2wV2YNsx5bqEoRycLUv5MVAefMcPopf1tMD8JToQ9H",
+      "active": true,
+      "permit": false,
+      "owner_controlled": true,
+      "advertised": false
+    },
+    {
+      "uid": 3,
+      "hotkey": "5E7tCr5eD3ixmq1iietgBs1W4rr7vYUy8iap1RG9uA4ustV9",
+      "active": true,
+      "permit": false,
+      "owner_controlled": true,
+      "advertised": false
+    }
+  ],
+  "pending": [],
+  "last_update": 8722173,
+  "weights": {
+    "1": 1.0
+  },
+  "rate_limit": 100,
+  "commit_reveal": true,
+  "transaction": {
+    "block_hash": "0x18a2ff423cf238dfde0acf8bc74ce88c1ff74fb947f1a393a9b4c38cd42f1f3b",
+    "extrinsic_hash": "0x425e452183592ade6d8d51ec8ac870cdc6ce95e616ef138e09c5ba81366c91a6",
+    "signer": "5CfXJsNAaNxo5k1mAFYV5kqsGF9FTrvAzbgStsHWvTqozebq",
+    "operation": "commit_timelocked_mechanism_weights",
+    "reveal_round": 35069791,
+    "success": true,
+    "actual_fee_rao": 0,
+    "id": "8722173-0006",
+    "still_pending": false
+  }
+}

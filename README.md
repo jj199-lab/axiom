@@ -1,6 +1,54 @@
-# AXIOM 1.2 · Can a pressure model predict the next flow rate?
+# AXIOM 1.3 · A read-only validator for engineering models
 
 Bittensor testnet · Subnet 760 · Build a Subnet
+
+AXIOM evaluates pressure-drop equations for extrapolation to higher flows. This release runs bounded competitions, records costs, checks registered identities and converts scores to a proposed weight vector. Scheduled runs cannot sign a weight transaction. The existing on-chain weight predates the pressure trial.
+
+## Verify a real registered round without a wallet
+
+After the Python 3.12 setup below, use these commands from the repository root. The first three checks work offline. The last needs a Bittensor testnet node with historical state.
+
+```bash
+sha256sum -c evidence/SHA256SUMS
+python operator760.py --verify evidence/registered/pressure-1ecb631f04eb7c4b.report.json
+python evidence/check_pressure.py
+python operator760.py --verify-chain evidence/registered/pressure-1ecb631f04eb7c4b.report.json --expect 1ecb631f04eb7c4b9d052ae3551a4bce63a24f7c035d910d3c0fc372f764d96c
+```
+
+[Manifest](evidence/registered/pressure-1ecb631f04eb7c4b.manifest.json) · [Sealed commitments](evidence/registered/pressure-1ecb631f04eb7c4b.sealed.json) · [Signed report](evidence/registered/pressure-1ecb631f04eb7c4b.report.json) · [Original v1.2 runner](https://github.com/jj199-lab/axiom/commit/fa8476600d791a68abbeadd0300c92a7a49f427d)
+
+All three registered reference miners responded. The pressure fit qualified on 8/8 simulated beds and received 99.1648% mean credit. Basic and constant qualified on none. This corresponds to a simulated 100% share for UID 1. The registered roster and validator permit were checked at 8,723,995 and the holdout used the finalized hash at 8,723,998. All four hotkeys share an owner. The round demonstrates parameter recovery using a known equation family. Publishing these files after the round cannot prove advance publication. The Python cross-check independently recalculates 768 predictions, baselines and credits using the standard library. Use the main verifier for signatures and share calculations.
+
+## Validator operations
+
+```bash
+python monitor760.py
+python monitor760.py --tx 8722173-0006
+python operator760.py --local --cycles 2 --interval 5
+python operator760.py --registered --preview
+```
+
+The first two commands are public reads. The [recorded transaction observation](evidence/testnet-8722173-0006.json) confirms a successful testnet mechanism-0 commitment by the validator, its fee and a later weight row. The observation checks pending status by commit block and reveal round. The encrypted call and later row cannot identify which off-chain score report produced the transaction. No pressure round is attributed to that transaction.
+
+The third command runs wallet-free local tests. The fourth requires configured hotkeys and performs one registered round with a btcli dry run. Omit --preview to log a proposal without invoking btcli. Set --cycles from 1 to 100 and --interval to the positive number of seconds to wait after each run. Defaults are one cycle and 120 seconds. Exceptions stop the loop. Each cycle starts new miner sessions. Keep the process running for scheduled tests.
+
+Cycle folders under cycles/ include the three signed stages, a finalized observation for registered rounds, a proposal when eligible, and cycle.json with elapsed time and CPU seconds including terminated children. Costs exclude hosting, remote peers, electricity and idle capacity. No transaction fee is incurred by this runner. The dashboard reads the last ten cycle logs and can load saved registered reports. **Inspect block 8,723,995** opens the archived trial.
+
+A preview requires all three stages to match, all replies, both historical hashes, a matching current active roster, a permit, a complete allocation, a report no older than one tempo after the target block, no pending owner commitment, an elapsed rate limit and compatible chain weight constraints. It fails closed when positive shares would require clipping. The one-tempo window is a local freshness rule. Repeated dry runs have no effect on the chain.
+
+### Optional public readback
+
+If you already operate a static HTTPS directory, provide both --publish-dir and --public-url pointing at the same directory. Only the signed manifest and sealed commitment record are copied there. These expose public addresses, session keys and signatures. Each file must be retrievable unchanged via HTTPS before the next stage. Files are created exclusively and a failed readback stops the round. Ensure the directory serves new files promptly. The three-block deadline still applies. Publication is disabled by default. Readback demonstrates availability to the validator only. For independent timing evidence have an outside observer retain the records as they appear.
+
+### Independent operator onboarding
+
+The monitor lists active on-chain hotkeys, shared ownership, permits and whether an endpoint is advertised. No automatic outbound connection is made. An independently registered miner can run the following under its own wallet and provide an authenticated private tunnel to the validator.
+
+```bash
+python subnet760.py --serve-role formula --wallet mywallet --hotkey myminer --port 8872
+```
+
+On the validator, forward the miner service to localhost port 8872 and add --peer-port 8872 to the registered operator command. Repeat with a distinct port for each peer. A peer must be active and sign its own session binding. Up to nine additional peers are supported. Never send key files or passwords. Missing peers block the registered cycle.
 
 AXIOM screens equations for process engineers who want to know how a model behaves beyond its calibration range. The pressure competition uses fresh **simulated** data. The historical experimental benchmark uses public measurements. Neither mode pays rewards.
 
