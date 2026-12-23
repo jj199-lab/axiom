@@ -5,3 +5,5 @@ __pycache__/
 .env
 field-*.json
 !evidence/field-2dcb17c205553869.json
+pressure-*.json
+!evidence/pressure-local.json

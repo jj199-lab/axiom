@@ -27,6 +27,17 @@ class Handler(BaseHTTPRequestHandler):
         self.send(json.dumps(data).encode(),'application/json')
     def do_GET(self):
         if self.path=='/': self.send((ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
+        elif self.path in ('/pressure','/pressure-saved'):
+            import contest
+            try:
+                if self.path=='/pressure-saved':
+                    paths=sorted(ROOT.glob('pressure-*.report.json'),key=lambda p:p.stat().st_mtime,reverse=True)
+                    data=next(r for r in map(contest.file_json,paths) if r['manifest']['network'] is not None)
+                else:data=self.server.pressure
+                contest.verify(data)
+                self.send(json.dumps(data,indent=2).encode(),'application/json')
+            except StopIteration:self.send_error(404)
+            except Exception:self.send_error(422)
         elif self.path in ('/field','/saved','/field.html','/saved.html'):
             from fieldlab import read
             from fieldreport import html
@@ -57,8 +68,12 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path=='/round': self.send_round(self.server.last,self.server.history)
         else: self.send_error(404)
     def do_POST(self):
-        if self.path not in ('/round','/testnet','/status','/field','/live') or self.headers.get('X-Axiom')!='local': return self.send_error(403)
+        if self.path not in ('/round','/testnet','/status','/field','/live','/pressure') or self.headers.get('X-Axiom')!='local': return self.send_error(403)
         try:
+            if self.path=='/pressure':
+                import contest
+                self.server.pressure=contest.run(self.server.ports)
+                return self.do_GET()
             if self.path=='/field':
                 self.server.field=field_round(self.server.ports)
                 return self.do_GET()
@@ -102,10 +117,12 @@ if __name__=='__main__':
             import asyncio,wire,proof
             info=asyncio.run(wire.request(opts.guest_port,'identity',{}))
             ports['peer_0']=proof.Endpoint(opts.guest_port,info['key'])
+        import contest
         server.ports=ports
+        server.pressure=contest.run(ports)
         server.field=field_round(ports)
         server.history=json.loads(HISTORY.read_text()) if HISTORY.exists() else []
         record(server)
-        print('AXIOM 1.1 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
+        print('AXIOM 1.2 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass

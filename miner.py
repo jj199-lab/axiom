@@ -50,7 +50,10 @@ class Miner(BaseHTTPRequestHandler):
             return s.pending.pop(challenge)
         if self.path!='/commit' or challenge in s.pending:raise ValueError()
         tasks=body['tasks']
-        if type(tasks)==list and len(tasks)==23:
+        if type(tasks)==list and len(tasks)==8 and isinstance(tasks[0],dict) and tasks[0].get('kind')=='pressure-1':
+            from pressure import solve
+            answers=[solve(t,s.policy) for t in tasks]
+        elif type(tasks)==list and len(tasks)==23:
             from fieldlab import answers as field_answers
             answers=field_answers(tasks,s.policy)
         else:
@@ -66,7 +69,6 @@ class Miner(BaseHTTPRequestHandler):
         salt=secrets.token_hex(16)
         h=digest([challenge,s.pub,salt,answers])
         if len(s.pending)>=16:s.pending.pop(next(iter(s.pending)))
-        if len(s.pending)>=32:s.pending.pop(next(iter(s.pending)))
         s.pending[challenge]=[answers,salt,s.key.sign(payload(challenge,tasks,answers)).hex()]
         return dict(hash=h,sig=s.key.sign(payload(challenge+'/commit',tasks,h)).hex())
     def do_POST(self):

@@ -1,10 +1,62 @@
-# AXIOM 1.1 · Can a formula predict the next case?
+# AXIOM 1.2 · Can a pressure model predict the next flow rate?
 
 Bittensor testnet · Subnet 760 · Build a Subnet
 
-AXIOM compares equations against measured engineering data and synthetic challenges. The two modes have separate evidence, scores and verification commands.
+AXIOM screens equations for process engineers who want to know how a model behaves beyond its calibration range. The pressure competition uses fresh **simulated** data. The historical experimental benchmark uses public measurements. Neither mode pays rewards.
 
-## Reproduce the registered trial
+## Run a fresh pressure competition
+
+Use Linux or WSL with Python 3.12. No earlier release or wallet is needed for local runs.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -q
+python contest.py --verify evidence/pressure-local.json
+python contest.py
+python demo.py
+```
+
+Open http://127.0.0.1:8772. Select a bed and compare errors and model groups. **Run fresh round** regenerates both calibration observations and held-out cases. **Export signed JSON** preserves the original report. The dashboard signs local rounds in memory. Use the CLI to retain pre-reveal files.
+
+For a registered trial only, use the machine with the axiom hotkeys. No transactions are submitted.
+
+```bash
+python contest.py --registered
+python contest.py --verify-chain FILE --expect DIGEST
+```
+
+Replace FILE with the printed .report.json filename and DIGEST with the full manifest digest retained before answers were collected. The validator uses registered loopback workers. Add --peer-port PORT for each additional operator through a private tunnel as described below. Every active UID must be represented, with a maximum of nine additional peers. Missing identities stop the round. Missing responses make the entire budget unallocated and the CLI exits with an incomplete status. A registered trial requires the original owner, permit, a live RPC and all active miners to support this protocol. Select **Load registered round** to inspect a saved pressure report. The dashboard verifies embedded signatures only.
+
+## What the simulation tests
+
+Eight dimensionless packed-bed pressure curves follow y = αx + βx². Here x is normalized flow velocity and y is normalized pressure drop. The coefficients summarize viscous and inertial losses. Both vary from 0.2 to 2.4 in steps of 0.001. Each bed has 12 stratified training points at x = 0.260–0.499 and 32 higher-flow tests at x = 0.550–1.189. Observations have uniform multiplicative noise of up to ±0.5%. This is an illustrative simulator with no claim of experimental calibration.
+
+Miners receive noisy input and output pairs with no parameter values. The pressure reference knows the equation family and regresses y/x against x. Basic uses a straight line and Constant uses the training mean. The expression language remains fixed at 25 postfix tokens with a as the single input. This checks coefficient recovery under a known law. No new formula search was added.
+
+## Commitments and verification
+
+1. A fresh secret determines training samples. Before dispatch, the validator signs a manifest binding the secret digest, public cases digest, rules, sessions and any testnet anchor. The CLI writes a .manifest.json file.
+2. Each miner signs a salted answer commitment bound to its assigned name, key and round. The validator collects commitments or timeouts from all slots and signs a .sealed.json record before requesting answers.
+3. A registered run waits for the finalized hash three blocks beyond the anchor. It stops if that block was already finalized at the post-response check. Local runs use a secret-derived seed. The signed final report reveals the secret, commitments and replies.
+4. The verifier regenerates every input and score. The chain check additionally compares the historical active roster, validator permit and both hashes. The optional --expect check pins the manifest to a previously retained digest.
+
+The files alone do not prove when anything was published. There is no external timestamp service. A validator can share information, discard rounds or withhold a reply to prevent allocation. Reference keys share one operator. Historical v1.1 evidence below does not demonstrate a live v1.2 run.
+
+## Scoring and copy controls
+
+Models must be positive and finite throughout. Every test error must stay within 5%, and mean absolute percentage error E as a fraction must beat the training-only linear and log-log power fits by more than 1e-12. Credit is (1 − E) × (1 − 0.005 × max(0, tokens − 10)). Failed cases earn zero.
+
+Per bed, process qualified entries by descending credit and name for ties. Assign a model to the first group whose leader is within 0.5% at every held-out prediction, using the larger prediction as denominator. Compare directly to the leader to limit chaining. Group budgets are proportional to squared leader credit. Members split the budget in proportion to their squared credits. Average shares over eight beds, leaving empty beds unallocated. Identical copies cannot increase the combined budget of an unchanged group. Copies can dilute another member, independent models can coincide, and larger variations can form separate groups. This is not Sybil resistance.
+
+## Reproducible stress study
+
+Run `python pressure_study.py` and compare [the recorded counts](pressure_study.json). The 30 fixed-seed rounds are offline scoring fixtures. They do not represent live network sessions. All 240 known-law fits passed. Reusing the previous round's fitted equations passed 6/240 cases. The old public pipeline expression, straight line and constant each passed 0/240. A 0.1% prediction perturbation qualified and grouped with its source on 240/240. These results cover these policies only. A stale equation is distinct from a replayed signature, which fails round verification.
+
+[Local signed example](evidence/pressure-local.json) · [Simulation](pressure.py) · [Round protocol](contest.py) · [Regression tests](test_contest.py)
+
+## Reproduce the registered v1.1 public-data trial
 
 [Read the numerical audit and its limits](evidence/REVIEW.md) · [Standalone cross-check](evidence/crosscheck.py)
 

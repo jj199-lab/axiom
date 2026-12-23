@@ -1,0 +1,13 @@
+{
+  "rounds": 30,
+  "cases": 240,
+  "qualified": {
+    "fit": 240,
+    "stale": 6,
+    "public": 0,
+    "basic": 0,
+    "constant": 0,
+    "near": 240
+  },
+  "coqualified_and_grouped": 240
+}

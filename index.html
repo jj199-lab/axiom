@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#0a151b;color:#eff7f6;font:15px/1.5 system-ui,sans-serif;--mint:#74efbc;--sub:#9bb4bd;--line:#294049}main{max-width:1200px;margin:auto;padding:24px 4vw 60px}header,.row,.pair,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid var(--line)}.brand{letter-spacing:4px;font-size:19px;font-weight:750}.brand svg{vertical-align:middle;margin-right:10px}small,.mono,code{font:13px/1.6 monospace;color:var(--sub)}small{letter-spacing:1.3px;font-size:11px;text-transform:uppercase}.status{border:1px solid #326451;border-radius:30px;padding:6px 14px;color:var(--mint)}h1{font-size:clamp(32px,4vw,52px);letter-spacing:-2px;line-height:1.15;margin:10px 0}p{color:var(--sub);margin:5px 0 14px}h2{font-size:20px;letter-spacing:-.5px;margin:0 0 12px}.intro{margin:32px 0 22px}button,select{cursor:pointer;background:#15272f;color:inherit;border:1px solid #38525b;border-radius:9px;font:inherit;padding:11px 15px}button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.6}#start{color:#09221e;background:var(--mint);font-weight:700}.cards,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px;margin:14px 0 24px}article,section{border:1px solid var(--line);border-radius:15px;background:#101f27;padding:20px;min-width:0}article b{font-size:17px}strong{font-size:34px;letter-spacing:-1px}meter{display:none}.bar{height:6px;background:#293b45;border-radius:8px;margin:8px 0 15px;overflow:hidden}.bar div{height:100%;background:var(--mint)}.grid{grid-template-columns:1.18fr 1fr}.cell{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1.7fr repeat(var(--count,3),minmax(0,1fr));gap:6px;align-items:center;font-size:13px}.cell span{text-align:center}.cell button{border:0;padding:8px 2px;color:#9ceac5;background:#173b34;font:13px monospace}.cell button.bad{color:#fbb796;background:#382e2c}.cell button.current{outline:2px solid white}.box{padding:14px;background:#0a171e;border-radius:10px;margin:14px 0;overflow-wrap:anywhere}code{color:var(--mint);font-size:16px}.sub{color:var(--sub)}.accent{color:var(--mint)}.bad{color:#ffb498}.pair{margin:9px 0}select{max-width:100%;padding:7px;font-size:13px}footer{color:var(--sub);font-size:13px}#error{color:#ffb498}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}article,section{padding:14px}.intro{margin-top:20px}.tools{gap:8px}.cell{font-size:12px}main{padding:16px}.brand{font-size:16px}}
 #seed{overflow-wrap:anywhere;min-width:0}</style>
-<main><header><div class=brand><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="#74efbc" stroke-width="3"><path d="M2 27L16 3L30 27H18L13 18M6 20H12"/></svg>AXIOM</div><small>Validator lab &nbsp; / &nbsp; 1.1</small><small class=status id=status>Connecting</small></header>
+<main><header><div class=brand><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="#74efbc" stroke-width="3"><path d="M2 27L16 3L30 27H18L13 18M6 20H12"/></svg>AXIOM</div><small>Validator lab &nbsp; / &nbsp; 1.2</small><small class=status id=status>Connecting</small></header>
 <style>
 #field{margin-top:25px}#field h1{font-size:clamp(30px,4vw,52px);letter-spacing:-1.5px}
 #field a{color:var(--mint)}#field .row{flex-wrap:wrap;gap:12px}
@@ -20,6 +20,70 @@
 </style>
 <div id=field>
 <div class=row id=chainbar><small id=ledger>Loading saved subnet 760 snapshot…</small><button id=live>Refresh testnet weights</button></div>
+<style>
+#pressure{border-top:1px solid var(--line);padding:26px 0;margin-bottom:22px;border-bottom:1px solid var(--line)}
+#pressure .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:20px 0}
+#pressure article{padding:18px}
+#pressure strong{font-size:26px;display:block;margin:6px 0}
+#pressure code{overflow-wrap:anywhere}
+#pressure .track{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
+#pressure .track button{flex:1;min-width:62px}
+#pressure button[aria-pressed=true],#fresh{background:var(--mint);color:#08221e}
+#pressure .muted{color:var(--sub)}
+</style>
+<div id=pressure>
+<small class=accent>Pressure challenge &nbsp; / &nbsp; Simulated physics</small>
+<h1>Predict pressure loss at higher flows</h1>
+<p>Eight simulated packed beds. Each miner sees 12 noisy samples per bed. The validator checks its equation at 32 faster flows. Similar predictions share one group budget.</p>
+<div class=row><div class=tools><button id=fresh>Run fresh round</button><button id=loadPressure>Load registered round</button></div><a id=pressureDownload download="pressure-report.json">Export signed JSON</a></div>
+<p id=pStatus aria-live=polite></p>
+<div id=metrics class=metrics></div>
+<section><div class=row><h2>Inspect a simulated bed</h2><small>Test error · Lower is better</small></div>
+<div class=track id=beds></div>
+<p id=coeffs></p>
+<div class=scroll><table id=scores></table></div>
+<p id=reason></p>
+<details><summary>Round evidence</summary><p>Manifest digest</p><code id=phash></code><p id=phase></p>
+<p>Files can verify internal consistency. Only an independently retained commitment can corroborate what was announced earlier. A local timestamp cannot prove publication.</p></details>
+</section>
+<p class=muted>Each share is simulated. No weight transaction. The reference fitter knows the two-term pressure law. The tests measure coefficient recovery under noise.</p>
+</div>
+<script>
+(()=>{
+const id=k=>document.getElementById(k),pct=n=>n==null?'—':(100*n).toFixed(2)+'%',name=k=>({search:'Pressure fit',basic:'Linear fit',constant:'Constant'})[k]||k
+let r,link
+function show(i){
+ const c=r.results.cases[i]
+ id('beds').innerHTML=r.results.cases.map((_,j)=>'<button aria-pressed="'+(j===i)+'" data-bed="'+j+'">Bed '+(j+1)+'</button>').join('')
+ id('coeffs').textContent='Linear baseline '+pct(c.baselines.linear)+' · Power law '+pct(c.baselines.power)+' · Qualifying groups '+c.groups
+ id('scores').innerHTML='<tr><th>Miner<th>Mean error<th>Worst error<th>Decision<th>Group lead<th>Bed share</tr>'+Object.entries(c.miners).map(([k,v])=>'<tr><td>'+name(k)+'<td>'+pct(v.mape)+'<td>'+pct(v.worst)+'<td>'+v.reason+'<td>'+(v.group?name(v.group):'—')+'<td>'+pct(v.share)+'</tr>').join('')
+ id('reason').textContent='To qualify, beat both baseline means and stay within 5% at every test point. Models within 0.5% of the group lead at every test point share its budget.'
+}
+async function run(mode){
+ id('fresh').disabled=id('loadPressure').disabled=true
+ try{
+ const res=await fetch(mode==='registered'?'/pressure-saved':'/pressure',mode==='new'?{method:'POST',headers:{'X-Axiom':'local'}}:{})
+ if(!res.ok)throw Error()
+ const raw=await res.text()
+ r=JSON.parse(raw)
+ const n=r.manifest.network, count=Object.values(r.receipts).filter(Boolean).length,total=Object.keys(r.receipts).length
+ id('pStatus').textContent=(n?'Embedded subnet 760 roster · block '+n.block+' · check chain separately':'Local session keys')+' · '+count+'/'+total+' signed replies · '+pct(r.results.unallocated)+' unallocated'+(count<total?' · Incomplete round':'')
+ id('metrics').innerHTML=Object.entries(r.results.board).map(([k,m])=>'<article><small>'+name(k)+'</small><strong>'+pct(m.share)+'</strong>Simulated share<p>'+m.qualified+'/8 qualified · '+pct(m.credit)+' credit</p></article>').join('')
+ id('phash').textContent=r.commit
+ id('phase').textContent='Validator signed the manifest, collected commitments and final report. '+(n?'Holdout uses block '+n.target+'.':'Local holdout derived from the committed secret.')
+ if(link)URL.revokeObjectURL(link)
+ link=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
+ id('pressureDownload').href=link
+ show(0)
+ }catch{id('pStatus').textContent='Round unavailable. Previous results remain unchanged. To create a registered round run python contest.py --registered.'}
+ finally{id('fresh').disabled=id('loadPressure').disabled=false}
+}
+id('beds').onclick=e=>{if(e.target.dataset.bed!=null)show(+e.target.dataset.bed)}
+id('fresh').onclick=()=>run('new')
+id('loadPressure').onclick=()=>run('registered')
+run('local')
+})()
+</script>
 <small class=accent>Experimental benchmark &nbsp; / &nbsp; Public data</small>
 <h1>Can a model predict higher flows?</h1>
 <p>314 measurements across a pipeline and 22 yacht hulls. Each model faces the highest flows or speeds in its series. These trials do not change subnet weights.</p>

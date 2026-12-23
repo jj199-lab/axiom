@@ -127,7 +127,7 @@ def services():
 from wire import request,check_seal,opening
 import asyncio
 
-async def collect(ports,tasks,commit):
+async def collect(ports,tasks,commit,on_sealed=None):
     start=time.monotonic()
     async def seal_one(name,port):
         challenge=commit+':'+name
@@ -137,6 +137,7 @@ async def collect(ports,tasks,commit):
             return result
         except (TypeError,ValueError,AttributeError,KeyError):return None
     seals=await asyncio.gather(*(seal_one(n,p) for n,p in ports.items()))
+    if on_sealed is not None:on_sealed(dict(zip(ports,seals)))
     # Barrier: do not request any answers until every commit has arrived or timed out.
     async def reveal(item,seal):
         name,port=item
