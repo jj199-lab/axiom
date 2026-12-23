@@ -1,4 +1,5 @@
+trial-*.json
+history.json
 __pycache__/
 .venv*/
-history.json
 .env

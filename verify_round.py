@@ -1,16 +1,25 @@
-import json, sys
-from proof import verify
+import json,sys,hashlib
 from pathlib import Path
-r=json.loads(Path(sys.argv[1]).read_text())
-tasks=[{k:v for k,v in t.items() if k!='audit'} for t in r['tasks']]
-seen=set()
-for m in r['miners']:
-    p=m.get('receipt')
-    if not p or p['key'] in seen:
-        raise SystemExit('Missing or repeated identity')
-    verify(tasks=tasks,**p)
-    if p['answers']!=[c['tokens'] for c in m['checks']]:
-        raise SystemExit('Graded answers differ from signed answers')
-    seen.add(p['key'])
-    print(m['name'],p['key'][:12],'verified')
-if not seen: raise SystemExit('No replies')
+from audit import audit,require,unique
+from proof import verify
+
+def check(path):
+    raw=Path(path).read_bytes()
+    r=json.loads(raw,object_pairs_hook=unique)
+    if 'version' not in r:
+        require(hashlib.sha256(raw).hexdigest()=='01d65e05402f983048317e31cee0b662173d3dd1fb875a4aee20aa2aa076371b','Unrecognized legacy evidence')
+        tasks=[{k:v for k,v in t.items() if k!='audit'} for t in r['tasks']]
+        for m in r['miners']:verify(tasks=tasks,**m['receipt'])
+        print('Archived checkpoint digest and signatures verified')
+    elif 'network' in r or 'validator_signature' in r:
+        from subnet760 import validate
+        validate(r)
+        print('Testnet-format trial verified against embedded keys. Chain state requires separate confirmation.')
+    else:
+        audit(r)
+        print('Local round verified. No registered identity asserted.')
+    return r
+
+if __name__=='__main__':
+    try:check(sys.argv[1])
+    except Exception as e:sys.exit('REJECTED '+str(e))

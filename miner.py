@@ -6,25 +6,24 @@ import json,itertools,sys
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from mathcore import calculate,F
 
-def candidates():
-    for a,b,c in itertools.permutations('abc'):
-        for op in ['*','/','+','-']:
-            for op2 in ['*','/','+','-']:
-                yield [a,b,op,c,op2]
-                yield [a,b,c,op,op2]
-                yield [a,b,op,a,c,op2,'/']
-                yield [a,b,op,'100',c,op2,'/']
-    yield ['a','b','*','c','*','3600','/']
-    yield ['a','b','*','100','/','c','+']
-    yield ['a','b','-','a','/','100','*','c','*']
+from generator import shapes
+from dimensions import dimension
+from legacy_miner import candidates as engineering_candidates
+
+def candidates(policy):
+    yield from shapes(constants=policy!='basic')
+    if policy=='search':
+        yield from engineering_candidates()
+        yield 'a b - c - a / 100 *'.split()
 
 def infer(task,policy):
     samples=task['examples']
     if policy=='constant':
         y=F(samples[0]['y'])
-        return [str(y.numerator),str(y.denominator),'/']
-    for expr in candidates():
-        if policy=='basic' and len(expr)>5: continue
+        return [str(y.numerator),str(y.denominator),'/'] if y>=0 and max(len(str(y.numerator)),len(str(y.denominator)))<=10 else []
+    spec=[tuple(d) for d in task['dimensions']]
+    for expr in candidates(policy):
+        if dimension(expr,spec)!='Pass': continue
         try:
             if all(calculate(expr,s['x'])==F(s['y']) for s in samples):
                 return expr

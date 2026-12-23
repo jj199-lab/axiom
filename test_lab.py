@@ -1,5 +1,5 @@
 import unittest
-from lab import services,run,grade,calculate,sample,answer,F
+from legacy import services,run,grade,calculate,sample,answer,F
 import random
 class LabTests(unittest.TestCase):
     def test_cases(self):
@@ -40,7 +40,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual(dimension(['a','b','*','c','*'],SPECS[2]),'Pass')
         self.assertNotEqual(dimension(['a','c','/'],SPECS[3]),'Pass')
     def test_scale(self):
-        from lab import samples
+        from legacy import samples
         rng=random.Random(2)
         self.assertEqual(grade(2,['a','b','*','c','*'],samples(2,rng,4),[sample(2,rng)])['credit'],0)
     def test_history(self):

@@ -1,41 +1,57 @@
-# AXIOM · Engineering model verification
+# AXIOM 0.7 · Can a formula predict the next case?
 
-**2026 Bittensor Global Hackathon · Build a Subnet · Working prototype v0.5**
+Bittensor testnet · NetUID 760 · Build a Subnet
 
-Can a formula still predict concentrate flow when an evaporator's feed changes? Three local solvers compete to infer equations from four examples. The validator checks units and tests each equation on 32 new inputs per problem.
+Three local solvers receive four examples per challenge. The validator tests their equations on hidden inputs, including values beyond the examples. Inspect the competing expressions, download the signed responses and check every score offline.
 
-[Watch the 48-second captioned demo](https://raw.githubusercontent.com/jj199-lab/axiom/main/AXIOM-Demo.mp4) · [Checkpoint summary](checkpoint.md) · [Recorded round](evidence.json)
+## Start from a clean checkout
 
-## Reproduce the checkpoint
-
-Using Python 3.12 on Linux or WSL, run
+No previous AXIOM release is required. In Linux or WSL with Python 3.12 run
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest -v
-python verify_round.py evidence.json
-python replay.py evidence.json
+python verify_round.py example.json
+python replay.py example.json
 python demo.py
 ```
 
-Open http://localhost:8769 and select a result to inspect the expression and hidden cases.
+Open http://127.0.0.1:8771 and select a result. The first four rows are named engineering tasks sampled from eleven families. The other four use generated expressions. The inspector shows postfix notation. For example, `a b * c /` means (a × b) / c. The browser displays rounded estimates. Python scores exact fractions.
 
-| Local solver | Credits in recorded round |
-| --- | ---: |
-| Formula search | 256/256 |
-| Basic search | 160/256 |
-| Constant answer | 0/256 |
+## Try to break a round
 
-The demo uses the saved v0.4 round at testnet height 8,718,199 displayed in the v0.5 dashboard. These results cover one synthetic round. New rounds can differ. The fixed candidate library includes task-specific formulas. Live subnet deployment and on-chain weights are pending.
+Export a complete three-miner round. Run `python verify_round.py FILE` and `python replay.py FILE`. Try changing a hidden answer, weight or receipt in a copy. Verification must exit nonzero. The automated mutation suite runs with `python -m unittest -v test_v7`. The optional unsigned guest in bash start.sh is for exploration only. Its four-solver rounds cannot be exported as verified reports.
 
-## How verification works
+Before asking miners, the validator commits to the mode, seed, nonce, session keys and public tasks. Each signed challenge includes that commitment and the solver role. In testnet sampling mode a finalized block height is read after replies. The verifier regenerates all eight challenges and 256 test cases, checks the receipts and independently tallies the expressions. Replay additionally reruns the reference miners. The dashboard keeps history for display only. Latency is informational and unauthenticated in local mode.
 
-Optional testnet sampling uses bittensor==11.3.15. The read happens after replies. No transactions are sent.
+Each challenge earns zero credit unless dimensions and all four public answers pass. The score is credited hits divided by 256. Weights are normalized squared scores, or all zero if nobody scores. Each task has 24 standard checks and eight extrapolation checks. Engineering cases include a boundary and extrapolate the first input. Generated cases extrapolate all three inputs. Four exact probe evaluations filter out duplicate functions within a round. This is a heuristic, not symbolic proof.
 
-Three loopback miners generate fresh Ed25519 keys at startup. The validator receives each public key via its subprocess pipe and checks a fresh challenge, public tasks and answers before awarding credit. These local keys have no Bittensor registration. History follows policy names across restarts. The optional bash start.sh adds an unsigned guest for local experiments. All weights are simulated.
+## Benchmark and limits
 
-Run python replay.py example.json to compare deterministic scores and tasks for the three built-in miners. Replay ignores timing and receipts. For independent receipt checks use python verify_round.py example.json. An embedded key alone cannot establish who ran a miner or attest to scoring or timestamps.
+Running python study.py on seeds 0 through 29 with nonce 100 + seed gave the following synthetic results.
 
-Run python verify_round.py evidence.json and python replay.py evidence.json to reproduce the v0.4 checkpoint checks. Run python status.py or use Check registration window for a manual testnet snapshot. The estimate uses the newest visible subnet registration plus NetworkRateLimit and one block. A subsequent registration can move the estimate. No wallet access, signing or automatic registration occurs.
+| Solver | Credits | Accuracy |
+| --- | ---: | ---: |
+| Formula search | 7680/7680 | 100% |
+| Basic search | 2592/7680 | 33.75% |
+| Constant | 0/7680 | 0% |
+
+The public generator enumerates 1,344 templates before dimension filtering. The strongest solver searches this space and includes engineering-specific candidates. Exhaustive search succeeds. Repeats across rounds are possible. These are synthetic exercises with no measured experimental data. A validator can still discard rounds or choose the sampling height. Local signatures establish consistency with embedded keys only. They cannot establish independent ownership, timing or an unbiased task draw.
+
+## Optional registered-hotkey trial
+
+Use only the existing axiom testnet wallet with standard sr25519 hotkeys validator, formula, basic and constant. Run from the activated environment with btcli on PATH.
+
+* python subnet760.py --check reads local hotkeys and checks ownership, activity and the validator permit against a fresh testnet metagraph.
+* python subnet760.py --preview launches three loopback workers. Each hotkey signs a session binding. The validator signs the completed report. The CLI rechecks the roster before running btcli tx set-weights with --dry-run. Preview stops if more participants joined, commit-reveal is disabled, or the registered UIDs changed.
+* Choose View latest signed trial in the dashboard. Verify the file with python verify_round.py FILE and compare embedded addresses with a fresh metagraph separately.
+
+No weight transaction is sent. No endpoint is advertised. These processes run on one machine. The registered workflow has been tested with temporary keys and a simulated metagraph. Live wallet confirmation is pending. Never commit wallet files.
+
+## Original checkpoint
+
+[Checkpoint summary](checkpoint.md) · [48-second demo](AXIOM-Demo.mp4) · [Archived evidence](evidence.json)
+
+The original testnet-sampled round and video predate v0.7. Run python replay.py evidence.json to check the archived digest, signatures and deterministic scores using the legacy solver. Arbitrary older exports are unsupported.
