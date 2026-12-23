@@ -6,6 +6,8 @@ AXIOM compares equations against measured engineering data and synthetic challen
 
 ## Reproduce the registered trial
 
+[Read the numerical audit and its limits](evidence/REVIEW.md) · [Standalone cross-check](evidence/crosscheck.py)
+
 [Signed evidence from testnet subnet 760](evidence/field-2dcb17c205553869.json) · block 8,723,852 · [runner revision](https://github.com/jj199-lab/axiom/commit/50691a4d64f9382e03169327cddd177e4a293f47)
 
 From the repository root after installing the requirements, run these read-only checks. No wallet is required. The last check needs a testnet RPC with historical state.
