@@ -66,6 +66,6 @@ if __name__=='__main__':
         server.ports=ports
         server.history=json.loads(HISTORY.read_text()) if HISTORY.exists() else []
         record(server)
-        print('AXIOM 0.8 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
+        print('AXIOM 0.9 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass

@@ -42,3 +42,17 @@ class Protocol(unittest.TestCase):
             copy=deepcopy(r)
             copy['miners'][3]['receipt'][field]=''
             with self.assertRaises(ValueError):audit(copy)
+
+class SilentMiner(unittest.TestCase):
+    def test_silent_peer_scores_zero(self):
+        with services() as ports:
+            ports['peer_4']=Endpoint(1,'ab'*32)
+            r=json.loads(json.dumps(run(ports,seed=12,nonce=9)))
+        audit(r)
+        silent=r['miners'][3]
+        self.assertEqual((silent['status'],silent['points'],silent['weight']),('unavailable',0,0))
+        self.assertGreater(r['miners'][0]['weight'],0)
+        for field,value in [('points',5),('weight',1),('status','online'),('key','cd'*32)]:
+            bad=deepcopy(r)
+            bad['miners'][3][field]=value
+            with self.assertRaises(ValueError):audit(bad)

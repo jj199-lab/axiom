@@ -23,9 +23,11 @@ class Trial(unittest.TestCase):
                 w.hotkey_file.set_keypair(key,encrypt=False)
             with s.workers(self.addr) as (ports,proofs):
                 a=dict(block=8719338,target=8719340,hash='0x'+'a'*64)
-                seed,nonce=s.derive(a)
+                secret='c'*64
+                a['secret_hash']=s.hashlib.sha256(secret.encode()).hexdigest()
+                seed,nonce=s.derive(a,secret)
                 r=s.run(ports,trial=True,anchor=a,seed=seed,nonce=nonce,block=lambda:'0x'+'b'*64)
-        r['network']=dict(netuid=760,anchor=a,block=a['block'],sessions=proofs,addresses=self.addr,uids=s.roster(self.g,self.addr))
+        r['network']=dict(secret=secret,netuid=760,anchor=a,block=a['block'],sessions=proofs,addresses=self.addr,uids=s.roster(self.g,self.addr))
         r['validator_signature']=s.sign_message_key(s.message('round',r),self.keys['validator'])
         r=json.loads(json.dumps(r))
         cmd=s.preview(r,self.g)
@@ -45,6 +47,13 @@ class Trial(unittest.TestCase):
         del wrong['validator_signature']
         wrong['validator_signature']=s.sign_message_key(s.message('round',wrong),self.keys['validator'])
         with self.assertRaises(ValueError):s.validate(wrong)
+        for bad in ('d'*64,''):
+            forged=copy.deepcopy(r)
+            forged['network']['secret']=bad
+            del forged['validator_signature']
+            forged['validator_signature']=s.sign_message_key(s.message('round',forged),self.keys['validator'])
+            with self.assertRaises(ValueError):s.validate(forged)
+        self.assertNotEqual(s.derive(a,secret),s.derive(a,'d'*64))
         self.g['commit_reveal_weights_enabled']=False
         with self.assertRaises(ValueError):s.preview(r,self.g)
         r['miners'][0]['weight']=0

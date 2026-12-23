@@ -1,9 +1,9 @@
 {
-  "version": 8,
+  "version": 9,
   "seed": 42,
   "nonce": 17,
   "height": null,
-  "commit": "bf9705dc1a2a16673ef19ca00e81a11523b5e5f56b7cc2ef5aef7e8e958f9431",
+  "commit": "a861dda5ed103fa6b2cd8e07e91038e1f805b1df8fd53ef3789e94e70057a295",
   "tasks": [
     {
       "name": "Sensible heating",
@@ -3204,9 +3204,9 @@
     {
       "name": "search",
       "receipt": {
-        "key": "c70dbf025f34fcbf3f92174f9e9eb1a070cc5c81001b2f7c663a420a97d69e01",
-        "challenge": "bf9705dc1a2a16673ef19ca00e81a11523b5e5f56b7cc2ef5aef7e8e958f9431:search",
-        "signature": "b78da7b8c1940e63a5f5ff3e0386a0228615df002b22811396c6651d1ff1edc586a466eb9a9f9211045f4c615b8414bff048f6fc08f8ea8a492253c6a7997f08",
+        "key": "44fc302079c78c033389f5780f9cd484c8c9c056270462324e95b62675c68a38",
+        "challenge": "a861dda5ed103fa6b2cd8e07e91038e1f805b1df8fd53ef3789e94e70057a295:search",
+        "signature": "708dc48b377fd4b31eb946e990ca13619857a72cc3f07e1b5589e7685ec5a9f71fdcc2714d9db0d65bb96c2833511ec47b467ed95bd4913892aeff2a1e980603",
         "answers": [
           [
             "a",
@@ -3297,14 +3297,15 @@
             "*"
           ]
         ],
-        "salt": "8858b4f4063d4a4e284cda6383e7b491",
+        "salt": "341fcbac6e50f3cdea0cfc7dff5f1735",
         "seal": {
-          "hash": "0cb0ab84c7e1cc61a7d4fe148a920979765032c4a96d4f0858b8fb2261404f1c",
-          "sig": "5d6a645c972a52c4f14353347945f76925f75f67bef8cc5c7a88f56ced962c558855c3d64bc6a85ccc38ee89696daf95ba99df49966d32b4eba10805bf74fa01"
+          "hash": "2114945ab47cb7271fb9cbaeb18f49fd2cd91b5704ab7540ad26bed615851f0a",
+          "sig": "c34dfa96d5928ed3ca18e4f9eeac7dc0330caca2d4857f87a6df9facca95cb815305e342f14edcea15a2c470612fc290a02839141a61e06e91e19908b1ce080d"
         }
       },
       "status": "online",
-      "ms": 80.8,
+      "ms": 51.5,
+      "key": "44fc302079c78c033389f5780f9cd484c8c9c056270462324e95b62675c68a38",
       "checks": [
         {
           "tokens": [
@@ -3741,9 +3742,9 @@
     {
       "name": "basic",
       "receipt": {
-        "key": "e7871f803891a33da2da0f773c43a03fae892910f5a7f077fd1d8abe280b73fb",
-        "challenge": "bf9705dc1a2a16673ef19ca00e81a11523b5e5f56b7cc2ef5aef7e8e958f9431:basic",
-        "signature": "28bef128b05f993e5951467a8c0ef05c24be7ca878175b64f867f408eeddfbc81b556838923b3fa4b4bdf04ab862768fbd206b743ca6ee57ac1248d65fbb850b",
+        "key": "e196f4d718b01f7d7ebbca749c90cbae6b4492d4f836d932d205fde7b4490345",
+        "challenge": "a861dda5ed103fa6b2cd8e07e91038e1f805b1df8fd53ef3789e94e70057a295:basic",
+        "signature": "33deeef9e407aa8993ad71d7066d5f278af6d732ef39f0663c86731427949bc53d90b8aa6c134b0338e6655800f9d0e11f180955f484b3c34a0e92f6a637590d",
         "answers": [
           [],
           [],
@@ -3790,14 +3791,15 @@
             "*"
           ]
         ],
-        "salt": "b401a64db0b2c5b9ae98a637edd7ad7e",
+        "salt": "df6f3114d4e99f93a3560bcdd1dcf7a9",
         "seal": {
-          "hash": "303a0b716a9ff39e4a1bfb9c56bc6b0140fbb113d88c3c125a9032fd1db6c4ab",
-          "sig": "3b006323b07f2b622b890e74ce8e0ec72f3a735872f7516745de4bd75b9a144132f4652db815562d1f84d9ae61608362ed30447bb12aeaa8adf78fcf90dc2203"
+          "hash": "f9c2e20b029c74eaa0773d7edeff9c745fbcf6e15afcb4095d00540b0317e090",
+          "sig": "40ef2c3ccb1a15a54f09629a24dcea3ad62e35a59a819a8dcac39a607a25b5a4cb085ee4d2a8ccdec8983d6cd9b84346e8b822f3f8326011b5f9b38a11ab2101"
         }
       },
       "status": "online",
-      "ms": 81.7,
+      "ms": 50.4,
+      "key": "e196f4d718b01f7d7ebbca749c90cbae6b4492d4f836d932d205fde7b4490345",
       "checks": [
         {
           "tokens": [],
@@ -4190,9 +4192,9 @@
     {
       "name": "constant",
       "receipt": {
-        "key": "0de5550046e4591cf6c719cf215867c8441117ff64222a0f7de5009a9a2f2e06",
-        "challenge": "bf9705dc1a2a16673ef19ca00e81a11523b5e5f56b7cc2ef5aef7e8e958f9431:constant",
-        "signature": "46daa6a7a2ba1795de83af53976b8aa8aae41fced4b3349c3def1878a865c50dcc2cc774b7df02c582a823a049a7d40710af681ada18d7eec98d317d0fe04000",
+        "key": "a4972cd0b26d40710783ee7b5cd07bb730f3056d8f2d76139b4d29e16abc6cbb",
+        "challenge": "a861dda5ed103fa6b2cd8e07e91038e1f805b1df8fd53ef3789e94e70057a295:constant",
+        "signature": "c31b8655c2379e5d5c52619911f89e81a0b38dd4c3a29c011616f1551df058eb37f928573653dc18769fc652757cd89c82263070419ea06dd005aad3f948f800",
         "answers": [
           [
             "244",
@@ -4235,14 +4237,15 @@
             "/"
           ]
         ],
-        "salt": "5ee36980fa6937add2d27a5171e5cad4",
+        "salt": "21794c41cf3203c7cf9f820e76912782",
         "seal": {
-          "hash": "ab9f59d56bc253732b444c24f7b453aab3e797c558bc3cb48bfda25f01d3c637",
-          "sig": "2aad11885a3d002f8604bdb02f729b64de67d940d92e54757dd5f9ca765adbfe2d6d7d5ba55575ca13e03f5772de09fa7c9d3f2c4687ee0dec908cff3f880809"
+          "hash": "c9110750c3594c838d88fb0a208f2744124cf21af1b7d4134956f9e71bfc6b8a",
+          "sig": "83f93558a989753a68c5b702282d715adffd9e652ef28d57d1048c07ce871d06dd97ebf8af556ae86cbbe1ef655ec3971d0bfc28c8fba216375ac738f103a60d"
         }
       },
       "status": "online",
-      "ms": 82.2,
+      "ms": 50.9,
+      "key": "a4972cd0b26d40710783ee7b5cd07bb730f3056d8f2d76139b4d29e16abc6cbb",
       "checks": [
         {
           "tokens": [

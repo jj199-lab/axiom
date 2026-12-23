@@ -1,4 +1,4 @@
-# AXIOM 0.8 · Can a formula predict the next case?
+# AXIOM 0.9 · Can a formula predict the next case?
 
 Bittensor testnet · Subnet 760 · Build a Subnet
 
@@ -26,11 +26,11 @@ python replay.py evidence.json
 python study.py > results.csv
 ```
 
-Use python verify_round.py FILE for a downloaded report. The verifier reconstructs the tasks and independently tallies signed answers using the shared generator and math primitives. Local signatures only identify session keys. The original checkpoint, video and evidence.json document an earlier prototype. For v0.7 reports use commit ba90b98.
+Use python verify_round.py FILE for a downloaded report. The verifier reconstructs the tasks and independently tallies signed answers using the shared generator and math primitives. Local signatures only identify session keys. The original checkpoint, video and evidence.json document an earlier prototype. For v0.7 reports use commit ba90b98, and for v0.8 reports use 54f7d88.
 
 ## What earns credit
 
-Each solver receives 12 examples, dimensions and a tolerance for each of eight shuffled tasks. The validator withholds titles, formulas and hidden cases. Input names are permuted. Miners sign a salted commitment to their eight answers before the validator asks anyone to reveal. Each exchange has a three-second deadline. Incomplete rounds cannot serve as verified evidence.
+Each solver receives 12 examples, dimensions and a tolerance for each of eight shuffled tasks. The validator withholds titles, formulas and hidden cases. Input names are permuted. Miners sign a salted commitment to their eight answers before the validator asks anyone to reveal. Each exchange has a three-second deadline. A silent or invalid miner is recorded as unavailable and scores zero; the round still verifies. The validator alone observes this, so the report cannot prove a miner was not censored.
 
 * Two engineering exercises demonstrate unit checks and earn zero.
 * Three generated equations require correct dimensions and all 12 public answers before counting exact hidden hits.
@@ -62,7 +62,7 @@ python subnet760.py --verify FILE
 python subnet760.py --verify-chain FILE
 ```
 
-Offline verification checks internal consistency against embedded keys. Chain verification additionally requires a testnet node serving both finalized blocks. It checks the original subnet registration, owner, UIDs, activity, permit and block hashes. The anchor hash determines public task generation and nonce. A block two heights later determines hidden cases. The live runner aborts if that target has already finalized before it checks replies. A recording alone cannot prove response timing or rule out a validator choosing a favorable start or discarding runs.
+Offline verification checks internal consistency against embedded keys. Chain verification additionally requires a testnet node serving both finalized blocks. It checks the original subnet registration, owner, UIDs, activity, permit and block hashes. The anchor hash plus a validator secret determines task generation and nonce. The secret hash is bound into the round commitment and the secret is revealed in the report. Publish the printed hash before miners reply; the code does not do this for you. A validator can still share the secret with a miner. A block two heights later determines hidden cases. The live runner aborts if that target has already finalized before it checks replies. A recording alone cannot prove response timing or rule out a validator choosing a favorable start or discarding runs.
 
 ### Optional registered peer
 

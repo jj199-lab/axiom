@@ -12,12 +12,12 @@ NAMES=dict(zip(ROLES,['validator','search','basic','constant']))
 def need(ok,why):
     if not ok: raise ValueError(why)
 def message(kind,data):
-    return 'AXIOM/test/760/v8/'+kind+'/'+hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+    return 'AXIOM/test/760/v9/'+kind+'/'+hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 def check(kind,data,proof,address):
     need(proof['ss58']==address and verify_message(message(kind,data),proof['signature'],address,crypto_type=1),'Invalid '+kind+' signature')
 def graph():
     return json.loads(subprocess.check_output(['btcli','query','metagraph','--netuid','760','--network','test','--json'],timeout=60))
-import re
+import re,secrets
 from wire import digest,request
 import bittensor as bt
 
@@ -40,25 +40,28 @@ def trial_worker(role,wallet,hotkey,port):
 def workers(addresses,peers=(),g=None):
     children=[]
     ports,proofs={},{}
+    def join(port,role):
+        info=asyncio.run(request(port,'identity',{}))
+        need(info,'Missing session identity')
+        pub,att=info['key'],info['att']
+        if role is None:
+            addr=att['ss58']
+            need(addr not in addresses.values(),'Duplicate peer')
+            role='peer_'+str(g['hotkeys'].index(addr))
+        else:addr=addresses[role]
+        check('session',[760,pub],att,addr)
+        addresses[role]=addr
+        proofs[role]=att
+        ports[NAMES.get(role,role)]=Endpoint(port,pub)
     try:
-        for role in ROLES[1:]+[None]*len(peers):
-            if role:
-                p=subprocess.Popen([sys.executable,str(ROOT/'subnet760.py'),'--serve-role',role],stdout=subprocess.PIPE,text=True)
-                children.append(p)
-                port=int(p.stdout.readline().split()[0])
-            else:
-                port=peers[len(ports)-3]
-            info=asyncio.run(request(port,'identity',{}))
-            need(info,'Missing session identity')
-            pub,att=info['key'],info['att']
-            if not role:
-                addr=att['ss58']
-                need(addr not in addresses.values(),'Duplicate peer')
-                role='peer_'+str(g['hotkeys'].index(addr))
-                addresses[role]=addr
-            check('session',[760,pub],att,addresses[role])
-            proofs[role]=att
-            ports[NAMES.get(role,role)]=Endpoint(port,pub)
+        for role in ROLES[1:]:
+            p=subprocess.Popen([sys.executable,str(ROOT/'subnet760.py'),'--serve-role',role],stdout=subprocess.PIPE,text=True)
+            children.append(p)
+            join(int(p.stdout.readline().split()[0]),role)
+        for port in peers:
+            try:join(port,None)
+            except (ValueError,KeyError,TypeError,AttributeError) as e:
+                print('Skipping peer on port',port,'-',e,file=sys.stderr)
         yield ports,proofs
     finally:
         for p in children:
@@ -75,17 +78,20 @@ def validate(r):
     h=a['block']
     need(type(h)==int and h>=8718812 and a['target']==h+2 and h==n['block'],'Invalid chronology')
     need(all(type(v)==str and re.fullmatch('0x[a-f0-9]{64}',v) for v in (a['hash'],r['height'])) and a['hash']!=r['height'],'Invalid hashes')
-    need((r['seed'],r['nonce'])==derive(a),'Wrong randomness')
+    secret=n['secret']
+    need(type(secret)==str and re.fullmatch('[a-f0-9]{64}',secret) and hashlib.sha256(secret.encode()).hexdigest()==a['secret_hash'],'Secret does not match commitment')
+    need((r['seed'],r['nonce'])==derive(a,secret),'Wrong randomness')
     ids=n['uids']
     roles=ROLES+[m['name'] for m in r['miners'][3:]]
     need(n['netuid']==760 and set(ids)==set(n['addresses'])==set(roles) and set(n['sessions'])==set(roles[1:]),'Invalid roles')
     need(len(set(ids.values()))==len(set(n['addresses'].values()))==len(roles) and all(type(u)==int and 0<=u<256 for u in ids.values()),'Invalid UID or address')
     for role,m in zip(roles[1:],r['miners']):
         if role.startswith('peer_'):need(role=='peer_'+str(ids[role]),'Wrong peer UID')
-        check('session',[760,m['receipt']['key']],n['sessions'][role],n['addresses'][role])
+        check('session',[760,m['key']],n['sessions'][role],n['addresses'][role])
 
-def derive(a):
-    return digest(['seed',a['hash']]),int(digest(['nonce',a['hash']])[:32],16)
+def derive(a,secret):
+    # The block hash is public, so the validator secret keeps tasks unpredictable to miners.
+    return digest(['seed',a['hash'],secret]),int(digest(['nonce',a['hash'],secret])[:32],16)
 
 async def snapshot(height=None):
     async with bt.Client(network='test') as c:
@@ -154,12 +160,14 @@ def main():
     with workers(addresses,a.peer_port,g) as (ports,proofs):
         g,b=asyncio.run(snapshot())
         ids=roster(g,addresses)
-        anchor=dict(block=g['block'],hash=b,target=g['block']+2)
-        seed,nonce=derive(anchor)
+        secret=secrets.token_hex(32)
+        anchor=dict(block=g['block'],hash=b,target=g['block']+2,secret_hash=hashlib.sha256(secret.encode()).hexdigest())
+        print('Secret commitment (publish this now)',anchor['secret_hash'],flush=True)
+        seed,nonce=derive(anchor,secret)
         async def wait():
             return await asyncio.wait_for(target_hash(anchor['target'],True),120)
         r=run(ports,block=lambda:asyncio.run(wait()),trial=True,anchor=anchor,seed=seed,nonce=nonce)
-    r['network']=dict(anchor=anchor,sessions=proofs,addresses=addresses,uids=ids,block=g['block'],netuid=760)
+    r['network']=dict(secret=secret,anchor=anchor,sessions=proofs,addresses=addresses,uids=ids,block=g['block'],netuid=760)
     r['validator_signature']=sign_message_key(message('round',r),Wallet(name='axiom',hotkey='validator').hotkey)
     validate(r)
     path=ROOT/('trial-'+str(g['block'])+'-'+r['commit'][:8]+'.json')

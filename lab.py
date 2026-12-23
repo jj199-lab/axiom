@@ -156,11 +156,12 @@ def run(ports,seed=None,block=None,nonce=None,history=(),trial=False,anchor=None
     nonce=secrets.randbits(128) if nonce is None else nonce
     tasks=generate(seed,nonce,None,reveal=False)
     keys={name:getattr(port,'key',None) for name,port in ports.items()}
-    commit=digest(['AXIOM-8',trial,seed,nonce,keys,tasks,anchor])
+    commit=digest(['AXIOM-9',trial,seed,nonce,keys,tasks,anchor])
     miners=asyncio.run(collect(ports,tasks,commit))
     height=block() if callable(block) else block
     full=generate(seed,nonce,height,reveal=True)
-    return dict(version=8,seed=seed,nonce=nonce,height=height,commit=commit,
+    for m in miners:m['key']=keys[m['name']]
+    return dict(version=9,seed=seed,nonce=nonce,height=height,commit=commit,
                 tasks=full,miners=score(full,miners))
 if __name__=='__main__':
     with services() as ports:print(json.dumps(run(ports,42,nonce=17),indent=2))
