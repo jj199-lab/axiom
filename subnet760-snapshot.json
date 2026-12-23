@@ -1,0 +1,20 @@
+{
+  "network": "test",
+  "netuid": 760,
+  "mechanism": 0,
+  "block": 8723760,
+  "block_hash": "0x4b011efdbf8912b86ae2459ca494d7c80583e40dade95ff2985cbd40eb65a6c1",
+  "name": "AXIOM",
+  "hotkeys": [
+    "5CfXJsNAaNxo5k1mAFYV5kqsGF9FTrvAzbgStsHWvTqozebq",
+    "5FpyjxhZNWzR1RavG2pr21eitEKzBX5g58Gm9wZde6hBZTZ8",
+    "5HpGCK2wV2YNsx5bqEoRycLUv5MVAefMcPopf1tMD8JToQ9H",
+    "5E7tCr5eD3ixmq1iietgBs1W4rr7vYUy8iap1RG9uA4ustV9"
+  ],
+  "weights": {
+    "0": {
+      "1": 1.0
+    }
+  },
+  "pending_commit_blocks": []
+}

@@ -130,7 +130,13 @@ def preview(r,g):
     need(set(ids.values())==set(range(len(g['hotkeys']))),'Include all registered peers before preview')
     weights={str(ids[role]):m['weight'] for role,m in zip(ROLES[1:]+[m['name'] for m in r['miners'][3:]],r['miners']) if m['weight']>0}
     need(len(weights)>=max(1,g['min_allowed_weights']),'Insufficient positive scores')
-    return ['btcli','tx','set-weights','--network','test','--netuid','760','-w','axiom','-H','validator','--weights',json.dumps(weights,separators=(',',':')),'--version-key',str(int(g['weights_version'])),'--dry-run']
+    return ['btcli','tx','set-weights','--network','test','--netuid','760','-w','axiom','-H','validator','--uids',','.join(weights),'--weights',','.join(map(str,weights.values())),'--version-key',str(int(g['weights_version'])),'--dry-run']
+def dry_run(r):
+    asyncio.run(verify_chain(r))
+    command=preview(r,graph())
+    print('Dry run only',command,flush=True)
+    subprocess.run(command,check=True,timeout=100)
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--serve-role',choices=ROLES[1:])
@@ -140,9 +146,13 @@ def main():
     ap.add_argument('--peer-port',type=int,action='append',default=[])
     ap.add_argument('--check',action='store_true')
     ap.add_argument('--preview',action='store_true')
+    ap.add_argument('--preview-file',type=Path)
     ap.add_argument('--verify',type=Path)
     ap.add_argument('--verify-chain',type=Path)
     a=ap.parse_args()
+    if a.preview_file:
+        from verify_round import check as read_report
+        return dry_run(read_report(a.preview_file))
     if a.serve_role:return trial_worker(a.serve_role,a.wallet,a.hotkey,a.port)
     if a.verify or a.verify_chain:
         from verify_round import check as read_report
@@ -174,9 +184,5 @@ def main():
     path.write_text(json.dumps(r,indent=2))
     for m in r['miners']:print(m['name'],m['points'],'/ 192',round(m['weight']*100,2),'%')
     print('Signed trial saved',path.name,flush=True)
-    if a.preview:
-        asyncio.run(verify_chain(r))
-        command=preview(r,graph())
-        print('Dry run only',command,flush=True)
-        subprocess.run(command,check=True,timeout=100)
+    if a.preview:dry_run(r)
 if __name__=='__main__':main()

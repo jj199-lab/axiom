@@ -34,7 +34,12 @@ class Trial(unittest.TestCase):
         from audit import audit
         with self.assertRaises(ValueError):audit({k:v for k,v in r.items() if k not in ("network","validator_signature")})
         self.assertIn('--dry-run',cmd)
-        self.assertEqual(set(json.loads(cmd[cmd.index('--weights')+1])),{str(i) for i,m in enumerate(r['miners'],1) if m['points']>0})
+        from bittensor.cli.tx import _coerce
+        from bittensor.intents import SetWeights
+        def parsed(field):
+            return _coerce(SetWeights.__annotations__[field],cmd[cmd.index('--'+field)+1])
+        self.assertEqual(list(zip(parsed('uids'),parsed('weights'),strict=True)),
+                         [(i,m['weight']) for i,m in enumerate(r['miners'],1) if m['weight']>0])
         import asyncio,copy
         with patch.object(s,'snapshot',return_value=(self.g,a['hash'])),patch.object(s,'target_hash',return_value=r['height']):
             asyncio.run(s.verify_chain(r))

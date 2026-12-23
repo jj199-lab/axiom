@@ -3,7 +3,60 @@
 *{box-sizing:border-box}body{margin:0;background:#0a151b;color:#eff7f6;font:15px/1.5 system-ui,sans-serif;--mint:#74efbc;--sub:#9bb4bd;--line:#294049}main{max-width:1200px;margin:auto;padding:24px 4vw 60px}header,.row,.pair,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid var(--line)}.brand{letter-spacing:4px;font-size:19px;font-weight:750}.brand svg{vertical-align:middle;margin-right:10px}small,.mono,code{font:13px/1.6 monospace;color:var(--sub)}small{letter-spacing:1.3px;font-size:11px;text-transform:uppercase}.status{border:1px solid #326451;border-radius:30px;padding:6px 14px;color:var(--mint)}h1{font-size:clamp(32px,4vw,52px);letter-spacing:-2px;line-height:1.15;margin:10px 0}p{color:var(--sub);margin:5px 0 14px}h2{font-size:20px;letter-spacing:-.5px;margin:0 0 12px}.intro{margin:32px 0 22px}button,select{cursor:pointer;background:#15272f;color:inherit;border:1px solid #38525b;border-radius:9px;font:inherit;padding:11px 15px}button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.6}#start{color:#09221e;background:var(--mint);font-weight:700}.cards,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px;margin:14px 0 24px}article,section{border:1px solid var(--line);border-radius:15px;background:#101f27;padding:20px;min-width:0}article b{font-size:17px}strong{font-size:34px;letter-spacing:-1px}meter{display:none}.bar{height:6px;background:#293b45;border-radius:8px;margin:8px 0 15px;overflow:hidden}.bar div{height:100%;background:var(--mint)}.grid{grid-template-columns:1.18fr 1fr}.cell{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1.7fr repeat(var(--count,3),minmax(0,1fr));gap:6px;align-items:center;font-size:13px}.cell span{text-align:center}.cell button{border:0;padding:8px 2px;color:#9ceac5;background:#173b34;font:13px monospace}.cell button.bad{color:#fbb796;background:#382e2c}.cell button.current{outline:2px solid white}.box{padding:14px;background:#0a171e;border-radius:10px;margin:14px 0;overflow-wrap:anywhere}code{color:var(--mint);font-size:16px}.sub{color:var(--sub)}.accent{color:var(--mint)}.bad{color:#ffb498}.pair{margin:9px 0}select{max-width:100%;padding:7px;font-size:13px}footer{color:var(--sub);font-size:13px}#error{color:#ffb498}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}article,section{padding:14px}.intro{margin-top:20px}.tools{gap:8px}.cell{font-size:12px}main{padding:16px}.brand{font-size:16px}}
 #seed{overflow-wrap:anywhere;min-width:0}</style>
-<main><header><div class=brand><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="#74efbc" stroke-width="3"><path d="M2 27L16 3L30 27H18L13 18M6 20H12"/></svg>AXIOM</div><small>Validator lab &nbsp; / &nbsp; 0.9</small><small class=status id=status>Connecting</small></header>
+<main><header><div class=brand><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="#74efbc" stroke-width="3"><path d="M2 27L16 3L30 27H18L13 18M6 20H12"/></svg>AXIOM</div><small>Validator lab &nbsp; / &nbsp; 1.0</small><small class=status id=status>Connecting</small></header>
+<details id="pilot">
+<summary>Experimental benchmark &nbsp; / &nbsp; Pipeline loss &nbsp; · &nbsp; 6 measured operating points</summary>
+<section>
+<div class=row><h2>Can a model predict high-flow losses?</h2><a href="/experiment" download="pipeline-report.json">Export benchmark JSON</a></div>
+<p>Fit on the four lowest Reynolds numbers. Evaluate on the two highest. This public pilot has no effect on subnet weights.</p>
+<div id="pipePlot">Loading measurements…</div>
+<div class="scroll"><table id="pipeResults"></table></div>
+<p id="pipeVerdict"></p>
+<details><summary>Inspect measurements and predictions</summary>
+<div class="scroll"><table id="pipeRows"></table></div></details>
+<p>Source · Santos-Ruiz et al. (2020), <a href="https://doi.org/10.3390/mca25030056">Table 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. K includes pipe and fitting losses. Public data cannot demonstrate independent discovery.</p>
+</section></details>
+<style>
+#pilot{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#101f27}
+#pilot summary{cursor:pointer;padding:16px;color:var(--mint);font-weight:600}
+#pilot a{color:var(--mint)}
+#pilot table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+#pilot td,#pilot th{padding:9px;text-align:right;border-bottom:1px solid var(--line)}
+#pilot :is(td,th):first-child{text-align:left}
+#pilot .scroll{overflow-x:auto}
+#pilot p{margin-top:16px}
+#pipePlot{overflow:auto}
+#pipePlot svg{width:100%;min-width:580px;max-height:365px}
+</style>
+<script>
+(async function(){
+ const get=id=>document.getElementById(id)
+ try{
+ const data=await(await fetch('/experiment')).json()
+ const {rows,models}=data, colors=['#ffa789','#bca9ff','#74efbc']
+ const x=r=>65+(r-50000)/55000*760,y=k=>22+(52-k)*28
+ let svg='<svg role="img" aria-label="Total loss coefficient versus Reynolds number with two highest flows held out" viewBox="0 0 850 355" fill="#b4c9cd" font-size="14">'
+ const cut=x((rows[3].Re+rows[4].Re)/2)
+ svg+='<rect fill="#25404a" x="'+cut+'" y="22" width="'+(825-cut)+'" height="280"/><text x="70" y="16">K · Total loss coefficient</text><text x="'+(cut+10)+'" y="16">Held out</text>'
+ for(let k=42;k<=52;k+=2)svg+='<path stroke="#37505b" d="M65 '+y(k)+'H825"/><text x="32" y="'+(y(k)+5)+'">'+k+'</text>'
+ for(let n=50;n<=100;n+=10)svg+='<text x="'+x(n*1000)+'" text-anchor="middle" y="324">'+n+'k</text>'
+ svg+='<text x="425" y="348" text-anchor="middle">Reynolds number</text>'
+ const percent=v=>(100*v).toFixed(3)+'%'
+ let scores='<tr><th>Model</th><th>Error · row 5</th><th>Error · row 6</th><th>Mean error</th></tr>'
+ Object.entries(models).forEach(([name,m],i)=>{
+   const pts=m.predictions.map((v,j)=>x(rows[j].Re)+','+y(v)).join(' ')
+   svg+='<polyline stroke="'+colors[i]+'" stroke-width="2.6" fill="none" points="'+pts+'"/>'
+   scores+='<tr><td style="color:'+colors[i]+'">'+name+'</td>'+[...m.errors,m.mape].map(v=>'<td>'+percent(v)+'</td>').join('')+'</tr>'
+ })
+ for(const r of rows)svg+='<circle cx="'+x(r.Re)+'" cy="'+y(r.K)+'" r="5" fill="white" stroke="#08151b" stroke-width="2"/>'
+ get('pipePlot').innerHTML=svg+'</svg><p>White dots show K derived from measurements. Lines connect model predictions at those six flows.</p>'
+ get('pipeResults').innerHTML=scores
+ const m=models.Candidate
+ get('pipeVerdict').textContent=(m.qualified?'Qualified':'Did not qualify')+' · '+m.credit.toFixed(2)+'/100 after '+(m.penalty*100).toFixed(1)+'% complexity penalty. Existing basic fit on 100,000 / Re. Each error must stay within 5% and mean error must beat both baselines.'
+ get('pipeRows').innerHTML='<tr>'+['Range','Inlet m','Outlet m','Flow m³/s','ν m²/s','Re','K','Linear','Power law','Candidate'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map((r,i)=>'<tr>'+[i<4?'Train':'Test',...Object.values(r.raw),r.Re.toFixed(1),r.K.toFixed(4),...Object.values(models).map(m=>m.predictions[i].toFixed(4))].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+ }catch{get('pipePlot').textContent='Benchmark unavailable. Check the dataset and server logs.'}
+})()
+</script>
 <div class="row intro"><div><small class=accent>Engineering model verification</small><h1>Can the formula generalize?</h1><p>Three exact laws. Three noisy fits. Two unscored engineering exercises. Each miner gets 12 examples per task.</p></div><div class=tools><button id=exporter>Export JSON</button><button id=chain>Testnet round</button><button id=start>Run new round</button></div></div>
 <div class=row><span class=mono id=seed></span><small>Local miners · Simulated weights</small></div><div id=error></div>
 <section style="margin:16px 0"><div class=row><small class=accent>Bittensor testnet · Read only</small><button id=probe>Check registration window</button></div><div id=chainInfo aria-live=polite>Check the latest finalized block and estimated wait. This does not register a subnet.</div></section><section style="margin:16px 0"><div class=row><small class=accent>AXIOM · Testnet 760</small><button id=trial>View latest signed trial</button></div><div id=trialInfo>Run python subnet760.py --preview in a separate terminal to create a signed local trial.</div></section><div id=cards class=cards></div>

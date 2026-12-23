@@ -27,6 +27,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send(json.dumps(data).encode(),'application/json')
     def do_GET(self):
         if self.path=='/': self.send((ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
+        elif self.path=='/experiment':
+            from experiment import report
+            self.send(json.dumps(report(),indent=2,allow_nan=False).encode(),'application/json')
         elif self.path=='/trial':
             from subnet760 import validate
             files=list(ROOT.glob('trial-*.json'))
@@ -66,6 +69,6 @@ if __name__=='__main__':
         server.ports=ports
         server.history=json.loads(HISTORY.read_text()) if HISTORY.exists() else []
         record(server)
-        print('AXIOM 0.9 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
+        print('AXIOM 1.0 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass
