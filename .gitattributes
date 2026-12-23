@@ -2,3 +2,4 @@ evidence.json -text
 *.mp4 binary
 pipeline.csv -text
 yacht_hydrodynamics.data -text
+evidence/field-*.json -text

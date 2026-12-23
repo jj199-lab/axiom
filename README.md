@@ -4,6 +4,20 @@ Bittensor testnet · Subnet 760 · Build a Subnet
 
 AXIOM compares equations against measured engineering data and synthetic challenges. The two modes have separate evidence, scores and verification commands.
 
+## Reproduce the registered trial
+
+[Signed evidence from testnet subnet 760](evidence/field-2dcb17c205553869.json) · block 8,723,852 · [runner revision](https://github.com/jj199-lab/axiom/commit/50691a4d64f9382e03169327cddd177e4a293f47)
+
+From the repository root after installing the requirements, run these read-only checks. No wallet is required. The last check needs a testnet RPC with historical state.
+
+```bash
+sha256sum -c evidence/SHA256SUMS
+python fieldlab.py --verify evidence/field-2dcb17c205553869.json
+python fieldlab.py --verify-chain evidence/field-2dcb17c205553869.json
+```
+
+Three registered hotkeys signed responses through delegated session keys. All share the validator owner's coldkey. Formula qualified on the pipeline with 0.112% mean held-out error. No miner qualified on any of the 22 yacht hulls. The block anchors the roster. The computations ran off-chain and this experiment submitted no weights.
+
 ## Run the experimental competition
 
 Use the Python 3.12 setup below. The dashboard starts a local competition and shows a saved testnet observation. **Refresh testnet weights** reads finalized state. Select a series and click any plotted measurement to see individual errors. **Download report** saves a printable HTML analysis. **Evidence JSON** contains the replies for offline verification.

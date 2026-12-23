@@ -4,3 +4,4 @@ __pycache__/
 .venv*/
 .env
 field-*.json
+!evidence/field-2dcb17c205553869.json
