@@ -1,4 +1,6 @@
-# AXIOM — Working prototype
+# Archived v0.4 checkpoint
+
+This records the original local demo. AXIOM subsequently registered and activated testnet subnet 760. See README.md for current verification instructions.
 **Track 1 · Build a Subnet**
 
 A constant answer can solve one engineering exercise. Can the same model predict what happens when the feed rate changes? AXIOM asks competing solvers for reusable equations and tests their predictions on unseen inputs.

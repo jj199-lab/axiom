@@ -24,13 +24,13 @@ class MixedRound(TestCase):
         for seed in range(50):
             tasks=generate(seed,42,None,reveal=True)
             self.assertEqual(len(set(fingerprint(t['formula']) for t in tasks)),8)
-            self.assertEqual(sum(t['kind']=='generated' for t in tasks),4)
+            self.assertEqual(sum(t['kind']=='generated' for t in tasks),3)
             for t in tasks:
                 self.assertEqual(dimension(t['formula'],t['dimensions']),'Pass')
                 self.assertEqual(len(t['audit']),32)
-                for e in t['examples']+t['audit']:
+                for e in t['examples']+t['audit'] if t['kind']!='noisy' else []:
                     self.assertEqual(calculate(t['formula'],e['x']),F(e['y']))
-                self.assertGreater(min(e['x']['a'] for e in t['audit'][24:]),max(e['x']['a'] for e in t['examples']))
+                if t['kind']!='demo':self.assertGreater(min(e['x']['a'] for e in t['audit'][24:]),max(e['x']['a'] for e in t['examples']))
     def test_mutations(self):
         for path,value in [
             (('nonce',),1),(('height',),124),(('commit',),'x'),(('seed',),3),

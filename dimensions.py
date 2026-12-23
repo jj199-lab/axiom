@@ -12,6 +12,7 @@ SPECS=[
 (P,(1,1,-2,0),(0,2,0,0),P),(M,Q,T,M),(Q,Q,T,M),
 (V,(0,3,-1,0),(0,3,-1,0),T),(M,M,M,Z)]
 def dimension(tokens,spec):
+    spec=tuple(tuple(d) for d in spec)
     if type(tokens)!=list or not tokens: return 'No expression'
     if len(tokens)>25: return 'Too long'
     inputs=dict(zip('abc',spec))

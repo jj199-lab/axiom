@@ -6,7 +6,7 @@ class Trial(unittest.TestCase):
     def setUp(self):
         self.keys={r:Keypair.create_from_uri('//Alice//'+r) for r in s.ROLES}
         self.addr={r:k.ss58_address for r,k in self.keys.items()}
-        self.g=dict(netuid=760,name='AXIOM',owner_hotkey=self.addr['validator'],hotkeys=list(self.addr.values()),coldkeys=['a']*4,owner_coldkey='a',active=[True]*4,validator_permit=[True,False,False,False],commit_reveal_weights_enabled=True,min_allowed_weights=1,weights_version=0)
+        self.g=dict(network_registered_at=8718812,netuid=760,name='AXIOM',owner_hotkey=self.addr['validator'],hotkeys=list(self.addr.values()),coldkeys=['a']*4,owner_coldkey='a',active=[True]*4,validator_permit=[True,False,False,False],commit_reveal_weights_enabled=True,min_allowed_weights=1,weights_version=0)
     def test_permit(self):
         self.g['validator_permit'][0]=False
         with self.assertRaises(ValueError):s.roster(self.g,self.addr)
@@ -21,16 +21,30 @@ class Trial(unittest.TestCase):
             for role,key in self.keys.items():
                 w=Wallet(name='axiom',hotkey=role,path=d+'/.bittensor/wallets')
                 w.hotkey_file.set_keypair(key,encrypt=False)
-            with s.workers('abc',self.addr) as (ports,proofs):
-                r=s.run(ports,trial=True,seed=42,nonce=17,block=lambda:8719340)
-        r['network']=dict(netuid=760,challenge='abc',sessions=proofs,addresses=self.addr,uids=s.roster(self.g,self.addr))
+            with s.workers(self.addr) as (ports,proofs):
+                a=dict(block=8719338,target=8719340,hash='0x'+'a'*64)
+                seed,nonce=s.derive(a)
+                r=s.run(ports,trial=True,anchor=a,seed=seed,nonce=nonce,block=lambda:'0x'+'b'*64)
+        r['network']=dict(netuid=760,anchor=a,block=a['block'],sessions=proofs,addresses=self.addr,uids=s.roster(self.g,self.addr))
         r['validator_signature']=s.sign_message_key(s.message('round',r),self.keys['validator'])
         r=json.loads(json.dumps(r))
         cmd=s.preview(r,self.g)
         from audit import audit
         with self.assertRaises(ValueError):audit({k:v for k,v in r.items() if k not in ("network","validator_signature")})
         self.assertIn('--dry-run',cmd)
-        self.assertEqual(set(json.loads(cmd[cmd.index('--weights')+1])),{'1','2'})
+        self.assertEqual(set(json.loads(cmd[cmd.index('--weights')+1])),{str(i) for i,m in enumerate(r['miners'],1) if m['points']>0})
+        import asyncio,copy
+        with patch.object(s,'snapshot',return_value=(self.g,a['hash'])),patch.object(s,'target_hash',return_value=r['height']):
+            asyncio.run(s.verify_chain(r))
+            altered=copy.deepcopy(self.g)
+            altered['owner_hotkey']='wrong'
+            with patch.object(s,'snapshot',return_value=(altered,a['hash'])):
+                with self.assertRaises(ValueError):asyncio.run(s.verify_chain(r))
+        wrong=copy.deepcopy(r)
+        wrong['network']['uids']['formula']=-1
+        del wrong['validator_signature']
+        wrong['validator_signature']=s.sign_message_key(s.message('round',wrong),self.keys['validator'])
+        with self.assertRaises(ValueError):s.validate(wrong)
         self.g['commit_reveal_weights_enabled']=False
         with self.assertRaises(ValueError):s.preview(r,self.g)
         r['miners'][0]['weight']=0

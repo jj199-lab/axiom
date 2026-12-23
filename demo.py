@@ -58,11 +58,14 @@ if __name__=='__main__':
     parser.add_argument('--guest-port',type=int)
     opts=parser.parse_args()
     if opts.guest_port is not None and not 1024<=opts.guest_port<=65535: parser.error('Invalid guest port')
-    with services() as ports, HTTPServer(('127.0.0.1',8771),Handler) as server:
-        if opts.guest_port: ports['guest']=opts.guest_port
+    with services() as ports, HTTPServer(('127.0.0.1',8772),Handler) as server:
+        if opts.guest_port:
+            import asyncio,wire,proof
+            info=asyncio.run(wire.request(opts.guest_port,'identity',{}))
+            ports['peer_0']=proof.Endpoint(opts.guest_port,info['key'])
         server.ports=ports
         server.history=json.loads(HISTORY.read_text()) if HISTORY.exists() else []
         record(server)
-        print('AXIOM 0.7 | http://127.0.0.1:8771 | Ctrl+C to stop',flush=True)
+        print('AXIOM 0.8 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass

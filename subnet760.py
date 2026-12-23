@@ -1,52 +1,64 @@
 """Local registered-hotkey trial. No chain writes or external listeners."""
-import argparse,json,subprocess,sys,secrets,hashlib,asyncio
+import argparse,json,subprocess,sys,hashlib,asyncio
 from pathlib import Path
 from contextlib import contextmanager
 from bittensor.wallet import Wallet
 from bittensor.wallets import verify_message,sign_message_key
-from lab import run,ROOT,POLICIES
-from proof import Endpoint,verify
-from network_round import seed
+from lab import run,ROOT
+from proof import Endpoint
+
 ROLES=['validator','formula','basic','constant']
 NAMES=dict(zip(ROLES,['validator','search','basic','constant']))
 def need(ok,why):
     if not ok: raise ValueError(why)
 def message(kind,data):
-    return 'AXIOM/test/760/v7/'+kind+'/'+hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+    return 'AXIOM/test/760/v8/'+kind+'/'+hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 def check(kind,data,proof,address):
     need(proof['ss58']==address and verify_message(message(kind,data),proof['signature'],address,crypto_type=1),'Invalid '+kind+' signature')
 def graph():
     return json.loads(subprocess.check_output(['btcli','query','metagraph','--netuid','760','--network','test','--json'],timeout=60))
+import re
+from wire import digest,request
+import bittensor as bt
+
 def roster(g,addresses):
-    need(g['netuid']==760 and g['name']=='AXIOM','Wrong subnet')
-    need(set(addresses)==set(ROLES) and len(set(addresses.values()))==4,'Expected four distinct roles')
+    need(g['netuid']==760 and g['name']=='AXIOM' and g['network_registered_at']==8718812,'Wrong subnet')
+    need(set(ROLES)<=set(addresses) and len(set(addresses.values()))==len(addresses),'Duplicate or missing roles')
     need(g['owner_hotkey']==addresses['validator'],'Owner mismatch')
-    ids={r:g['hotkeys'].index(addresses[r]) for r in ROLES}
+    ids={r:g['hotkeys'].index(addr) for r,addr in addresses.items()}
     need(g['validator_permit'][ids['validator']],'Validator permit missing')
-    need(all(g['active'][i] and g['coldkeys'][i]==g['owner_coldkey'] for i in ids.values()),'Inactive or mismatched owner')
+    need(all(g['active'][i] for i in ids.values()),'Inactive hotkey')
+    need(all(g['coldkeys'][ids[r]]==g['owner_coldkey'] for r in ROLES),'Unexpected reference owner')
     return ids
-def trial_worker(role,challenge):
-    from miner import Miner,HTTPServer,Ed25519PrivateKey,Encoding,PublicFormat
-    key=Wallet(name='axiom',hotkey=role).hotkey
-    with HTTPServer(('127.0.0.1',0),Miner) as svc:
-        svc.policy=NAMES[role]
-        svc.key=Ed25519PrivateKey.generate()
-        pub=svc.key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw).hex()
-        att=sign_message_key(message('session',[role,challenge,pub]),key)
-        print(json.dumps([svc.server_port,pub,att]),flush=True)
-        svc.serve_forever()
+
+def trial_worker(role,wallet,hotkey,port):
+    from miner import serve
+    key=Wallet(name=wallet,hotkey=hotkey or role).hotkey
+    serve(NAMES[role],port,lambda pub:dict(key=pub,att=sign_message_key(message('session',[760,pub]),key)))
+
 @contextmanager
-def workers(challenge,addresses):
+def workers(addresses,peers=(),g=None):
     children=[]
     ports,proofs={},{}
     try:
-        for role in ROLES[1:]:
-            p=subprocess.Popen([sys.executable,str(ROOT/'subnet760.py'),'--worker',role,challenge],stdout=subprocess.PIPE,text=True)
-            children.append(p)
-            port,pub,att=json.loads(p.stdout.readline())
-            check('session',[role,challenge,pub],att,addresses[role])
+        for role in ROLES[1:]+[None]*len(peers):
+            if role:
+                p=subprocess.Popen([sys.executable,str(ROOT/'subnet760.py'),'--serve-role',role],stdout=subprocess.PIPE,text=True)
+                children.append(p)
+                port=int(p.stdout.readline().split()[0])
+            else:
+                port=peers[len(ports)-3]
+            info=asyncio.run(request(port,'identity',{}))
+            need(info,'Missing session identity')
+            pub,att=info['key'],info['att']
+            if not role:
+                addr=att['ss58']
+                need(addr not in addresses.values(),'Duplicate peer')
+                role='peer_'+str(g['hotkeys'].index(addr))
+                addresses[role]=addr
+            check('session',[760,pub],att,addresses[role])
             proofs[role]=att
-            ports[NAMES[role]]=Endpoint(port,pub)
+            ports[NAMES.get(role,role)]=Endpoint(port,pub)
         yield ports,proofs
     finally:
         for p in children:
@@ -59,55 +71,103 @@ def validate(r):
     audit(r)
     n=r['network']
     check('round',{k:v for k,v in r.items() if k!='validator_signature'},r['validator_signature'],n['addresses']['validator'])
-    need(n['netuid']==760 and set(n['uids'])==set(ROLES) and len(set(n['uids'].values()))==4,'Incorrect trial network')
-    need(len(set(n['addresses'].values()))==4,'Duplicate address')
-    tasks=[{k:v for k,v in t.items() if k not in ('audit','formula')} for t in r['tasks']]
-    need([m['name'] for m in r['miners']]==POLICIES,'Missing miner')
-    for role,m in zip(ROLES[1:],r['miners']):
-        p=m['receipt']
-        need(p and m['status']=='online','Missing reply')
-        check('session',[role,n['challenge'],p['key']],n['sessions'][role],n['addresses'][role])
-        verify(tasks=tasks,**p)
-        need(p['answers']==[c['tokens'] for c in m['checks']],'Graded expression mismatch')
+    a=n['anchor']
+    h=a['block']
+    need(type(h)==int and h>=8718812 and a['target']==h+2 and h==n['block'],'Invalid chronology')
+    need(all(type(v)==str and re.fullmatch('0x[a-f0-9]{64}',v) for v in (a['hash'],r['height'])) and a['hash']!=r['height'],'Invalid hashes')
+    need((r['seed'],r['nonce'])==derive(a),'Wrong randomness')
+    ids=n['uids']
+    roles=ROLES+[m['name'] for m in r['miners'][3:]]
+    need(n['netuid']==760 and set(ids)==set(n['addresses'])==set(roles) and set(n['sessions'])==set(roles[1:]),'Invalid roles')
+    need(len(set(ids.values()))==len(set(n['addresses'].values()))==len(roles) and all(type(u)==int and 0<=u<256 for u in ids.values()),'Invalid UID or address')
+    for role,m in zip(roles[1:],r['miners']):
+        if role.startswith('peer_'):need(role=='peer_'+str(ids[role]),'Wrong peer UID')
+        check('session',[760,m['receipt']['key']],n['sessions'][role],n['addresses'][role])
+
+def derive(a):
+    return digest(['seed',a['hash']]),int(digest(['nonce',a['hash']])[:32],16)
+
+async def snapshot(height=None):
+    async with bt.Client(network='test') as c:
+        tip=await c.finalized_block()
+        h=height if height is not None else tip
+        need(h<=tip,'Block is not finalized')
+        view=await c.at(h)
+        g=await view.read('metagraph',netuid=760)
+        need(g['block']==h,'Unpinned metagraph')
+        return g,(await view.read('block_info',block=h))['hash']
+
+async def target_hash(target,wait=False):
+    async with bt.Client(network='test') as c:
+        tip=await c.finalized_block()
+        if wait:
+            need(tip<target,'Target already finalized. Restart trial.')
+            while tip<target:
+                await asyncio.sleep(2)
+                tip=await c.finalized_block()
+        need(tip>=target,'Unfinalized target')
+        return (await c.read('block_info',block=target))['hash']
+
+async def verify_chain(r):
+    validate(r)
+    n=r['network']
+    g,b=await snapshot(n['block'])
+    need(b==n['anchor']['hash'] and roster(g,n['addresses'])==n['uids'],'Historical roster or anchor mismatch')
+    need(await target_hash(n['anchor']['target'])==r['height'],'Target mismatch')
+
 def preview(r,g):
     validate(r)
     n=r['network']
     ids=roster(g,n['addresses'])
     need(ids==n['uids'],'UID changed')
     need(g['commit_reveal_weights_enabled'],'Commit-reveal disabled')
-    need(len(g['hotkeys'])==4,'Additional miners detected. Closed trial preview disabled.')
-    weights={str(ids[role]):m['weight'] for role,m in zip(ROLES[1:],r['miners']) if m['weight']>0}
+    need(set(ids.values())==set(range(len(g['hotkeys']))),'Include all registered peers before preview')
+    weights={str(ids[role]):m['weight'] for role,m in zip(ROLES[1:]+[m['name'] for m in r['miners'][3:]],r['miners']) if m['weight']>0}
     need(len(weights)>=max(1,g['min_allowed_weights']),'Insufficient positive scores')
     return ['btcli','tx','set-weights','--network','test','--netuid','760','-w','axiom','-H','validator','--weights',json.dumps(weights,separators=(',',':')),'--version-key',str(int(g['weights_version'])),'--dry-run']
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--worker',nargs=2,help=argparse.SUPPRESS)
+    ap.add_argument('--serve-role',choices=ROLES[1:])
+    ap.add_argument('--wallet',default='axiom')
+    ap.add_argument('--hotkey')
+    ap.add_argument('--port',type=int,default=0)
+    ap.add_argument('--peer-port',type=int,action='append',default=[])
     ap.add_argument('--check',action='store_true')
     ap.add_argument('--preview',action='store_true')
     ap.add_argument('--verify',type=Path)
+    ap.add_argument('--verify-chain',type=Path)
     a=ap.parse_args()
-    if a.worker:return trial_worker(*a.worker)
-    if a.verify:
-        r=json.loads(a.verify.read_text())
+    if a.serve_role:return trial_worker(a.serve_role,a.wallet,a.hotkey,a.port)
+    if a.verify or a.verify_chain:
+        from verify_round import check as read_report
+        r=read_report(a.verify_chain or a.verify)
         validate(r)
-        print('Session bindings, miner receipts and validator signature verified against embedded keys')
+        if a.verify_chain:
+            asyncio.run(verify_chain(r))
+            print('Historical testnet roster, permit and finalized hashes confirmed')
         return
+    need(len(a.peer_port)<=9 and all(1024<=v<=65535 for v in a.peer_port),'Invalid peer ports')
     addresses={role:Wallet(name='axiom',hotkey=role).hotkey.ss58_address for role in ROLES}
     g=graph()
-    ids=roster(g,addresses)
-    print('AXIOM testnet 760 | block',g['block'],'| validator permit confirmed | UIDs',ids,flush=True)
+    print('AXIOM testnet 760 | block',g['block'],'| reference UIDs',roster(g,addresses),flush=True)
     if a.check:return
-    challenge=secrets.token_hex(32)
-    with workers(challenge,addresses) as (ports,proofs):
-        r=run(ports,block=seed,trial=True)
-    r['network']=dict(challenge=challenge,sessions=proofs,addresses=addresses,uids=ids,block=g['block'],netuid=760)
+    with workers(addresses,a.peer_port,g) as (ports,proofs):
+        g,b=asyncio.run(snapshot())
+        ids=roster(g,addresses)
+        anchor=dict(block=g['block'],hash=b,target=g['block']+2)
+        seed,nonce=derive(anchor)
+        async def wait():
+            return await asyncio.wait_for(target_hash(anchor['target'],True),120)
+        r=run(ports,block=lambda:asyncio.run(wait()),trial=True,anchor=anchor,seed=seed,nonce=nonce)
+    r['network']=dict(anchor=anchor,sessions=proofs,addresses=addresses,uids=ids,block=g['block'],netuid=760)
     r['validator_signature']=sign_message_key(message('round',r),Wallet(name='axiom',hotkey='validator').hotkey)
     validate(r)
-    path=ROOT/('trial-'+str(r['height'])+'-'+challenge[:8]+'.json')
+    path=ROOT/('trial-'+str(g['block'])+'-'+r['commit'][:8]+'.json')
     path.write_text(json.dumps(r,indent=2))
-    for m in r['miners']:print(m['name'],m['points'],'/ 256',round(m['weight']*100,2),'%')
-    print('Verified signed local round',path.name,flush=True)
+    for m in r['miners']:print(m['name'],m['points'],'/ 192',round(m['weight']*100,2),'%')
+    print('Signed trial saved',path.name,flush=True)
     if a.preview:
+        asyncio.run(verify_chain(r))
         command=preview(r,graph())
         print('Dry run only',command,flush=True)
         subprocess.run(command,check=True,timeout=100)

@@ -9,5 +9,4 @@ def seed():
     return asyncio.run(asyncio.wait_for(height(),timeout=45))
 if __name__=="__main__":
     with services() as ports: result=run(ports,block=seed)
-    result["block_source"]="Bittensor testnet finalized block height after miner responses"
     print(json.dumps(result,indent=2))

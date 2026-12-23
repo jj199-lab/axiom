@@ -21,6 +21,7 @@ def infer(task,policy):
     if policy=='constant':
         y=F(samples[0]['y'])
         return [str(y.numerator),str(y.denominator),'/'] if y>=0 and max(len(str(y.numerator)),len(str(y.denominator)))<=10 else []
+    if F(task["tolerance"]):return regress(task,policy=="search")
     spec=[tuple(d) for d in task['dimensions']]
     for expr in candidates(policy):
         if dimension(expr,spec)!='Pass': continue
@@ -31,24 +32,59 @@ def infer(task,policy):
             continue
     return []
 
+from science import regress
+from wire import digest,decode,valid_answers
+import secrets,re
+
 class Miner(BaseHTTPRequestHandler):
-    def log_message(self,*args): pass
+    def log_message(self,*args):pass
+    def setup(self):
+        super().setup()
+        self.connection.settimeout(3)
+    def dispatch(self,body):
+        s=self.server
+        if self.path=='/identity':return s.identity
+        challenge=body['challenge']
+        if not re.fullmatch(r'[a-f0-9]{64}:[a-z0-9_-]{1,64}',challenge):raise ValueError()
+        if self.path=='/reveal':
+            return s.pending.pop(challenge)
+        if self.path!='/commit' or challenge in s.pending:raise ValueError()
+        tasks=body['tasks']
+        if type(tasks)!=list or len(tasks)!=8:raise ValueError()
+        for t in tasks:
+            if set(t)!=set(('examples','dimensions','tolerance')) or len(t['examples'])!=12:raise ValueError()
+            if t['tolerance'] not in ('0','1/50'):raise ValueError()
+            for e in t['examples']:
+                if set(e['x'])!=set('abc') or any(type(v)!=int or not 0<=v<=5000 for v in e['x'].values()):raise ValueError()
+                if not re.fullmatch(r'-?[0-9]{1,32}(/[0-9]{1,32})?',e['y']):raise ValueError()
+        answers=[infer(t,s.policy) for t in tasks]
+        valid_answers(answers)
+        salt=secrets.token_hex(16)
+        h=digest([challenge,s.pub,salt,answers])
+        if len(s.pending)>=16:s.pending.pop(next(iter(s.pending)))
+        if len(s.pending)>=32:s.pending.pop(next(iter(s.pending)))
+        s.pending[challenge]=[answers,salt,s.key.sign(payload(challenge,tasks,answers)).hex()]
+        return dict(hash=h,sig=s.key.sign(payload(challenge+'/commit',tasks,h)).hex())
     def do_POST(self):
-        if self.path!='/solve': return self.send_error(404)
-        n=int(self.headers.get('Content-Length','0'))
-        if not 0<n<=32768: return self.send_error(400)
-        tasks=json.loads(self.rfile.read(n))
-        answers=[infer(t,self.server.policy) for t in tasks]
-        signature=self.server.key.sign(payload(self.headers['X-Challenge'],tasks,answers))
-        data=json.dumps([answers,signature.hex()]).encode()
+        try:
+            n=int(self.headers['Content-Length'])
+            if not 0<n<=32768:raise ValueError()
+            data=json.dumps(self.dispatch(decode(self.rfile.read(n)))).encode()
+        except (TypeError,KeyError,AttributeError,ValueError,IndexError,ArithmeticError,OSError,RecursionError):
+            return self.send_error(400)
         self.send_response(200)
         self.send_header('Content-Type','application/json')
+        self.send_header('Content-Length',str(len(data)))
         self.end_headers()
         self.wfile.write(data)
 
-if __name__=='__main__':
-    with HTTPServer(('127.0.0.1',0),Miner) as service:
-        service.policy=sys.argv[1]
+def serve(policy,port=0,attest=None):
+    with HTTPServer(('127.0.0.1',port),Miner) as service:
+        service.policy=policy
+        service.pending={}
         service.key=Ed25519PrivateKey.generate()
-        print(service.server_port,service.key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw).hex(),flush=True)
+        service.pub=service.key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw).hex()
+        service.identity=attest(service.pub) if attest else dict(key=service.pub)
+        print(service.server_port,service.pub,flush=True)
         service.serve_forever()
+if __name__=='__main__':serve(sys.argv[1])

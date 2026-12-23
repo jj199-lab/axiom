@@ -1,7 +1,10 @@
 import json,sys
 from verify_round import check
 a=check(sys.argv[1])
-if a.get('version')==7:
+if a.get('version')==8:
+    if "network" in a or len(a["miners"])>3:
+        print("Signed answers rescored. Standalone solver replay is only for local reference rounds.")
+        sys.exit(0)
     from lab import run,services
 else:
     from legacy import run,services
