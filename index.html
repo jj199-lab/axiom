@@ -3,63 +3,123 @@
 *{box-sizing:border-box}body{margin:0;background:#0a151b;color:#eff7f6;font:15px/1.5 system-ui,sans-serif;--mint:#74efbc;--sub:#9bb4bd;--line:#294049}main{max-width:1200px;margin:auto;padding:24px 4vw 60px}header,.row,.pair,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid var(--line)}.brand{letter-spacing:4px;font-size:19px;font-weight:750}.brand svg{vertical-align:middle;margin-right:10px}small,.mono,code{font:13px/1.6 monospace;color:var(--sub)}small{letter-spacing:1.3px;font-size:11px;text-transform:uppercase}.status{border:1px solid #326451;border-radius:30px;padding:6px 14px;color:var(--mint)}h1{font-size:clamp(32px,4vw,52px);letter-spacing:-2px;line-height:1.15;margin:10px 0}p{color:var(--sub);margin:5px 0 14px}h2{font-size:20px;letter-spacing:-.5px;margin:0 0 12px}.intro{margin:32px 0 22px}button,select{cursor:pointer;background:#15272f;color:inherit;border:1px solid #38525b;border-radius:9px;font:inherit;padding:11px 15px}button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.6}#start{color:#09221e;background:var(--mint);font-weight:700}.cards,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px;margin:14px 0 24px}article,section{border:1px solid var(--line);border-radius:15px;background:#101f27;padding:20px;min-width:0}article b{font-size:17px}strong{font-size:34px;letter-spacing:-1px}meter{display:none}.bar{height:6px;background:#293b45;border-radius:8px;margin:8px 0 15px;overflow:hidden}.bar div{height:100%;background:var(--mint)}.grid{grid-template-columns:1.18fr 1fr}.cell{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1.7fr repeat(var(--count,3),minmax(0,1fr));gap:6px;align-items:center;font-size:13px}.cell span{text-align:center}.cell button{border:0;padding:8px 2px;color:#9ceac5;background:#173b34;font:13px monospace}.cell button.bad{color:#fbb796;background:#382e2c}.cell button.current{outline:2px solid white}.box{padding:14px;background:#0a171e;border-radius:10px;margin:14px 0;overflow-wrap:anywhere}code{color:var(--mint);font-size:16px}.sub{color:var(--sub)}.accent{color:var(--mint)}.bad{color:#ffb498}.pair{margin:9px 0}select{max-width:100%;padding:7px;font-size:13px}footer{color:var(--sub);font-size:13px}#error{color:#ffb498}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}article,section{padding:14px}.intro{margin-top:20px}.tools{gap:8px}.cell{font-size:12px}main{padding:16px}.brand{font-size:16px}}
 #seed{overflow-wrap:anywhere;min-width:0}</style>
-<main><header><div class=brand><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="#74efbc" stroke-width="3"><path d="M2 27L16 3L30 27H18L13 18M6 20H12"/></svg>AXIOM</div><small>Validator lab &nbsp; / &nbsp; 1.0</small><small class=status id=status>Connecting</small></header>
-<details id="pilot">
-<summary>Experimental benchmark &nbsp; / &nbsp; Pipeline loss &nbsp; · &nbsp; 6 measured operating points</summary>
-<section>
-<div class=row><h2>Can a model predict high-flow losses?</h2><a href="/experiment" download="pipeline-report.json">Export benchmark JSON</a></div>
-<p>Fit on the four lowest Reynolds numbers. Evaluate on the two highest. This public pilot has no effect on subnet weights.</p>
-<div id="pipePlot">Loading measurements…</div>
-<div class="scroll"><table id="pipeResults"></table></div>
-<p id="pipeVerdict"></p>
-<details><summary>Inspect measurements and predictions</summary>
-<div class="scroll"><table id="pipeRows"></table></div></details>
-<p>Source · Santos-Ruiz et al. (2020), <a href="https://doi.org/10.3390/mca25030056">Table 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. K includes pipe and fitting losses. Public data cannot demonstrate independent discovery.</p>
-</section></details>
+<main><header><div class=brand><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="#74efbc" stroke-width="3"><path d="M2 27L16 3L30 27H18L13 18M6 20H12"/></svg>AXIOM</div><small>Validator lab &nbsp; / &nbsp; 1.1</small><small class=status id=status>Connecting</small></header>
 <style>
-#pilot{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#101f27}
-#pilot summary{cursor:pointer;padding:16px;color:var(--mint);font-weight:600}
-#pilot a{color:var(--mint)}
-#pilot table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
-#pilot td,#pilot th{padding:9px;text-align:right;border-bottom:1px solid var(--line)}
-#pilot :is(td,th):first-child{text-align:left}
-#pilot .scroll{overflow-x:auto}
-#pilot p{margin-top:16px}
-#pipePlot{overflow:auto}
-#pipePlot svg{width:100%;min-width:580px;max-height:365px}
+#field{margin-top:25px}#field h1{font-size:clamp(30px,4vw,52px);letter-spacing:-1.5px}
+#field a{color:var(--mint)}#field .row{flex-wrap:wrap;gap:12px}
+#field table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+#field th,#field td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line)}
+#field td:first-child,#field th:first-child{text-align:left}
+#field .scroll{overflow:auto}#plot svg{min-width:560px;width:100%;max-height:330px}
+#field button,#field select{padding:10px 14px;font-size:14px}
+#field select{max-width:100%;width:auto}
+#field .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+#field p{margin:10px 0}#field .verdict{background:#0a191f;padding:12px 18px;border-left:3px solid var(--mint);overflow-wrap:anywhere}
+#field .verdict b{color:var(--mint)}
+#chainbar{margin:20px 0}#pointRead{font-variant-numeric:tabular-nums}
 </style>
+<div id=field>
+<div class=row id=chainbar><small id=ledger>Loading saved subnet 760 snapshot…</small><button id=live>Refresh testnet weights</button></div>
+<small class=accent>Experimental benchmark &nbsp; / &nbsp; Public data</small>
+<h1>Can a model predict higher flows?</h1>
+<p>314 measurements across a pipeline and 22 yacht hulls. Each model faces the highest flows or speeds in its series. These trials do not change subnet weights.</p>
+<div class=row><div class=tools><button id=localField>Run local competition</button><button id=savedField>Load signed subnet trial</button></div>
+<div class=tools><a id=paper href=/field.html download=AXIOM-report.html>Download report</a><a id=proofFile href=/field download=AXIOM-field.json>Evidence JSON</a></div></div>
+<p id=scope aria-live=polite></p>
+<section>
+<div class=row><h2 id=target>Pipeline loss</h2><select id=series aria-label="Select measured series"></select></div>
+<p id=split></p>
+<div class=legend id=legend></div>
+<div id=plot class=scroll></div>
+<div class=row><select id=point aria-label="Inspect a measurement"></select><span id=pointRead></span></div>
+<p class=verdict id=verdict></p>
+<div class=scroll><table id=fieldTable></table></div>
+<p>Each prediction must be positive. Every held-out error must be ≤ 5% and mean absolute percentage error (MAPE) must beat both baselines. Invalid fits show diagnostic errors where available.</p>
+</section>
+<section style="margin-top:18px"><small class=accent>Delft yacht series · 308 measurements</small><h2>Which models qualified across 22 hulls?</h2>
+<p>Each hull uses ten training speeds and four faster test speeds. The 88 test points measure extrapolation within known geometries.</p>
+<div class=scroll><table id=hullTable></table></div>
+<p>Public data can be known to miners. These results test the scoring pipeline and cannot establish independent discovery. <a href="https://doi.org/10.24432/C5XG7R">UCI yacht data</a> · <a href="https://doi.org/10.3390/mca25030056">Pipeline table</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</section></div>
 <script>
-(async function(){
- const get=id=>document.getElementById(id)
+(()=>{
+const $=id=>document.getElementById(id),post={method:'POST',headers:{'X-Axiom':'local'}}
+const colors=['#ffa789','#bca9ff','#74efbc','#75cfff','#e7cc69'],label=k=>({search:'Formula',basic:'Basic',constant:'Constant'})[k]||k
+const percent=x=>x==null?'—':(100*x).toFixed(3)+'%',num=x=>x==null?'—':Number(x.toPrecision(6))
+let data,t,entries
+function equation(tokens,symbol){
+ const stack=[]
+ for(const v of tokens){
+  if(['+','-','*','/'].includes(v)){const b=stack.pop(),a=stack.pop();stack.push('('+a+' '+v+' '+b+')')}
+  else stack.push(v=='a'?symbol:v)
+ }
+ return stack[0]
+}
+async function ledger(live){
+ const b=$('live');b.disabled=true
  try{
- const data=await(await fetch('/experiment')).json()
- const {rows,models}=data, colors=['#ffa789','#bca9ff','#74efbc']
- const x=r=>65+(r-50000)/55000*760,y=k=>22+(52-k)*28
- let svg='<svg role="img" aria-label="Total loss coefficient versus Reynolds number with two highest flows held out" viewBox="0 0 850 355" fill="#b4c9cd" font-size="14">'
- const cut=x((rows[3].Re+rows[4].Re)/2)
- svg+='<rect fill="#25404a" x="'+cut+'" y="22" width="'+(825-cut)+'" height="280"/><text x="70" y="16">K · Total loss coefficient</text><text x="'+(cut+10)+'" y="16">Held out</text>'
- for(let k=42;k<=52;k+=2)svg+='<path stroke="#37505b" d="M65 '+y(k)+'H825"/><text x="32" y="'+(y(k)+5)+'">'+k+'</text>'
- for(let n=50;n<=100;n+=10)svg+='<text x="'+x(n*1000)+'" text-anchor="middle" y="324">'+n+'k</text>'
- svg+='<text x="425" y="348" text-anchor="middle">Reynolds number</text>'
- const percent=v=>(100*v).toFixed(3)+'%'
- let scores='<tr><th>Model</th><th>Error · row 5</th><th>Error · row 6</th><th>Mean error</th></tr>'
- Object.entries(models).forEach(([name,m],i)=>{
-   const pts=m.predictions.map((v,j)=>x(rows[j].Re)+','+y(v)).join(' ')
-   svg+='<polyline stroke="'+colors[i]+'" stroke-width="2.6" fill="none" points="'+pts+'"/>'
-   scores+='<tr><td style="color:'+colors[i]+'">'+name+'</td>'+[...m.errors,m.mape].map(v=>'<td>'+percent(v)+'</td>').join('')+'</tr>'
- })
- for(const r of rows)svg+='<circle cx="'+x(r.Re)+'" cy="'+y(r.K)+'" r="5" fill="white" stroke="#08151b" stroke-width="2"/>'
- get('pipePlot').innerHTML=svg+'</svg><p>White dots show K derived from measurements. Lines connect model predictions at those six flows.</p>'
- get('pipeResults').innerHTML=scores
- const m=models.Candidate
- get('pipeVerdict').textContent=(m.qualified?'Qualified':'Did not qualify')+' · '+m.credit.toFixed(2)+'/100 after '+(m.penalty*100).toFixed(1)+'% complexity penalty. Existing basic fit on 100,000 / Re. Each error must stay within 5% and mean error must beat both baselines.'
- get('pipeRows').innerHTML='<tr>'+['Range','Inlet m','Outlet m','Flow m³/s','ν m²/s','Re','K','Linear','Power law','Candidate'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map((r,i)=>'<tr>'+[i<4?'Train':'Test',...Object.values(r.raw),r.Re.toFixed(1),r.K.toFixed(4),...Object.values(models).map(m=>m.predictions[i].toFixed(4))].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
- }catch{get('pipePlot').textContent='Benchmark unavailable. Check the dataset and server logs.'}
+ const resp=await fetch(live?'/live':'/snapshot',live?post:{})
+ if(!resp.ok)throw Error()
+ const d=await resp.json(),row=d.weights['0']||{}
+ $('ledger').textContent='Testnet 760 · '+(live?'Finalized':'Saved')+' block '+d.block+' · UID 0 '+(Object.entries(row).map(([uid,w])=>'to UID '+uid+' · '+(100*w).toFixed(1)+'%').join(', ')||'no weights')
+ }catch{$('ledger').textContent='Testnet read unavailable. See subnet760-snapshot.json for the recorded state.'}
+ finally{b.disabled=false}
+}
+$('live').onclick=()=>ledger(true);ledger(false)
+function inspect(i){
+ $('point').value=i
+ const [x,y]=t.rows[i]
+ $('pointRead').textContent=(i<t.train?'Train':'Test')+' · '+(t.id=='pipeline'?'Re ':'Fn ')+num(x)+' · Measured target '+num(y)
+ $('fieldTable').innerHTML='<tr><th>Model<th>Prediction<th>Error here<th>Test MAPE<th>Credit<th>Outcome</tr>'+entries.map(([k,v])=>{
+ const p=v.predictions?.[i]
+ return '<tr><td>'+label(k)+'<td>'+num(p)+'<td>'+percent(p==null?null:Math.abs(p/y-1))+'<td>'+percent(v.mape)+'<td>'+(v.credit?.toFixed(2)??'—')+'<td>'+(!v.tokens?'Baseline':!data.receipts[k]?'Unavailable':v.reason||(v.qualified?'Qualified':'Did not qualify'))+'</tr>'
+ }).join('')
+}
+function draw(){
+ t=data.results.cases[+$('series').value];entries=Object.entries(t.models)
+ const pipe=t.id=='pipeline',sym=pipe?'Re':'Fn',xvalues=t.rows.map(r=>r[0]),ys=t.rows.map(r=>r[1])
+ $('target').textContent=pipe?'Total pipeline loss coefficient K':'Residuary resistance per displacement weight'
+ $('split').textContent=t.train+' training points · '+(ys.length-t.train)+' held out (shaded) · '+(pipe?'Reynolds number':'Froude number')+' · Select any dot to inspect.'
+ $('legend').innerHTML='<span>● Measurements</span>'+entries.map(([k,v],i)=>'<span style="color:'+colors[i%5]+'">━ '+label(k)+'</span>').join('')
+ const all=ys.concat(entries.flatMap(([,v])=>v.predictions||[])),lo=Math.min(...all),hi=Math.max(...all)
+ const X=v=>65+760*(v-xvalues[0])/(xvalues.at(-1)-xvalues[0]),Y=v=>262-218*(v-lo)/(hi-lo)
+ const cut=X((xvalues[t.train-1]+xvalues[t.train])/2)
+ let s='<svg viewBox="0 0 850 310" fill="#bad1d3" font-size="14"><rect fill="#243e49" x="'+cut+'" y="24" width="'+(840-cut)+'" height="256"/><text x="'+cut+'" y="18">Held out</text>'
+ for(let i=0;i<=4;i++){
+ const v=lo+(hi-lo)*i/4
+ s+='<path stroke="#38505a" d="M65 '+Y(v)+'H835"/><text x="4" y="'+(4+Y(v))+'">'+v.toFixed(2)+'</text>'
+ }
+ entries.forEach(([,v],i)=>{if(v.predictions)s+='<polyline stroke="'+colors[i%5]+'" stroke-width="2.4" fill="none" points="'+v.predictions.map((p,j)=>X(xvalues[j])+','+Y(p)).join(' ')+'"/>'})
+ ys.forEach((v,i)=>{const x=X(xvalues[i]);s+='<circle data-i="'+i+'" style="cursor:pointer" cx="'+x+'" cy="'+Y(v)+'" r="6" fill="white" stroke="#07171b" stroke-width="2"><title>'+sym+' '+num(xvalues[i])+' · '+num(v)+'</title></circle><text x="'+x+'" y="302" text-anchor="middle">'+(pipe?Math.round(xvalues[i]):xvalues[i])+'</text>'})
+ $('plot').innerHTML=s+'</svg>'
+ $('point').innerHTML=ys.map((_,i)=>'<option value="'+i+'">Point '+(i+1)+'</option>').join('')
+ $('verdict').textContent=t.winners.map(k=>label(k)+' qualified · '+(pipe?'K':'Resistance')+' = '+equation(t.models[k].tokens,sym)).join(' | ')||'No model qualified. No credit awarded for this series.'
+ inspect(t.train)
+}
+$('point').onchange=()=>inspect(+$('point').value)
+$('plot').onclick=e=>{if(e.target.dataset.i!=null)inspect(+e.target.dataset.i)}
+$('series').onchange=draw
+async function loadField(mode){
+ const path=mode=='saved'?'/saved':'/field'
+ $('savedField').disabled=$('localField').disabled=true
+ try{
+ const resp=await fetch(path,mode=='new'?post:{})
+ if(!resp.ok)throw Error()
+ data=await resp.json()
+ $('scope').textContent=(data.network?'Saved signatures · embedded UIDs at block '+data.network.block+' · verify roster via CLI':'Local experimental sessions')+' · '+Object.values(data.receipts).filter(Boolean).length+' signed replies of '+Object.keys(data.keys).length
+ $('paper').href=path+'.html';$('proofFile').href=path
+ $('series').innerHTML=data.results.cases.map((c,i)=>'<option value="'+i+'">'+(i?'Yacht hull '+i:'Pipeline')+'</option>').join('')
+ $('hullTable').innerHTML='<tr><th>Model<th>Mean MAPE<th>Invalid fits<th>Qualified</tr>'+Object.entries(data.results.yachts).map(([k,v])=>'<tr><td>'+label(k)+'<td>'+percent(v.mape)+(data.keys[k]?'<td>'+v.invalid+'<td>'+v.qualified+' / 22':'<td>—<td>—')+'</tr>').join('')
+ draw()
+ }catch{$('scope').textContent=mode=='saved'?'No verified saved trial loaded. Run python fieldlab.py --registered first. Previous results remain below.':'Experiment unavailable. Check the server log.'}
+ finally{$('savedField').disabled=$('localField').disabled=false}
+}
+$('localField').onclick=()=>loadField('new');$('savedField').onclick=()=>loadField('saved');loadField('initial')
 })()
 </script>
-<div class="row intro"><div><small class=accent>Engineering model verification</small><h1>Can the formula generalize?</h1><p>Three exact laws. Three noisy fits. Two unscored engineering exercises. Each miner gets 12 examples per task.</p></div><div class=tools><button id=exporter>Export JSON</button><button id=chain>Testnet round</button><button id=start>Run new round</button></div></div>
+<div class="row intro"><div><small class=accent>Synthetic validator lab</small><h1>Can the formula generalize?</h1><p>Three exact laws. Three noisy fits. Two unscored engineering exercises. Each miner gets 12 examples per task.</p></div><div class=tools><button id=exporter>Export JSON</button><button id=chain>Testnet round</button><button id=start>Run new round</button></div></div>
 <div class=row><span class=mono id=seed></span><small>Local miners · Simulated weights</small></div><div id=error></div>
-<section style="margin:16px 0"><div class=row><small class=accent>Bittensor testnet · Read only</small><button id=probe>Check registration window</button></div><div id=chainInfo aria-live=polite>Check the latest finalized block and estimated wait. This does not register a subnet.</div></section><section style="margin:16px 0"><div class=row><small class=accent>AXIOM · Testnet 760</small><button id=trial>View latest signed trial</button></div><div id=trialInfo>Run python subnet760.py --preview in a separate terminal to create a signed local trial.</div></section><div id=cards class=cards></div>
+<section style="margin:16px 0"><div class=row><small class=accent>AXIOM · Testnet 760</small><button id=trial>View latest signed trial</button></div><div id=trialInfo>Run python subnet760.py --preview in a separate terminal to create a signed local trial.</div></section><div id=cards class=cards></div>
 <section style="margin-bottom:20px"><div class=row><b>Score history</b><small id=histTitle></small></div><div id=history></div></section><div class=grid><section><h2>Validation results</h2><p>Choose a cell to inspect the model and its test inputs.</p><div id=matrix></div><p style="margin-top:16px">Cells show hidden hits out of 32. Noisy fits use a 2% tolerance for hits and continuous error for credit. Demo rows earn zero.</p></section>
 <section><small class=accent>Case inspector</small><h2 id=title></h2><div id=detail></div><select aria-label="Choose test case" id=pick></select><div id=sample></div></section></div>
 <footer>Weights use squared scores. Equivalent scored predictions share one group allocation. History is informational. Latency measures the local HTTP request and does not affect rewards. These reference miners search a limited formula library.</footer></main>
@@ -95,18 +155,6 @@ el('trial').onclick=async()=>{
  const response=await fetch('/trial')
  if(!response.ok){el('trialInfo').textContent='No signed trial available. Run python subnet760.py --preview first.';return}
  unpack(await response.json());i=0;j=0;draw()
-}
-el('probe').onclick=async()=>{
- const b=el('probe'),o=el('chainInfo')
- b.disabled=true
- o.textContent='Reading testnet…'
- try{
- const response=await fetch('/status',{method:'POST',headers:{'X-Axiom':'local'}})
- if(!response.ok)throw Error()
- const d=await response.json()
- o.textContent='Finalized block '+d.finalized+' · Latest subnet '+d.latest_netuid+' · Estimated target '+d.estimated_target+' · '+d.remaining+' blocks remaining. Refresh before signing. Eligibility is not guaranteed.'
- }catch{ o.textContent='Testnet unavailable. Check your connection and the server log.' }
- finally{b.disabled=false}
 }
 load('GET')
 </script></html>

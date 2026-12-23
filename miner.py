@@ -50,15 +50,19 @@ class Miner(BaseHTTPRequestHandler):
             return s.pending.pop(challenge)
         if self.path!='/commit' or challenge in s.pending:raise ValueError()
         tasks=body['tasks']
-        if type(tasks)!=list or len(tasks)!=8:raise ValueError()
-        for t in tasks:
-            if set(t)!=set(('examples','dimensions','tolerance')) or len(t['examples'])!=12:raise ValueError()
-            if t['tolerance'] not in ('0','1/50'):raise ValueError()
-            for e in t['examples']:
-                if set(e['x'])!=set('abc') or any(type(v)!=int or not 0<=v<=5000 for v in e['x'].values()):raise ValueError()
-                if not re.fullmatch(r'-?[0-9]{1,32}(/[0-9]{1,32})?',e['y']):raise ValueError()
-        answers=[infer(t,s.policy) for t in tasks]
-        valid_answers(answers)
+        if type(tasks)==list and len(tasks)==23:
+            from fieldlab import answers as field_answers
+            answers=field_answers(tasks,s.policy)
+        else:
+            if type(tasks)!=list or len(tasks)!=8:raise ValueError()
+            for t in tasks:
+                if set(t)!=set(('examples','dimensions','tolerance')) or len(t['examples'])!=12:raise ValueError()
+                if t['tolerance'] not in ('0','1/50'):raise ValueError()
+                for e in t['examples']:
+                    if set(e['x'])!=set('abc') or any(type(v)!=int or not 0<=v<=5000 for v in e['x'].values()):raise ValueError()
+                    if not re.fullmatch(r'-?[0-9]{1,32}(/[0-9]{1,32})?',e['y']):raise ValueError()
+            answers=[infer(t,s.policy) for t in tasks]
+        valid_answers(answers,len(tasks))
         salt=secrets.token_hex(16)
         h=digest([challenge,s.pub,salt,answers])
         if len(s.pending)>=16:s.pending.pop(next(iter(s.pending)))

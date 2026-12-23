@@ -5,8 +5,8 @@ from proof import verify,payload
 def digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
-def valid_answers(answers):
-    if type(answers)!=list or len(answers)!=8:raise ValueError('Need eight answers')
+def valid_answers(answers,count=8):
+    if type(answers)!=list or len(answers)!=count:raise ValueError('Wrong answer count')
     for row in answers:
         if type(row)!=list or len(row)>25 or any(type(t)!=str or not re.fullmatch(r'[abc+*/-]|[0-9]{1,10}',t) for t in row):
             raise ValueError('Malformed expression')
@@ -47,7 +47,7 @@ def check_seal(key,challenge,tasks,seal):
 
 def opening(key,challenge,tasks,seal,response):
     answers,salt,sig=response
-    valid_answers(answers)
+    valid_answers(answers,23 if len(tasks)==23 else 8)
     if type(salt)!=str or len(salt)!=32 or digest([challenge,key,salt,answers])!=seal['hash']:raise ValueError('Commitment mismatch')
     verify(key,challenge,tasks,answers,sig)
     return dict(key=key,challenge=challenge,signature=sig,answers=answers,salt=salt,seal=seal)

@@ -1,11 +1,42 @@
-# AXIOM 1.0 · Can a formula predict the next case?
+# AXIOM 1.1 · Can a formula predict the next case?
 
 Bittensor testnet · Subnet 760 · Build a Subnet
 
-AXIOM compares reusable equations on hidden inputs. A chemical engineering instructor can inspect the proposed model, see how it behaves outside the training range and independently reproduce its score.
+AXIOM compares equations against measured engineering data and synthetic challenges. The two modes have separate evidence, scores and verification commands.
+
+## Run the experimental competition
+
+Use the Python 3.12 setup below. The dashboard starts a local competition and shows a saved testnet observation. **Refresh testnet weights** reads finalized state. Select a series and click any plotted measurement to see individual errors. **Download report** saves a printable HTML analysis. **Evidence JSON** contains the replies for offline verification.
+
+```bash
+python fieldlab.py
+python fieldlab.py --verify FILE
+```
+
+On a configured machine with the axiom validator and three reference hotkeys, use the following commands. Replace FILE with the field JSON path printed by the runner.
+
+```bash
+python fieldlab.py --registered
+python fieldlab.py --verify-chain FILE
+```
+
+The registered command reads the finalized subnet 760 roster and permit, runs the local hotkey workers, saves a validator-signed file, then rechecks the historical roster and hash. It never submits weights. Use **Load signed subnet trial** to inspect the newest saved registered report in the project folder. The browser checks embedded signatures only. The CLI chain check requires historical RPC access. A separate operator running v1.1 can join via --peer-port as described below. The reference keys share an owner. Neither signatures nor registration establish independent operation.
+
+All miners see the training arrays for 23 series. Each signs one commitment covering 23 postfix expressions before revealing. The letter a represents Reynolds number or Froude number, depending on the series. Missing replies score zero. The validator can omit a reply. An experiment has no on-chain rewards. The earlier testnet weight observation concerns synthetic scoring only.
+
+**Public data is not hidden from miners.** Both source files ship with the software. A held-out range tests the evaluation pipeline and does not prove discovery, blind prediction or prior ignorance of measurements.
+
+## Yacht resistance · A second experimental source
+
+[Gerritsma, Onnink and Versluis (1981), Yacht Hydrodynamics, UCI](https://doi.org/10.24432/C5XG7R) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [original file](yacht_hydrodynamics.data). The bundled file is byte-for-byte unchanged. Grouping and metrics are AXIOM transformations. All 308 rows are used without imputation. The five geometry fields identify 22 hulls in first occurrence order. Within each hull predict dimensionless residuary resistance per displacement weight from Froude number. Train on 0.125–0.350, reserve 0.375–0.450 for testing. This gives 220 training measurements and 88 held-out points. This assesses extrapolation in speed for known hulls only.
+
+Each series fits both baselines and uses the pipeline thresholds below. The formula policy uses the existing feature library with a = Froude number and fixed b = c = 1, replaced by literals before submission. Basic uses the existing one-variable regression. Constant uses the first training target. For the pipeline the formula policy uses the manually selected reciprocal feature, basic fits a scaled linear equation and constant uses the first target. No search templates were added.
+
+In the local reference run, no yacht model qualified on any hull. Formula and basic returned nonpositive predictions at some training speeds for all 22 hulls. Their held-out errors remain visible for diagnosis but earn zero. The constant model also failed. The linear and power baselines had 67.724% and 42.600% mean held-out absolute percentage error respectively. Baselines are comparison fits and cannot earn credit. Reported averages include all hulls, or are unavailable if any hull lacks predictions. A model must pass the gates before competing on complexity-adjusted credit. Equal highest credits share the displayed win.
+
 ## Experimental benchmark · Total pipeline loss
 
-Open **Experimental benchmark** in the dashboard or use the CLI. This standalone pilot leaves the synthetic tasks, search grammar, v9 signed report format and testnet weights unchanged.
+The following commands describe the retained v1.0 standalone benchmark. Its unsigned report is separate from v1.1 signed competitions.
 
 **Public data is not hidden from miners.** This tests the evaluation pipeline and does not prove discovery. Only two points are held out. Feature choice, repeated attempts and prior access to the public table can bias results. The reference candidate is a local fit. The report contains no proof of independent participation or when a model was selected.
 
@@ -49,7 +80,7 @@ python demo.py
 
 Open http://127.0.0.1:8772 and select a cell. Export JSON preserves the original nonce. The Testnet round button samples a finalized height for local scoring. Use the CLI below for registered identities. The dashboard never submits weights. Run ./start.sh instead for a fourth local miner that repeats the basic strategy to demonstrate shared credit.
 
-## Verify a round
+## Verify a synthetic round
 
 ```bash
 python replay.py example.json
@@ -59,7 +90,7 @@ python study.py > results.csv
 
 Use python verify_round.py FILE for a downloaded report. The verifier reconstructs the tasks and independently tallies signed answers using the shared generator and math primitives. Local signatures only identify session keys. The original checkpoint, video and evidence.json document an earlier prototype. For v0.7 reports use commit ba90b98, and for v0.8 reports use 54f7d88.
 
-## What earns credit
+## What earns synthetic credit
 
 Each solver receives 12 examples, dimensions and a tolerance for each of eight shuffled tasks. The validator withholds titles, formulas and hidden cases. Input names are permuted. Miners sign a salted commitment to their eight answers before the validator asks anyone to reveal. Each exchange has a three-second deadline. A silent or invalid miner is recorded as unavailable and scores zero; the round still verifies. The validator alone observes this, so the report cannot prove a miner was not censored.
 
@@ -75,7 +106,7 @@ Each task has 24 regular and eight extrapolation checks. Maximum credit is 192. 
 
 The strongest solver shares the generator's candidate families and fits coefficients by least squares. Basic search omits scaling constants and fits individual variables. This measures recovery within a known synthetic family. This synthetic study does not evaluate independent operators or unfamiliar laws.
 
-## Testnet trial
+## Synthetic testnet trial
 
 Owner records show registration at block 8718812, activation at 8718836 and identity at 8719339. The reference hotkeys validator, formula, basic and constant share the axiom wallet. Run on the owner's machine with existing testnet keys.
 

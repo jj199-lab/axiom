@@ -27,6 +27,21 @@ class Handler(BaseHTTPRequestHandler):
         self.send(json.dumps(data).encode(),'application/json')
     def do_GET(self):
         if self.path=='/': self.send((ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
+        elif self.path in ('/field','/saved','/field.html','/saved.html'):
+            from fieldlab import read
+            from fieldreport import html
+            try:
+                if self.path.startswith('/saved'):
+                    paths=sorted(ROOT.glob('field-*.json'),key=lambda p:p.stat().st_mtime,reverse=True)
+                    data=next(r for r in map(read,paths) if r['network'] is not None)
+                else:data=self.server.field
+                if self.path.endswith('.html'):
+                    self.send(html(data).encode(),'text/html; charset=utf-8')
+                else:self.send(json.dumps(data,indent=2).encode(),'application/json')
+            except StopIteration:self.send_error(404)
+            except Exception:self.send_error(422)
+        elif self.path=='/snapshot':
+            self.send((ROOT/'subnet760-snapshot.json').read_bytes(),'application/json')
         elif self.path=='/experiment':
             from experiment import report
             self.send(json.dumps(report(),indent=2,allow_nan=False).encode(),'application/json')
@@ -42,8 +57,14 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path=='/round': self.send_round(self.server.last,self.server.history)
         else: self.send_error(404)
     def do_POST(self):
-        if self.path not in ('/round','/testnet','/status') or self.headers.get('X-Axiom')!='local': return self.send_error(403)
+        if self.path not in ('/round','/testnet','/status','/field','/live') or self.headers.get('X-Axiom')!='local': return self.send_error(403)
         try:
+            if self.path=='/field':
+                self.server.field=field_round(self.server.ports)
+                return self.do_GET()
+            if self.path=='/live':
+                import asyncio
+                return self.send(json.dumps(asyncio.run(asyncio.wait_for(live(),45))).encode(),'application/json')
             if self.path=='/status':
                 from status import fetch
                 return self.send(json.dumps(fetch()).encode(),'application/json')
@@ -56,6 +77,21 @@ class Handler(BaseHTTPRequestHandler):
             self.log_error('%s',exc)
             return self.send_error(503)
         self.send_round(self.server.last,self.server.history)
+def field_round(ports):
+    import fieldlab
+    r=fieldlab.run(ports)
+    fieldlab.verify(r)
+    return r
+
+async def live():
+    import bittensor as bt
+    async with bt.Client(network='test') as c:
+        h=await c.finalized_block()
+        v=await c.at(h)
+        g=await v.read('metagraph',netuid=760)
+        if g['network_registered_at']!=8718812 or g['name']!='AXIOM':raise ValueError('Wrong subnet')
+        return dict(block=h,weights=await v.read('weights',netuid=760))
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--guest-port',type=int)
@@ -67,8 +103,9 @@ if __name__=='__main__':
             info=asyncio.run(wire.request(opts.guest_port,'identity',{}))
             ports['peer_0']=proof.Endpoint(opts.guest_port,info['key'])
         server.ports=ports
+        server.field=field_round(ports)
         server.history=json.loads(HISTORY.read_text()) if HISTORY.exists() else []
         record(server)
-        print('AXIOM 1.0 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
+        print('AXIOM 1.1 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass

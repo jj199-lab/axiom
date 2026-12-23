@@ -3,3 +3,4 @@ history.json
 __pycache__/
 .venv*/
 .env
+field-*.json
