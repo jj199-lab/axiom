@@ -75,7 +75,8 @@ def cpu():
     usage=[resource.getrusage(who) for who in (resource.RUSAGE_SELF,resource.RUSAGE_CHILDREN)]
     return sum(u.ru_utime+u.ru_stime for u in usage)
 
-def cycle(root,peers,local=False,dry_run=False,publish_dir=None,public_url=None,minimum=0):
+def cycle(root,peers,local=False,dry_run=False,publish_dir=None,public_url=None,minimum=0,github=None):
+    require(not github or (not local and not publish_dir and not public_url),'Choose one registered publisher')
     start,work=time.monotonic(),cpu()
     stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     folder=root/stamp
@@ -87,6 +88,9 @@ def cycle(root,peers,local=False,dry_run=False,publish_dir=None,public_url=None,
         print(stage,path,data['commit'],flush=True)
         if publish_dir and stage!='report':
             log['publication'].append(publish(publish_dir,public_url,stage,data))
+        if github and stage!='report':
+            import publish760
+            log['publication'].append(publish760.send(github,stage,data))
         return path
     try:
         if local:
@@ -138,7 +142,9 @@ def main():
     parser.add_argument('--publish-dir',type=Path)
     parser.add_argument('--public-url')
     parser.add_argument('--min-independent',type=int,default=0,help='Require distinct non-owner peer coldkeys')
+    parser.add_argument('--publish-github',metavar='OWNER/REPO',help='Publicly commit manifest and seals using gh')
     args=parser.parse_args()
+    require(not args.publish_github or args.registered,'GitHub publishing requires --registered')
     require(0<=args.min_independent<=9 and (not args.min_independent or args.registered or args.verify_chain),'Peer threshold requires registered mode or historical verification')
     if args.verify or args.verify_chain:
         r=bundle(args.verify or args.verify_chain,args.expect)
@@ -151,6 +157,6 @@ def main():
     require(bool(args.publish_dir)==bool(args.public_url),'Supply both publication options')
     for i in range(args.cycles):
         if i:time.sleep(args.interval)
-        cycle(contest.ROOT/'cycles',args.peer_port,args.local,args.preview,args.publish_dir,args.public_url,args.min_independent)
+        cycle(contest.ROOT/'cycles',args.peer_port,args.local,args.preview,args.publish_dir,args.public_url,args.min_independent,args.publish_github)
 
 if __name__=='__main__':main()

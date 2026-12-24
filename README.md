@@ -1,8 +1,38 @@
-# AXIOM 1.4 · A read-only validator for engineering models
+# AXIOM 1.5 · A read-only validator for engineering models
 
 Bittensor testnet · Subnet 760 · Build a Subnet
 
 AXIOM evaluates pressure-drop equations for extrapolation to higher flows. This release runs bounded competitions, records costs, checks registered identities and converts scores to a proposed weight vector. Scheduled runs cannot sign a weight transaction. The existing on-chain weight predates the pressure trial.
+
+## Review the December 23 registered round
+
+After installing requirements in a Python 3.12 virtual environment, run these commands in the project directory.
+
+```bash
+sha256sum -c evidence/SHA256SUMS
+python archive760.py
+python demo.py
+```
+
+Open http://127.0.0.1:8772 and select **Replay signed round**. The [six archived records](evidence/cycle14) include the signed manifest, seals and report plus the operator log, snapshot and proposed allocation. The replay checks signatures, regenerates simulated cases, recomputes scores and compares the operator records. Those records are supporting data from the operator. For a separate historical check against a testnet node run
+
+```bash
+python operator760.py --verify-chain evidence/cycle14/f420b933d73efd33.report.json --expect f420b933d73efd33e3f884a8b096ddb96c2091db9f800d54ef8b4c6bc9cdefb8
+```
+
+Search qualified on 8/8 simulated beds at block 8724104. All four hotkeys shared one coldkey. The 100% UID 1 allocation was a dry run. Publication occurred after the round. This archive does not demonstrate independent participation or advance publication.
+
+## Publish a new registered round (optional)
+
+The validator needs a GitHub CLI login with write access to a public repository. Check access with `gh auth status --hostname github.com`. With participant consent, run
+
+```bash
+python operator760.py --registered --publish-github jj199-lab/axiom
+```
+
+This makes two public commits to the default branch under commitments/. The manifest includes public identities and session attestations. The second file adds sealed commitments. The operator fetches each file anonymously by commit SHA and compares its contents before dispatch and before requesting openings respectively. Keep both URLs in cycle.json. The report stays local. GitHub failures stop the round and prior commits remain visible. Slow publication can miss the three-block target. Restart a failed round with a fresh commitment. A repository controlled by the operator cannot independently certify timing.
+
+For an external miner, first arrange the private tunnel described below. Run `python peer760.py 8872` to check the forwarded session attestation, active testnet UID and different owner coldkey. This check alone cannot prove current key possession. Add `--peer-port 8872 --min-independent 1` to the registered command for the signed competition. No public commits occur by default.
 
 ## Replay a public commitment
 

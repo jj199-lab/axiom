@@ -1,0 +1,67 @@
+{
+  "utc": "20261223T134438141822Z",
+  "mode": "registered",
+  "publication": [],
+  "fee_rao": 0,
+  "submitted": false,
+  "commit": "f420b933d73efd33e3f884a8b096ddb96c2091db9f800d54ef8b4c6bc9cdefb8",
+  "report": "f420b933d73efd33.report.json",
+  "board": {
+    "basic": {
+      "qualified": 0,
+      "credit": 0.0,
+      "share": 0.0
+    },
+    "constant": {
+      "qualified": 0,
+      "credit": 0.0,
+      "share": 0.0
+    },
+    "search": {
+      "qualified": 8,
+      "credit": 0.9906475694578132,
+      "share": 1.0
+    }
+  },
+  "external_coldkeys": 0,
+  "historical_check": true,
+  "plan": {
+    "commit": "f420b933d73efd33e3f884a8b096ddb96c2091db9f800d54ef8b4c6bc9cdefb8",
+    "network": "test",
+    "netuid": 760,
+    "block": 8724104,
+    "uids": [
+      1
+    ],
+    "weights": [
+      1.0
+    ],
+    "version": 0
+  },
+  "preview": {
+    "argv": [
+      "btcli",
+      "tx",
+      "set-weights",
+      "--network",
+      "test",
+      "--netuid",
+      "760",
+      "-w",
+      "axiom",
+      "-H",
+      "validator",
+      "--uids",
+      "1",
+      "--weights",
+      "1.0",
+      "--version-key",
+      "0",
+      "--dry-run"
+    ],
+    "output": "dry run: set weights on netuid 760 (AXIOM) for 1 uids\n        signer  axiom/validator (5CfXJsNAaNxo5k1mAFYV5kqsGF9FTrvAzbgStsHWvTqozebq)\n      est. fee  \u03c40.000000000\n        effect  set weights on netuid 760 (AXIOM) for 1 uids\n        effect  submission path: timelocked commit (commit-reveal enabled; chain auto-reveals)\n\n  run for real  btcli tx set-weights --network test --netuid 760 -w axiom -H validator --uids 1 --weights 1.0 --version-key 0\n           see  https://www.bittensor.com/docs/tx/set-weights\n"
+  },
+  "status": "complete",
+  "wall_seconds": 47.95,
+  "cpu_seconds": 4.838
+}

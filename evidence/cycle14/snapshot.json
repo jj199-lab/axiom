@@ -1,0 +1,48 @@
+{
+  "network": "test",
+  "netuid": 760,
+  "block": 8724104,
+  "block_hash": "0xd44173b4abd01d0f5e11bc2bbfae7e5668e45f5b57afc5025ba9667c260c2263",
+  "validator_uid": 0,
+  "peers": [
+    {
+      "uid": 0,
+      "hotkey": "5CfXJsNAaNxo5k1mAFYV5kqsGF9FTrvAzbgStsHWvTqozebq",
+      "active": true,
+      "permit": true,
+      "owner_controlled": true,
+      "advertised": false
+    },
+    {
+      "uid": 1,
+      "hotkey": "5FpyjxhZNWzR1RavG2pr21eitEKzBX5g58Gm9wZde6hBZTZ8",
+      "active": true,
+      "permit": false,
+      "owner_controlled": true,
+      "advertised": false
+    },
+    {
+      "uid": 2,
+      "hotkey": "5HpGCK2wV2YNsx5bqEoRycLUv5MVAefMcPopf1tMD8JToQ9H",
+      "active": true,
+      "permit": false,
+      "owner_controlled": true,
+      "advertised": false
+    },
+    {
+      "uid": 3,
+      "hotkey": "5E7tCr5eD3ixmq1iietgBs1W4rr7vYUy8iap1RG9uA4ustV9",
+      "active": true,
+      "permit": false,
+      "owner_controlled": true,
+      "advertised": false
+    }
+  ],
+  "pending": [],
+  "last_update": 8722173,
+  "weights": {
+    "1": 1.0
+  },
+  "rate_limit": 100,
+  "commit_reveal": true
+}

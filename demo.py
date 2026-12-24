@@ -27,6 +27,13 @@ class Handler(BaseHTTPRequestHandler):
         self.send(json.dumps(data).encode(),'application/json')
     def do_GET(self):
         if self.path=='/': self.send((ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
+        elif self.path=='/archive15':
+            try:
+                import archive760
+                evidence=archive760.audit()
+            except Exception:
+                return self.send_error(422,'Archive verification unavailable')
+            self.send(json.dumps(evidence).encode(),'application/json')
         elif self.path in ('/pressure','/pressure-saved'):
             import contest
             try:
@@ -138,6 +145,6 @@ if __name__=='__main__':
         server.field=field_round(ports)
         server.history=json.loads(HISTORY.read_text()) if HISTORY.exists() else []
         record(server)
-        print('AXIOM 1.4 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
+        print('AXIOM 1.5 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass

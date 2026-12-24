@@ -1,0 +1,60 @@
+{
+  "manifest": {
+    "network": {
+      "netuid": 760,
+      "block": 8724101,
+      "hash": "0xb4d5873c7f0a2a47e728c0452a9b73e6a4b1dbcd16c4cf9f3f2490231c6d7b81",
+      "target": 8724104,
+      "addresses": {
+        "validator": "5CfXJsNAaNxo5k1mAFYV5kqsGF9FTrvAzbgStsHWvTqozebq",
+        "formula": "5FpyjxhZNWzR1RavG2pr21eitEKzBX5g58Gm9wZde6hBZTZ8",
+        "basic": "5HpGCK2wV2YNsx5bqEoRycLUv5MVAefMcPopf1tMD8JToQ9H",
+        "constant": "5E7tCr5eD3ixmq1iietgBs1W4rr7vYUy8iap1RG9uA4ustV9"
+      },
+      "sessions": {
+        "formula": {
+          "ss58": "5FpyjxhZNWzR1RavG2pr21eitEKzBX5g58Gm9wZde6hBZTZ8",
+          "signature": "6cdee72a03aae46d3efbca5c1c5b7e29ff54067d212c80106b56daf26a2694566cf5986661c48d901c25b88f0a1af5182d3975ca94167f2536b850bebc1b4880"
+        },
+        "basic": {
+          "ss58": "5HpGCK2wV2YNsx5bqEoRycLUv5MVAefMcPopf1tMD8JToQ9H",
+          "signature": "3c782307839743eb439c634ae1f9b00e8bf9737de391d2ed45a3fc7b53788a49397771c20d83c6f6ac5eeee1da2e309fc6fd1466936c12b7ef5290f060d31c89"
+        },
+        "constant": {
+          "ss58": "5E7tCr5eD3ixmq1iietgBs1W4rr7vYUy8iap1RG9uA4ustV9",
+          "signature": "fa3069efff7a33340ba2780dd4e4fdc229fdb7c243d3a794c0d35838c3ee3f585a9fa245f0e094b01aa448922d1f2553b31c63557af62555b749cbc7fd081f88"
+        }
+      },
+      "uids": {
+        "validator": 0,
+        "formula": 1,
+        "basic": 2,
+        "constant": 3
+      }
+    },
+    "keys": {
+      "search": "106a57397abce582c2c4af83bd5e34d0118ded8294f74bbcc00e38db9965502a",
+      "basic": "450e67a3ade57edd3b44bef65b8cfb5328e3c5d8996b2237957f9d4312be56c5",
+      "constant": "7a4f0abcf45c6c6a7018cfb5465ec576b1c81aa51e6f72d146a6ff55418cf7ec"
+    },
+    "validator": "5CfXJsNAaNxo5k1mAFYV5kqsGF9FTrvAzbgStsHWvTqozebq",
+    "rules": {
+      "version": "pressure-1",
+      "cases": 8,
+      "train": 12,
+      "test": 32,
+      "noise_bp": 50,
+      "tolerance_bp": 500,
+      "similarity_bp": 50,
+      "free_tokens": 10,
+      "penalty_bp": 50
+    },
+    "training_hash": "ad9696a7298a2630ce0838fc9096de3601e1a653863c808e730c2af60a9d039b",
+    "secret_hash": "ef23bcd90a74a161f20a3b86815187d546abbc3c36fb531639ec00ef3ce082bb"
+  },
+  "commit": "f420b933d73efd33e3f884a8b096ddb96c2091db9f800d54ef8b4c6bc9cdefb8",
+  "precommit": {
+    "ss58": "5CfXJsNAaNxo5k1mAFYV5kqsGF9FTrvAzbgStsHWvTqozebq",
+    "signature": "4629a00eeb59db93f485188158acf6350280cb2d14298313ee5f96a563948c57d57322c8d78fa9e38f810e020492b969010feb8719d33408765de920ccec7685"
+  }
+}

@@ -5,3 +5,4 @@ yacht_hydrodynamics.data -text
 evidence/field-*.json -text
 evidence/registered/*.json -text
 evidence/public/*.json -text
+evidence/cycle14/*.json -text

@@ -3,7 +3,56 @@
 *{box-sizing:border-box}body{margin:0;background:#0a151b;color:#eff7f6;font:15px/1.5 system-ui,sans-serif;--mint:#74efbc;--sub:#9bb4bd;--line:#294049}main{max-width:1200px;margin:auto;padding:24px 4vw 60px}header,.row,.pair,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid var(--line)}.brand{letter-spacing:4px;font-size:19px;font-weight:750}.brand svg{vertical-align:middle;margin-right:10px}small,.mono,code{font:13px/1.6 monospace;color:var(--sub)}small{letter-spacing:1.3px;font-size:11px;text-transform:uppercase}.status{border:1px solid #326451;border-radius:30px;padding:6px 14px;color:var(--mint)}h1{font-size:clamp(32px,4vw,52px);letter-spacing:-2px;line-height:1.15;margin:10px 0}p{color:var(--sub);margin:5px 0 14px}h2{font-size:20px;letter-spacing:-.5px;margin:0 0 12px}.intro{margin:32px 0 22px}button,select{cursor:pointer;background:#15272f;color:inherit;border:1px solid #38525b;border-radius:9px;font:inherit;padding:11px 15px}button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.6}#start{color:#09221e;background:var(--mint);font-weight:700}.cards,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px;margin:14px 0 24px}article,section{border:1px solid var(--line);border-radius:15px;background:#101f27;padding:20px;min-width:0}article b{font-size:17px}strong{font-size:34px;letter-spacing:-1px}meter{display:none}.bar{height:6px;background:#293b45;border-radius:8px;margin:8px 0 15px;overflow:hidden}.bar div{height:100%;background:var(--mint)}.grid{grid-template-columns:1.18fr 1fr}.cell{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1.7fr repeat(var(--count,3),minmax(0,1fr));gap:6px;align-items:center;font-size:13px}.cell span{text-align:center}.cell button{border:0;padding:8px 2px;color:#9ceac5;background:#173b34;font:13px monospace}.cell button.bad{color:#fbb796;background:#382e2c}.cell button.current{outline:2px solid white}.box{padding:14px;background:#0a171e;border-radius:10px;margin:14px 0;overflow-wrap:anywhere}code{color:var(--mint);font-size:16px}.sub{color:var(--sub)}.accent{color:var(--mint)}.bad{color:#ffb498}.pair{margin:9px 0}select{max-width:100%;padding:7px;font-size:13px}footer{color:var(--sub);font-size:13px}#error{color:#ffb498}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}article,section{padding:14px}.intro{margin-top:20px}.tools{gap:8px}.cell{font-size:12px}main{padding:16px}.brand{font-size:16px}}
 #seed{overflow-wrap:anywhere;min-width:0}</style>
-<main><header><div class=brand><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="#74efbc" stroke-width="3"><path d="M2 27L16 3L30 27H18L13 18M6 20H12"/></svg>AXIOM</div><small>Validator lab &nbsp; / &nbsp; 1.4</small><small class=status id=status>Connecting</small></header>
+<main><header><div class=brand><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="#74efbc" stroke-width="3"><path d="M2 27L16 3L30 27H18L13 18M6 20H12"/></svg>AXIOM</div><small>Validator lab &nbsp; / &nbsp; 1.5</small><small class=status id=status>Connecting</small></header>
+<style>
+#proof15{margin:26px 0;padding:clamp(18px,3vw,34px);border-radius:18px;background:linear-gradient(110deg,#10212b,#112e30);border:1px solid #315452}
+#proof15 h2{margin:13px 0;font-size:clamp(25px,3vw,40px);letter-spacing:-.04em;line-height:1.15}
+#proof15 p{margin:12px 0;color:#bed2da;max-width:78ch}
+#proof15 a{color:var(--mint);display:inline-block;padding:9px 0;margin-right:20px}
+#proof15 output{color:var(--mint);font:14px monospace}
+#proof15 summary{cursor:pointer;padding:10px 0;color:#eaf8f6}
+#proof15 code{overflow-wrap:anywhere;white-space:normal}
+#proof15 .facts15{display:flex;gap:18px 36px;flex-wrap:wrap;margin:20px 0}
+#proof15 strong{display:block;color:#f1ffff;font-size:26px}
+#proof15 .facts15 div{color:#acc4cb;font-size:14px}
+</style>
+<section id="proof15">
+<small>TESTNET 760 &nbsp; / &nbsp; ARCHIVED ROUND &nbsp; · &nbsp; 23 DEC 2026</small>
+<h2>Which model handled higher flow?</h2>
+<output id="check15" aria-live="polite">Checking signed evidence…</output>
+<div id="verified15" hidden>
+<div class="facts15" id="facts15"></div>
+<p>Three owner-operated miners submitted models for simulated pressure loss. Only Search qualified. The validator previewed a 100% weight for UID 1. No transaction was submitted.</p>
+<details><summary>Inspect the evidence</summary>
+<p>Replay checks the signatures and recomputes the scores offline. The operator recorded the testnet snapshot. The files were published after the round.</p>
+<code id="pin15"></code><br>
+<a href="https://github.com/jj199-lab/axiom/tree/main/evidence/cycle14">Open six evidence files</a>
+<a href="https://github.com/jj199-lab/axiom/issues/new?template=miner.md">Join as a miner</a>
+</details>
+</div>
+<button id="again15">Replay signed round</button>
+</section>
+<script>
+(()=>{
+const out=document.querySelector('#check15'),btn=document.querySelector('#again15'),panel=document.querySelector('#verified15');
+async function replay(){
+ btn.disabled=true;panel.hidden=true;out.textContent='Checking signed evidence…';
+ try{
+ const result=await fetch('/archive15',{cache:'no-store'});
+ if(!result.ok)throw Error();
+ const a=await result.json(),b=a.board;
+ document.querySelector('#facts15').replaceChildren(...[
+ ['Search',b.search.qualified+' / 8'],['Basic',b.basic.qualified+' / 8'],['Constant',b.constant.qualified+' / 8'],
+ ['Search credit',(100*b.search.credit).toFixed(2)+'%'],['External coldkeys',a.external]
+ ].map(([label,value])=>{const d=document.createElement('div'),v=document.createElement('strong');v.textContent=value;d.append(v,label);return d}));
+ document.querySelector('#pin15').textContent=a.commit;
+ out.textContent='Replay verified · Block '+a.block.toLocaleString('en-US');panel.hidden=false;
+ }catch{out.textContent='Replay unavailable. Run python archive760.py to check the evidence.'}
+ finally{btn.disabled=false}
+}
+btn.onclick=replay;replay();
+})();
+</script>
 <style>
 #field{margin-top:25px}#field h1{font-size:clamp(30px,4vw,52px);letter-spacing:-1.5px}
 #field a{color:var(--mint)}#field .row{flex-wrap:wrap;gap:12px}
