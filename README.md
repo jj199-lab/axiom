@@ -1,8 +1,23 @@
-# AXIOM 1.5 · A read-only validator for engineering models
+<img src="assets/axiom.svg" alt="AXIOM" width="78">
+
+# AXIOM 1.6 · A read-only validator for engineering models
 
 Bittensor testnet · Subnet 760 · Build a Subnet
 
 AXIOM evaluates pressure-drop equations for extrapolation to higher flows. This release runs bounded competitions, records costs, checks registered identities and converts scores to a proposed weight vector. Scheduled runs cannot sign a weight transaction. The existing on-chain weight predates the pressure trial.
+
+## Next testnet trial
+
+[Volunteer for the independent miner trial](https://github.com/jj199-lab/axiom/issues/1). Before publishing, run `python ready760.py --github` in the validator environment. The command reads the finalized roster, lists active external UIDs, counts distinct external coldkeys and checks GitHub push permission. Drop --github for a roster-only check. A distinct coldkey by itself cannot prove a separate operator.
+
+When an external miner has agreed to public participation and the private tunnel is ready, check the forwarded port and require a different owner for the competition.
+
+```bash
+python peer760.py 8872
+python operator760.py --registered --peer-port 8872 --min-independent 1 --publish-github jj199-lab/axiom --preview
+```
+
+The second command writes public commitments and only previews the weight transaction. Include a separate forwarded port for every additional active miner. If no external miner is available, keep the archived replay clearly labeled as owner-operated.
 
 ## Review the December 23 registered round
 
