@@ -1,8 +1,10 @@
 <img src="assets/axiom.svg" alt="AXIOM" width="78">
 
-# AXIOM 1.6 · A read-only validator for engineering models
+# AXIOM 1.7 · A read-only validator for engineering models
 
 Bittensor testnet · Subnet 760 · Build a Subnet
+
+[Start the wallet-free miner rehearsal](MINER.md) · [Scientific and incentive review](REVIEW.md) · [Security reporting](SECURITY.md) · [Rights and attribution](NOTICE.md)
 
 AXIOM evaluates pressure-drop equations for extrapolation to higher flows. This release runs bounded competitions, records costs, checks registered identities and converts scores to a proposed weight vector. Scheduled runs cannot sign a weight transaction. The existing on-chain weight predates the pressure trial.
 
