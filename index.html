@@ -12,6 +12,7 @@ button,.btn,select{display:inline-block;border:1px solid #486462;background:#112
 figure{margin:0;overflow:hidden;border:1px solid var(--rule);border-radius:18px}figcaption{border-top:1px solid var(--rule);padding:15px 20px;color:#aac9c6;font:13px monospace}.row{gap:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0;gap:10px;color:#adc2c2}.stats b{display:block;font-size:26px;color:white}
 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}td,th{padding:12px 0;border-bottom:1px solid var(--rule);text-align:right}td:first-child,th:first-child{text-align:left}th{font-weight:400;color:#a1bbba}output{display:block;margin-top:16px;color:var(--mint);overflow-wrap:anywhere}meter,input{max-width:100%;accent-color:var(--mint)}.bar{height:12px;background:#223739;border-radius:8px;overflow:hidden;margin:8px 0 24px}.bar i{display:block;background:var(--mint);height:100%}footer{padding:32px 0}summary{cursor:pointer;color:var(--mint)}#menu{display:none}
 @media(max-width:850px){.split{grid-template-columns:100%;gap:30px}section{padding:38px 0}#menu{display:block}nav{display:none;width:100%;gap:18px}nav.open{display:flex}header{gap:14px;padding:15px 0}table{font-size:14px}.stats b{font-size:21px}.stats{font-size:14px}td,th{padding:10px 2px}figure{max-width:580px}.btn,button{padding:12px}.row{gap:10px}}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px}#motion{padding:7px 10px;white-space:nowrap;font-size:13px}
 </style>
 <header><a class=brand href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 208" fill="#74efbc" role="img" aria-label="AXIOM">
   <path fill-rule="evenodd" d="M106 15Q116 -2 126 15L225 196Q229 202 222 202H162Q153 186 133 173Q157 181 190 184Q133 172 96 137Q103 154 120 166Q72 165 56 202H10Q3 202 7 195ZM30 161Q68 107 116 102L96 137H137Q159 94 128 41Q143 82 137 137L116 102Q62 130 30 161Z"/>
@@ -22,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:ta
 <h1>Can the formula<br>handle <em>higher flow?</em></h1>
 <p>AXIOM tests engineering models beyond the conditions they trained on. Miners submit equations. A validator compares their predictions with two simple baselines before assigning credit.</p>
 <div class=row><a class="btn primary" href="#pilot">Explore measured data</a><a class=btn href="#lab">Run a simulation</a></div></div>
-<figure><svg id=pipe viewBox="0 0 560 350" role=img aria-label="Conceptual streamlines through a narrowing pipe"></svg><figcaption>Flow through a contraction &nbsp; / &nbsp; Concept sketch</figcaption></figure></section>
+<figure><svg id=pipe viewBox="0 0 560 350" role=img aria-label="Conceptual streamlines through a narrowing pipe"></svg><figcaption>Flow through a contraction &nbsp; / &nbsp; Concept sketch <button id="motion">Pause motion</button></figcaption></figure></section>
 <section class=split id=pilot><div><small>Measured data &nbsp; / &nbsp; Pipeline pilot</small><h2>Estimate the head loss.</h2><p>A process engineer needs to check a higher flow before sizing a pump. Fit four lower flows, then compare the predictions with the two highest measured flows.</p>
 <label for=flow>Held-out flow</label> &nbsp; <select id=flow></select><div id=loss aria-live=polite></div>
 <details><summary>How the estimate works</summary><p>Velocity v = 4Q / (πD²). Head loss = Kv² / (2g). The candidate uses K = 39.9112 + 563950 / Re. D = 0.0486 m and g = 9.79 m/s². The chart shows the dimensionless loss coefficient K against Reynolds number.</p><p>Derived from <a href="https://doi.org/10.3390/mca25030056">Table 1</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This public dataset is visible to miners. Two points test the pipeline and cannot prove discovery or establish design safety.</p></details></div>
@@ -32,21 +33,54 @@ table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:ta
 <section class=split id=incentives><div><small>Incentives &nbsp; / &nbsp; Offline policy replay</small><h2>Can extra keys earn more?</h2><p>Compare the combined guest share across 16 simulated cases. Grouping by coldkey limits duplicate rewards within one wallet. A single person can still control several wallets.</p><select aria-label="Guest configuration" id=scenario><option value=three_one_coldkey>3 keys · 1 wallet</option><option value=three_distinct>3 keys · 3 wallets</option><option value=one_guest>1 key · 1 wallet</option></select></div><div class=card><div id=bars aria-live=polite></div><a href="https://github.com/jj199-lab/axiom/blob/538615502fd31b72138dfcbf3694ad55fbf899c0/policy-results.json">Inspect replay and SRTK adapter output</a><p>The adapter converts simulated shares for Incentive CI. This comparison covers one policy question only.</p></div></section>
 <section class=split id=evidence><div><small>Evidence &nbsp; / &nbsp; 23 Dec 2026</small><h2>Inspect the signed round.</h2><p>At block 8,724,104, Search qualified on 8 of 8 simulated pressure tasks. Basic and Constant qualified on none. All three were owner-operated. The preview assigned UID 1 100% of the weight. This round submitted no transaction.</p><div class=row><a href="https://github.com/jj199-lab/axiom/blob/538615502fd31b72138dfcbf3694ad55fbf899c0/evidence/cycle14/cycle.json">Round record</a><a href="https://github.com/jj199-lab/axiom/blob/538615502fd31b72138dfcbf3694ad55fbf899c0/REVIEW.md">Review guide</a><a href="https://github.com/jj199-lab/axiom/blob/538615502fd31b72138dfcbf3694ad55fbf899c0/MINER.md">Try the miner</a></div></div>
 <div class=card><h3>Check an evidence file</h3><p>Download a file from the <a href="https://github.com/jj199-lab/axiom/tree/538615502fd31b72138dfcbf3694ad55fbf899c0/evidence">archive</a> and select it below. Its SHA-256 digest is compared locally with the <a href="https://github.com/jj199-lab/axiom/blob/538615502fd31b72138dfcbf3694ad55fbf899c0/evidence/SHA256SUMS">pinned checksums</a>. This checks file integrity only. Use the Python verifier to replay signatures and scoring.</p><input type=file id=file aria-label="Evidence file"><output id=match></output></div></section></main>
-<footer>AXIOM &nbsp; / &nbsp; 1.9 &nbsp; · &nbsp; Read-only browser edition</footer>
+<footer>AXIOM &nbsp; / &nbsp; 1.9.1 &nbsp; · &nbsp; Read-only browser edition</footer>
 <script>
 const $=x=>document.getElementById(x),data={"p": {"version": "pipeline-1", "source": "https://doi.org/10.3390/mca25030056", "table": 1, "license": "CC BY 4.0", "sha256": "c46cb833ab9c7d40d10342bd1870a1c9ea0e8754d27b7717172ff3bcb47a0c31", "diameter_m": 0.0486, "gravity_m_s2": 9.79, "train_count": 4, "tolerance": 0.05, "rows": [{"row": 1, "raw": {"Hin_m": "3.7528", "Hout_m": "1.6063", "Q_m3_s": "0.0016903", "nu_m2_s": "8.4116e-7"}, "Re": 52645.230133544894, "K": 50.622179229829044}, {"row": 2, "raw": {"Hin_m": "4.7461", "Hout_m": "1.7960", "Q_m3_s": "0.0020166", "nu_m2_s": "8.3951e-7"}, "Re": 62931.450016255534, "K": 48.88039864187334}, {"row": 3, "raw": {"Hin_m": "5.8550", "Hout_m": "2.0033", "Q_m3_s": "0.0023346", "nu_m2_s": "8.3713e-7"}, "Re": 73062.3142970186, "K": 47.61732763936542}, {"row": 4, "raw": {"Hin_m": "7.0908", "Hout_m": "2.2399", "Q_m3_s": "0.0026452", "nu_m2_s": "8.3513e-7"}, "Re": 82980.92630149773, "K": 46.71354443398687}, {"row": 5, "raw": {"Hin_m": "8.4442", "Hout_m": "2.4941", "Q_m3_s": "0.0029531", "nu_m2_s": "8.3296e-7"}, "Re": 92881.20830125501, "K": 45.97327945276909}, {"row": 6, "raw": {"Hin_m": "9.8962", "Hout_m": "2.7663", "Q_m3_s": "0.0032562", "nu_m2_s": "8.3061e-7"}, "Re": 102704.09638368899, "K": 45.31049660012692}], "models": {"Linear": {"coefficients": [57.18888428952933, -0.00012856968339012756], "predictions": [50.42030371925905, 49.09780768565771, 47.795285672611655, 46.52005286752625, 45.24717674534448, 43.98425113460929], "errors": [0.01579401591680174, 0.029270159566379905], "mape": 0.022532087741590823}, "Power law": {"coefficients": [347.0908016990114, -0.17723188088328432], "predictions": [50.543785278050215, 48.970072739782424, 47.6915646465636, 46.62762899224711, 45.705441286639264, 44.89830838341591], "errors": [0.005825953017012719, 0.009096969745192696], "mape": 0.0074614613811027075}, "Candidate": {"tokens": ["100000", "Re", "/", "56395", "10000", "/", "*", "399112", "10000", "/", "+"], "origin": "Existing basic fit", "predictions": [50.6234715309522, 48.8725380885762, 47.629953579408756, 46.70734009068758, 45.982934103316786, 45.4022175918705], "errors": [0.00021000569597418028, 0.002024276903275668], "mape": 0.0011171412996249241, "qualified": true, "penalty": 0.005, "credit": 99.38884444068732}}}, "snapshot": {"network": "test", "netuid": 760, "block": 8724104, "block_hash": "0xd44173b4abd01d0f5e11bc2bbfae7e5668e45f5b57afc5025ba9667c260c2263", "validator_uid": 0, "peers": [{"uid": 0, "hotkey": "5CfXJsNAaNxo5k1mAFYV5kqsGF9FTrvAzbgStsHWvTqozebq", "active": true, "permit": true, "owner_controlled": true, "advertised": false}, {"uid": 1, "hotkey": "5FpyjxhZNWzR1RavG2pr21eitEKzBX5g58Gm9wZde6hBZTZ8", "active": true, "permit": false, "owner_controlled": true, "advertised": false}, {"uid": 2, "hotkey": "5HpGCK2wV2YNsx5bqEoRycLUv5MVAefMcPopf1tMD8JToQ9H", "active": true, "permit": false, "owner_controlled": true, "advertised": false}, {"uid": 3, "hotkey": "5E7tCr5eD3ixmq1iietgBs1W4rr7vYUy8iap1RG9uA4ustV9", "active": true, "permit": false, "owner_controlled": true, "advertised": false}], "pending": [], "last_update": 8722173, "weights": {"1": 1.0}, "rate_limit": 100, "commit_reveal": true}, "policy": {"one_guest": {"legacy": 0.5, "v18": 0.5}, "three_one_coldkey": {"legacy": 0.75, "v18": 0.5}, "three_distinct": {"legacy": 0.75, "v18": 0.75}}, "hashes": {"a478e3631444510945455ff3f08c184b90f5786bb04b34fc7395e413f0f824da": "evidence/field-2dcb17c205553869.json", "9367f01b6407be2baacfb1783c4dc7637b489a12b63de859db4bd296943f4814": "evidence/registered/pressure-1ecb631f04eb7c4b.manifest.json", "c3c08ade01da0d9dc6919cea287092c0f49a2adbf9913e160e21953abc00d864": "evidence/registered/pressure-1ecb631f04eb7c4b.report.json", "6a7e958b775a14ad8b78d72b45b6ab5ea844336910571cd18fbe8f65ca356c70": "evidence/registered/pressure-1ecb631f04eb7c4b.sealed.json", "b56a848c42ac534b61a8123436e0d70d2f1f01f15bf03f089825e5e4852f5fa7": "evidence/public/5c2ccf736ca6608f.manifest.json", "6426c8fb1bd493478c8ec1b53d2b0889a8825db518697703f93ff415b83ba8b8": "evidence/public/5c2ccf736ca6608f.report.json", "1f18496af01a9cb96170474d3fd6e5e077ec0a9266356a25f70a16c05e622853": "evidence/public/5c2ccf736ca6608f.sealed.json", "c20d1a91b13f5e259083c41808fda4d2e2dfff6a8fee4e15a7104a159e19249e": "evidence/cycle14/cycle.json", "47422068668ed0a5d1d10eaec605300467b95aca6f6465863ed9f1221cdd1aeb": "evidence/cycle14/f420b933d73efd33.manifest.json", "6c33c7e5c99d490ac0c2cd68fd64ed4e24c000dc4a6f974984ece0e6a5c79e04": "evidence/cycle14/f420b933d73efd33.report.json", "14131ae135525855cf323a93d3fbc3b50f8a49fb548fe0a22fa9c1ee8834d9fe": "evidence/cycle14/f420b933d73efd33.sealed.json", "df87fa1f6bb55ccd335a9b6c398d287f4218891f437da2274c9095c8320346e9": "evidence/cycle14/plan.json", "99228dc847fe315a824b40ab48d740193a26657f1e1e6c67762a9db6f441f9da": "evidence/cycle14/snapshot.json"}},percent=x=>(100*x).toFixed(2)+'%',colors=['#ffae83','#bbabff','#78efbd']
 $('menu').onclick=()=> $('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
-let lines=''
-for(let j=0;j<=38;j++){
- let pts=[]
- for(let x=0;x<=560;x+=4){
- let r=114-72*Math.exp(-(((x-318)/109)**2)),t=j/38*Math.PI
- pts.push(x+','+(175+r*Math.cos(t)+20*Math.sin(x/110)).toFixed(1))
+// Move the centreline and each cross-section together. The sketch is illustrative.
+const pipe=$('pipe'),motion=$('motion'),preference=matchMedia('(prefers-reduced-motion: reduce)')
+pipe.innerHTML='<g stroke="#75efbf" fill="none"><path opacity=".31"/><path opacity=".57"/><path opacity=".86"/><path opacity=".36"/></g><g fill="#b2d6ca" font-family="monospace" font-size="15"><text x="24" y="32">INLET</text><text x="283" y="94">THROAT</text><text x="470" y="32">OUTLET</text></g>'
+const paths=pipe.querySelectorAll('path')
+const samples=Array.from({length:81},(_,i)=>i*7)
+function drawFlow(phase){
+ function section(x){
+  const envelope=Math.sin(Math.PI*x/560)
+  const wave=x/71-phase
+  const y=175+envelope*(28*Math.sin(wave)+5*Math.sin(2*wave+.4))
+  const r=114-72*Math.exp(-(((x-318)/109)**2))+5*envelope*Math.cos(wave)
+  return [y,r]
  }
- lines+='<polyline points="'+pts.join(' ')+'" stroke-opacity="'+(.25+.65*Math.abs(j-19)/19)+'"/>'
+ const cross=samples.map(section), strokes=['','','','']
+ for(let j=0;j<=38;j++){
+  const k=Math.cos(j*Math.PI/38),band=Math.floor(Math.abs(j-19)/7)
+  strokes[band]+=samples.map((x,i)=>(i?'L':'M')+x+' '+(cross[i][0]+cross[i][1]*k).toFixed(1)).join('')
+ }
+ for(let x=22;x<560;x+=22){
+  const [y,r]=section(x)
+  strokes[3]+='M'+(x-17)+' '+y+'a17 '+r+' 0 1 0 34 0a17 '+r+' 0 1 0 -34 0'
+ }
+ paths.forEach((path,i)=>path.setAttribute('d',strokes[i]))
 }
-for(let x=22;x<560;x+=22)lines+='<ellipse cx="'+x+'" cy="'+(175+20*Math.sin(x/110))+'" rx="17" ry="'+(114-72*Math.exp(-(((x-318)/109)**2)))+'" opacity=".36"/>'
-$('pipe').innerHTML='<g stroke="#75efbf" fill="none">'+lines+'</g><g fill="#b2d6ca" font-family="monospace" font-size="15"><text x="24" y="32">INLET</text><text x="283" y="94">THROAT</text><text x="470" y="32">OUTLET</text></g>'
+let paused=preference.matches,visible=false,frame=0,last=0,phase=0
+function tick(now){
+ if(now-last>=32){
+  phase+=Math.min(now-last,80)*2*Math.PI/5800
+  drawFlow(phase)
+  last=now
+ }
+ frame=requestAnimationFrame(tick)
+}
+function syncMotion(){
+ cancelAnimationFrame(frame)
+ motion.textContent=paused?'Play motion':'Pause motion'
+ if(!paused&&visible&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick)}
+}
+motion.onclick=()=>{paused=!paused;syncMotion()}
+preference.addEventListener('change',()=>{paused=preference.matches;syncMotion()})
+document.addEventListener('visibilitychange',syncMotion)
+drawFlow(0)
+syncMotion()
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(pipe)
 const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 const {rows,models}=data.p,entries=Object.entries(models),X=r=>42+(r.Re-50000)/133,Y=k=>15+(52-k)*18
 rows.slice(4).forEach((r,i)=>$('flow').add(new Option((r.raw.Q_m3_s*1000).toFixed(4)+' L/s',4+i)))
