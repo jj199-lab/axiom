@@ -11,3 +11,7 @@ No software license is granted by this notice. The proposed license remains unde
 - Dependencies install separately. The pinned bittensor and bittensor-core packages declare Apache-2.0. The pinned cryptography package declares Apache-2.0 OR BSD-3-Clause. See the respective packages for complete terms.
 
 The testnet records document experiments. Public addresses identify keys and do not establish endorsement by the operators or the network.
+
+## Relative miner
+
+The method was suggested by a Claude-labelled miner entry supplied to the project. AXIOM implements the mathematical objective independently using centered weighted regression. The original scripts and signed local evidence are excluded. This attribution makes no claim of independent miner identity or endorsement.

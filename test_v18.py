@@ -55,7 +55,7 @@ class Guest(unittest.TestCase):
              patch.object(join760.s,'Wallet',return_value=wallet), \
              patch.object(join760.s,'trial_worker') as worker:
             join760.main()
-            worker.assert_called_once_with('formula','trial','guest',8872,'v')
+            worker.assert_called_once_with('formula','trial','guest',8872,'v','search')
             g['coldkeys'][1]='owner'
             with self.assertRaises(ValueError):join760.main()
             self.assertEqual(worker.call_count,1)

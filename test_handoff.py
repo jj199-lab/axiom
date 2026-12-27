@@ -16,6 +16,12 @@ import subnet760 as s
 
 class Handoff(unittest.TestCase):
     def test_fourth_process(self):
+        self.rehearse('search')
+
+    def test_relative_guest(self):
+        self.rehearse('relative')
+
+    def rehearse(self,policy):
         with tempfile.TemporaryDirectory() as home, patch.dict(os.environ, HOME=home):
             path=str(Path(home)/'.bittensor/wallets')
             names=s.ROLES+['guest']
@@ -29,7 +35,7 @@ class Handoff(unittest.TestCase):
                    owner_hotkey=hot[0],hotkeys=hot,owner_coldkey='owner',coldkeys=['owner']*4+['other'],
                    active=[False]*5,validator_permit=[True]+[False]*4)
             with subprocess.Popen([sys.executable,str(contest.ROOT/'subnet760.py'),'--serve-role','formula',
-                                   '--wallet','trial','--hotkey','guest','--port','0','--validator-address',hot[0]],
+                                   '--wallet','trial','--hotkey','guest','--port','0','--validator-address',hot[0],'--pressure-policy',policy],
                                   stdout=subprocess.PIPE,text=True) as child:
                 try:
                     port=int(child.stdout.readline().split()[0])
@@ -52,9 +58,15 @@ class Handoff(unittest.TestCase):
                                 contest.verify_chain(r)
                         self.assertEqual(stages,['manifest','sealed'])
                         self.assertTrue(contest.verify(r))
-                        self.assertEqual(r['receipts']['peer_4']['answers'],r['receipts']['search']['answers'])
+                        import pressure
+                        seed=contest.training_seed(r['secret'],r['training_block_hash'])
+                        tasks,_=pressure.generate(seed)
+                        self.assertEqual(r['receipts']['peer_4']['answers'],[pressure.solve(t,policy) for t in tasks])
                         board=r['results']['board']
-                        self.assertEqual(board['search']['share'],board['peer_4']['share'])
+                        if policy=='search':
+                            self.assertEqual(board['search']['share'],board['peer_4']['share'])
+                        else:
+                            self.assertGreater(board['peer_4']['share'],0)
                         report=Path(home)/'guest.report.json'
                         op.store(report,r)
                         for stage,data in op.stages(r).items():

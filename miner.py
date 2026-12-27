@@ -55,7 +55,7 @@ class Miner(BaseHTTPRequestHandler):
         tasks=body['tasks']
         if type(tasks)==list and len(tasks)==8 and isinstance(tasks[0],dict) and tasks[0].get('kind')=='pressure-1':
             from pressure import solve
-            answers=[solve(t,s.policy) for t in tasks]
+            answers=[solve(t,s.pressure_policy) for t in tasks]
         elif type(tasks)==list and len(tasks)==23:
             from fieldlab import answers as field_answers
             answers=field_answers(tasks,s.policy)
@@ -90,7 +90,8 @@ class Miner(BaseHTTPRequestHandler):
 def serve(policy,port=0,attest=None,*,authorize=None,bind=None):
     with HTTPServer(('127.0.0.1',port),Miner) as service:
         service.authorize,service.bind=authorize,bind
-        service.policy=policy
+        service.policy='search' if policy=='relative' else policy
+        service.pressure_policy=policy
         service.pending={}
         service.key=Ed25519PrivateKey.generate()
         service.pub=service.key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw).hex()

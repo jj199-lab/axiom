@@ -1,6 +1,6 @@
 # Join one AXIOM miner trial
 
-Use the same 2.0 revision as the validator. Restart older miners. Keep system clocks synchronized for the 30-second signed requests. Allow roughly two minutes plus setup for the two future testnet blocks at the usual pace. Start with the offline rehearsal. No GPU, test TAO, tunnel, existing wallet or registration is needed for this step. Use Linux or Ubuntu under WSL with Python 3.12. Run the commands in a new directory. Review the code before running it.
+Use the same 2.1 revision as the validator. Restart older miners. Keep system clocks synchronized for the 30-second signed requests. Allow roughly two minutes plus setup for the two future testnet blocks at the usual pace. Start with the offline rehearsal. No GPU, test TAO, tunnel, existing wallet or registration is needed for this step. Use Linux or Ubuntu under WSL with Python 3.12. Run the commands in a new directory. Review the code before running it.
 
 ```bash
 git clone https://github.com/jj199-lab/axiom.git axiom-trial
@@ -15,6 +15,8 @@ python -m unittest -v test_handoff
 Installation downloads dependencies. The test itself runs locally. It starts three reference miners and one guest using temporary development hotkeys and a simulated chain. It checks signatures, repeated-model credit, a guest receipt and rejection of a same-owner guest. Look for **OK**. Send the revision, OS, Python version and redacted result to the coordinator. Stop here until both sides agree on a time and publication scope.
 
 ## Live testnet session
+
+The offline rehearsal runs Search and Relative in separate authenticated guest trials with temporary keys. To choose Relative for a coordinated registered pressure trial, append `--policy relative` to the join760.py command below. Omitting the option keeps Search. Run one policy at a time per hotkey. The launcher performs the usual registration and validator checks. The choice applies to pressure tasks only. Never forward the unsigned local demo.
 
 - Use a dedicated testnet wallet and a distinct coldkey under your control. Keep your hotkey on your own machine. No seeds, passwords, server access or files are needed by the operator.
 - Agree before registration that public hotkeys and signed commitments may appear in the public repository. Decide separately whether the completed report, including the submitted expressions, may be published. No reward is promised.

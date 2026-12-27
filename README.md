@@ -1,14 +1,29 @@
 <img src="assets/axiom.svg" alt="AXIOM" width="78">
 
-# AXIOM 2.0 · A read-only validator for engineering models
+# AXIOM 2.1 · A read-only validator for engineering models
+
+## Compare two miners · 2.1
+
+Open **Compare** in the browser edition. The dashboard embeds [100 paired rounds](comparison.json). Select a column or use the slider to inspect a round. Export JSON for the complete set. Reproduce it with Python 3.12 using `python comparison.py`. Verify the comparison and both authenticated guest rehearsals with `python -m unittest -v test_comparison test_handoff`.
+
+Both miners know the simulated pressure family y = ax + bx². Search fits y/x against x by ordinary least squares. Relative uses weights (x/y)² in that regression, minimizing squared relative residuals. It represents positive coefficients as bounded rational numbers. The official evaluator uses mean absolute percentage error, per-point tolerance, baseline comparisons and a complexity penalty. A lower training objective need not improve the test score.
+
+For i from 0 to 99 the public inputs to pressure.generate are `comparison-{i}` and `holdout-{i}`. Each pair shares 8 beds, 12 training examples and 32 higher-flow checks per bed. A win means lower round mean absolute percentage error. Average shares assume two distinct simulated owners under the 2.0 rules. These are unsigned, reproducible simulations. They do not establish independent operation, testnet participation, discovery or general superiority.
+
+| Method | Round wins | Qualified beds | Mean error | Simulated share |
+|---|---:|---:|---:|---:|
+| Search | 46 | 800/800 | 0.41794% | 49.99933% |
+| Relative | 54 | 800/800 | 0.41661% | 50.00067% |
+
+The difference is small. The guest option is opt-in and leaves the owner reference miner and validator scoring unchanged. See [guest instructions](MINER.md). The original Claude-labelled submission informed the method. Its source files and signed local report are excluded from public distribution.
 
 ## Pressure competition 2.0
 
-Read the [audit response and remaining limits](REMEDIATION.md). Run the validator and all registered guests from the same 2.0 revision. Older reports retain their original scoring rules. The new protocol changes registered pressure rounds only. The local pressure lab also preserves allocation when a miner is silent.
+Read the [audit response and remaining limits](REMEDIATION.md). Run the validator and all registered guests from the same 2.1 revision. Older reports retain their original scoring rules. The new protocol changes registered pressure rounds only. The local pressure lab also preserves allocation when a miner is silent.
 
 Use `python -m unittest -v test_security_v2 test_handoff` for an offline rehearsal. The independent guest in this test uses temporary credentials and simulated registration. A failed or absent guest cannot satisfy `--min-independent 1`. Automatic weight submission remains disabled.
 
-## Browser edition · v1.9.2
+## Browser edition · v2.1
 
 Open `index.html` directly or run `python demo.py` at http://127.0.0.1:8772. The full Python lab remains at /validator.html. The browser page embeds the public v1.8 pipeline report, policy results, cycle14 snapshot and evidence checksums. The public measurements are visible to miners. Holding out two high flows tests this pipeline and cannot establish scientific discovery. Head losses are illustrative estimates.
 

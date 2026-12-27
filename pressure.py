@@ -44,6 +44,9 @@ def solve(t, policy):
     for pair in t['samples']:
         if type(pair)!=list or len(pair)!=2 or not all(type(v)==str and re.fullmatch(r"[0-9]{1,16}(/[1-9][0-9]{0,15})?",v) and 0<F(v)<10 for v in pair):
             raise ValueError('Invalid observation')
+    if policy=="relative":
+        from comparison import relative
+        return relative(t["samples"])
     x,y=xy(t['samples'])
     def coeff(v):
         return [str(round(abs(v)*1000000)),'1000000','/']

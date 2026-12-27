@@ -58,7 +58,7 @@ def request_guard(validator):
         return req['data']
     return authorize
 
-def trial_worker(role,wallet,hotkey,port,validator=None):
+def trial_worker(role,wallet,hotkey,port,validator=None,policy=None):
     from miner import serve
     key=Wallet(name=wallet,hotkey=hotkey or role).hotkey
     need(validator,'Pin the testnet validator or launch through join760.py')
@@ -67,7 +67,7 @@ def trial_worker(role,wallet,hotkey,port,validator=None):
         nonce,start,end=data
         need(re.fullmatch('[a-f0-9]{64}',nonce) and type(start) is int and end==start+10,'Invalid binding')
         return sign_message_key(message('session-v2',[760,pub,validator,nonce,start,end]),key)
-    serve(NAMES[role],port,lambda pub:dict(key=pub,att=sign_message_key(message('session',[760,pub]),key)),
+    serve(policy or NAMES[role],port,lambda pub:dict(key=pub,att=sign_message_key(message('session',[760,pub]),key)),
           authorize=authorize,bind=bind)
 
 @contextmanager
@@ -183,6 +183,7 @@ def dry_run(r):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--validator-address')
+    ap.add_argument('--pressure-policy',choices=['search','relative'])
     ap.add_argument('--serve-role',choices=ROLES[1:])
     ap.add_argument('--wallet',default='axiom')
     ap.add_argument('--hotkey')
@@ -197,7 +198,7 @@ def main():
     if a.preview_file:
         from verify_round import check as read_report
         return dry_run(read_report(a.preview_file))
-    if a.serve_role:return trial_worker(a.serve_role,a.wallet,a.hotkey,a.port,a.validator_address)
+    if a.serve_role:return trial_worker(a.serve_role,a.wallet,a.hotkey,a.port,a.validator_address,a.pressure_policy)
     if a.verify or a.verify_chain:
         from verify_round import check as read_report
         r=read_report(a.verify_chain or a.verify)
