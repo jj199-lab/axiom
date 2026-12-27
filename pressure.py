@@ -56,7 +56,7 @@ def solve(t, policy):
     if min(a,b)<=0:return []
     return coeff(a)+coeff(b)+['a','*','+','a','*']
 
-def allocate(rows):
+def allocate(rows, owners=None):
     """Best-first representatives. Absorb near-duplicates without chaining."""
     groups=[]
     for name in sorted(rows,key=lambda k:(-rows[k]['credit'],k)):
@@ -72,12 +72,24 @@ def allocate(rows):
     pool=sum(rows[g[0]]['credit']**2 for g in groups)
     for group in groups:
         cap=rows[group[0]]['credit']**2/pool
+        if owners is not None:
+            # The best entry determines the coldkey budget within this group.
+            buckets={}
+            for k in group:
+                buckets.setdefault(owners[k],[]).append(k)
+            budgets={o:max(rows[k]['credit'] for k in keys)**2 for o,keys in buckets.items()}
+            for owner,keys in buckets.items():
+                amount=cap*budgets[owner]/sum(budgets.values())
+                denom=sum(rows[k]['credit']**2 for k in keys)
+                for k in keys:
+                    rows[k].update(group=group[0],share=amount*rows[k]['credit']**2/denom)
+            continue
         total=sum(rows[k]['credit']**2 for k in group)
         for k in group:
             rows[k].update(group=group[0],share=cap*rows[k]['credit']**2/total)
     return len(groups)
 
-def evaluate(task,truth,entries):
+def evaluate(task,truth,entries,owners=None):
     x,y=xy(task['samples'])
     tx,ty=xy(truth['samples'])
     a,b=line(x,y)
@@ -102,11 +114,11 @@ def evaluate(task,truth,entries):
             rows[name]=dict(predictions=pred,mape=mean,worst=max(err),reason=reason,credit=value)
         except (ArithmeticError,ValueError,TypeError):
             rows[name]=dict(reason='invalid' if tokens else 'no answer',credit=0.)
-    groups=allocate(rows)
+    groups=allocate(rows,owners)
     return dict(baselines=baselines,miners=rows,groups=groups)
 
-def score(tasks,truth,receipts):
-    cases=[evaluate(t,h,{k:p['answers'][i] if p else [] for k,p in receipts.items()})
+def score(tasks,truth,receipts,owners=None):
+    cases=[evaluate(t,h,{k:p['answers'][i] if p else [] for k,p in receipts.items()},owners)
            for i,(t,h) in enumerate(zip(tasks,truth,strict=True))]
     incomplete=any(p is None for p in receipts.values())
     if incomplete:

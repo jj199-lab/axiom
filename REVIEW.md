@@ -14,4 +14,4 @@ The December 23 archive demonstrates registered signatures, reproducible simulat
 
 ## Provenance
 
-The AXIOM team developed this engineering verification prototype for the Bittensor Global Hackathon. The Git history and evidence directories preserve implementation milestones. Reference engineering equations, the Bittensor SDK and the attributed public measurements are prior work. The contribution evaluated here is their integration into a signed, replayable modelling competition. No third-party toolkit or external miner result has been incorporated into this release.
+The AXIOM team developed this engineering verification prototype for the Bittensor Global Hackathon. The Git history and evidence directories preserve implementation milestones. Reference engineering equations, the Bittensor SDK and the attributed public measurements are prior work. The contribution evaluated here is their integration into a signed, replayable modelling competition. Version 1.8 includes an offline SRTK adapter comparison in policy-results.json. No independent live miner result is claimed.

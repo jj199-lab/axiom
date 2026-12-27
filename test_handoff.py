@@ -42,6 +42,8 @@ class Handoff(unittest.TestCase):
                          patch.object(s,'target_hash',return_value='0x'+'b'*64):
                         r=contest.registered([port],lambda stage,data:stages.append(stage),1)
                         self.assertEqual(contest.verify_chain(r,1),1)
+                        self.assertEqual(r["manifest"]["rules"],contest.OWNER_RULES)
+                        self.assertEqual(r["manifest"]["network"]["owners"]["peer_4"],4)
                         self.assertEqual(stages,['manifest','sealed'])
                         self.assertTrue(contest.verify(r))
                         self.assertEqual(r['receipts']['peer_4']['answers'],r['receipts']['search']['answers'])

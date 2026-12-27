@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#0a151b;color:#eff7f6;font:15px/1.5 system-ui,sans-serif;--mint:#74efbc;--sub:#9bb4bd;--line:#294049}main{max-width:1200px;margin:auto;padding:24px 4vw 60px}header,.row,.pair,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid var(--line)}.brand{letter-spacing:4px;font-size:19px;font-weight:750}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.21em}.brand img{display:block}small,.mono,code{font:13px/1.6 monospace;color:var(--sub)}small{letter-spacing:1.3px;font-size:11px;text-transform:uppercase}.status{border:1px solid #326451;border-radius:30px;padding:6px 14px;color:var(--mint)}h1{font-size:clamp(32px,4vw,52px);letter-spacing:-2px;line-height:1.15;margin:10px 0}p{color:var(--sub);margin:5px 0 14px}h2{font-size:20px;letter-spacing:-.5px;margin:0 0 12px}.intro{margin:32px 0 22px}button,select{cursor:pointer;background:#15272f;color:inherit;border:1px solid #38525b;border-radius:9px;font:inherit;padding:11px 15px}button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.6}#start{color:#09221e;background:var(--mint);font-weight:700}.cards,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px;margin:14px 0 24px}article,section{border:1px solid var(--line);border-radius:15px;background:#101f27;padding:20px;min-width:0}article b{font-size:17px}strong{font-size:34px;letter-spacing:-1px}meter{display:none}.bar{height:6px;background:#293b45;border-radius:8px;margin:8px 0 15px;overflow:hidden}.bar div{height:100%;background:var(--mint)}.grid{grid-template-columns:1.18fr 1fr}.cell{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1.7fr repeat(var(--count,3),minmax(0,1fr));gap:6px;align-items:center;font-size:13px}.cell span{text-align:center}.cell button{border:0;padding:8px 2px;color:#9ceac5;background:#173b34;font:13px monospace}.cell button.bad{color:#fbb796;background:#382e2c}.cell button.current{outline:2px solid white}.box{padding:14px;background:#0a171e;border-radius:10px;margin:14px 0;overflow-wrap:anywhere}code{color:var(--mint);font-size:16px}.sub{color:var(--sub)}.accent{color:var(--mint)}.bad{color:#ffb498}.pair{margin:9px 0}select{max-width:100%;padding:7px;font-size:13px}footer{color:var(--sub);font-size:13px}#error{color:#ffb498}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}article,section{padding:14px}.intro{margin-top:20px}.tools{gap:8px}.cell{font-size:12px}main{padding:16px}.brand{font-size:16px}}
 #seed{overflow-wrap:anywhere;min-width:0}</style>
-<main><header><div class=brand><img src="/assets/axiom.svg" alt="" width="44" height="40">AXIOM</div><small>Validator lab &nbsp; / &nbsp; 1.7.1</small><small class=status id=status>Connecting</small></header>
+<main><header><div class=brand><img src="/assets/axiom.svg" alt="" width="44" height="40">AXIOM</div><small>Validator lab &nbsp; / &nbsp; 1.8</small><small class=status id=status>Connecting</small></header>
 <style>
 #proof15{margin:26px 0;padding:clamp(18px,3vw,34px);border-radius:18px;background:linear-gradient(110deg,#10212b,#112e30);border:1px solid #315452}
 #proof15 h2{margin:13px 0;font-size:clamp(25px,3vw,40px);letter-spacing:-.04em;line-height:1.15}
@@ -51,6 +51,53 @@ async function replay(){
  finally{btn.disabled=false}
 }
 btn.onclick=replay;replay();
+})();
+</script>
+<style>
+#lab18{margin:22px 0;padding:clamp(18px,3vw,32px);background:#10232b;border:1px solid #315452;border-radius:18px}
+#lab18 h2{margin:10px 0;font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;line-height:1.12}
+#lab18 p{color:#bed2da;max-width:80ch}
+#lab18 select{width:min(100%,420px);background:#09171d;color:#fff;border:1px solid #47616a;border-radius:8px;padding:12px;font:inherit}
+#lab18 .meter18{display:grid;grid-template-columns:60px 1fr 58px;align-items:center;gap:12px;margin:14px 0}
+#lab18 b{text-align:right}#lab18 i{height:12px;border-radius:6px;background:#2b414a;overflow:hidden}
+#lab18 em{display:block;height:100%;background:#74efbc}
+#lab18 #old18{background:#b0a5ea}#lab18 output{display:block;margin-top:14px;color:#74efbc}
+</style>
+<section id="lab18">
+<small>POLICY REPLAY · OFFLINE SIMULATION</small>
+<h2>Does another hotkey earn more?</h2>
+<p>Compare the combined share of identical guest entries against one matching reference fit in 16 archived cases.</p>
+<label>Guest setup<br><select id="scenario18" disabled>
+<option value="three_one_coldkey">3 hotkeys under 1 coldkey</option>
+<option value="three_distinct">3 hotkeys under 3 coldkeys</option>
+<option value="one_guest">1 hotkey under 1 coldkey</option></select></label>
+<div class="meter18">v1.7.1<i><em id="old18" style="width:0"></em></i><b id="oldval18">—</b></div>
+<div class="meter18">v1.8<i><em id="new18" style="width:0"></em></i><b id="newval18">—</b></div>
+<p id="explain18" aria-live="polite">Checking archived signatures and recalculating…</p>
+<hr><small>VALIDATOR · TESTNET 760</small>
+<p>Read the current activity flag and cutoff from the testnet.</p>
+<button id="health18">Check activity</button>
+<output id="state18" aria-live="polite"></output>
+</section>
+<script>
+(()=>{
+const get=k=>document.getElementById(k+'18'),select=get('scenario');
+fetch('/comparison18').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+ select.onchange=()=>{
+ const row=data[select.value];
+ for(const [key,v] of [['old',row.legacy],['new',row.v18]]){
+ const pct=(v*100).toFixed(0)+'%';get(key).style.width=pct;get(key+'val').textContent=pct;
+ }
+ get('explain').textContent=select.value==='three_one_coldkey'?'One guest coldkey shares its budget across all three matching entries.':select.value==='three_distinct'?'Each distinct coldkey receives its own share. One person may control several coldkeys.':'Two equally accurate entries under separate coldkeys split the allocation equally.';
+ };
+ select.disabled=false;select.onchange();
+}).catch(()=>get('explain').textContent='Replay unavailable. Run python policy_replay.py for details.');
+get('health').onclick=async()=>{
+ const btn=get('health'),out=get('state');btn.disabled=true;out.textContent='Reading finalized block…';
+ try{const r=await fetch('/health18',{method:'POST',headers:{'X-Axiom':'local'}});if(!r.ok)throw Error();
+ const s=await r.json();out.textContent=s.level.toUpperCase()+' · Block '+s.block+' · '+s.remaining_blocks+' blocks to cutoff';
+ }catch{out.textContent='Activity unknown. Check testnet connectivity.'}finally{btn.disabled=false}
+};
 })();
 </script>
 <style>

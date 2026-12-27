@@ -1,0 +1,1228 @@
+{
+  "simulation": true,
+  "archives": {
+    "registered": "1ecb631f04eb7c4b9d052ae3551a4bce63a24f7c035d910d3c0fc372f764d96c",
+    "cycle14": "f420b933d73efd33e3f884a8b096ddb96c2091db9f800d54ef8b4c6bc9cdefb8"
+  },
+  "cases": 16,
+  "scenarios": {
+    "one_guest": {
+      "legacy": {
+        "mean_guest_share": 0.5,
+        "rows": [
+          {
+            "case": "1ecb631f04eb7c4b-0",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-0",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-1",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-1",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-2",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-2",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-3",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-3",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-4",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-4",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-5",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-5",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-6",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-6",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-7",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-7",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-0",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-0",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-1",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-1",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-2",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-2",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-3",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-3",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-4",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-4",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-5",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-5",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-6",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-6",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-7",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-7",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          }
+        ],
+        "adapter": {
+          "plagiarist": {
+            "quality_multiplier": 1.0
+          }
+        }
+      },
+      "v18": {
+        "mean_guest_share": 0.5,
+        "rows": [
+          {
+            "case": "1ecb631f04eb7c4b-0",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-0",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-1",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-1",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-2",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-2",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-3",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-3",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-4",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-4",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-5",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-5",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-6",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-6",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-7",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-7",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-0",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-0",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-1",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-1",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-2",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-2",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-3",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-3",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-4",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-4",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-5",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-5",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-6",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-6",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-7",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-7",
+            "strategy": "copier",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          }
+        ],
+        "adapter": {
+          "plagiarist": {
+            "quality_multiplier": 1.0
+          }
+        }
+      }
+    },
+    "three_one_coldkey": {
+      "legacy": {
+        "mean_guest_share": 0.75,
+        "rows": [
+          {
+            "case": "1ecb631f04eb7c4b-0",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-0",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-1",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-1",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-2",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-2",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-3",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-3",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-4",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-4",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-5",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-5",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-6",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-6",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-7",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-7",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-0",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-0",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-1",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-1",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-2",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-2",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-3",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-3",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-4",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-4",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-5",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-5",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-6",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-6",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-7",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-7",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          }
+        ],
+        "adapter": {
+          "sybil": {
+            "quality_multiplier": 1.0
+          }
+        }
+      },
+      "v18": {
+        "mean_guest_share": 0.5,
+        "rows": [
+          {
+            "case": "1ecb631f04eb7c4b-0",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-0",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-1",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-1",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-2",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-2",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-3",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-3",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-4",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-4",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-5",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-5",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-6",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-6",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-7",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-7",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-0",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-0",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-1",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-1",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-2",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-2",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-3",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-3",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-4",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-4",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-5",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-5",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-6",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-6",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-7",
+            "strategy": "field",
+            "per_hotkey": 0.5,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-7",
+            "strategy": "splitter",
+            "per_hotkey": 0.16666666666666666,
+            "hotkeys": 3
+          }
+        ],
+        "adapter": {
+          "sybil": {
+            "quality_multiplier": 0.333333333
+          }
+        }
+      }
+    },
+    "three_distinct": {
+      "legacy": {
+        "mean_guest_share": 0.75,
+        "rows": [
+          {
+            "case": "1ecb631f04eb7c4b-0",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-0",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-1",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-1",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-2",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-2",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-3",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-3",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-4",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-4",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-5",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-5",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-6",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-6",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-7",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-7",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-0",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-0",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-1",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-1",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-2",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-2",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-3",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-3",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-4",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-4",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-5",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-5",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-6",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-6",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-7",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-7",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          }
+        ],
+        "adapter": {
+          "sybil": {
+            "quality_multiplier": 1.0
+          }
+        }
+      },
+      "v18": {
+        "mean_guest_share": 0.75,
+        "rows": [
+          {
+            "case": "1ecb631f04eb7c4b-0",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-0",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-1",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-1",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-2",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-2",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-3",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-3",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-4",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-4",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-5",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-5",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-6",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-6",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "1ecb631f04eb7c4b-7",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "1ecb631f04eb7c4b-7",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-0",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-0",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-1",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-1",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-2",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-2",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-3",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-3",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-4",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-4",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-5",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-5",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-6",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-6",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          },
+          {
+            "case": "f420b933d73efd33-7",
+            "strategy": "field",
+            "per_hotkey": 0.25,
+            "hotkeys": 1
+          },
+          {
+            "case": "f420b933d73efd33-7",
+            "strategy": "splitter",
+            "per_hotkey": 0.25,
+            "hotkeys": 3
+          }
+        ],
+        "adapter": {
+          "sybil": {
+            "quality_multiplier": 1.0
+          }
+        }
+      }
+    }
+  }
+}

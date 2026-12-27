@@ -54,6 +54,7 @@ def plan(report,state,g):
     require(n and state['network']=='test' and state['netuid']==760,'Registered testnet reports only')
     require(state['block']==g['block'] and n['target']<=g['block']<=n['target']+g['tempo'],'Report outside one-tempo window')
     require(contest.complete_roster(g,n['addresses'])==n['uids'],'Roster changed')
+    contest.check_owners(n,g)
     require(state['commit_reveal'] and not state['pending'],'Commit-reveal disabled or pending commit')
     require(g['block']-state['last_update']>=state['rate_limit'],'Validator rate limit')
     scores=report['results']

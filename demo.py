@@ -29,6 +29,14 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/': self.send((ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
         elif self.path in ('/assets/axiom.svg','/assets/favicon.svg'):
             self.send((ROOT/self.path[1:]).read_bytes(),'image/svg+xml')
+        elif self.path=='/comparison18':
+            try:
+                import policy_replay
+                cases=policy_replay.compare()['scenarios']
+                summary={k:{v:d['mean_guest_share'] for v,d in row.items()} for k,row in cases.items()}
+                return self.send(json.dumps(summary).encode(),'application/json')
+            except Exception:
+                return self.send_error(422,'Comparison unavailable')
         elif self.path=='/archive15':
             try:
                 import archive760
@@ -92,8 +100,11 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path=='/round': self.send_round(self.server.last,self.server.history)
         else: self.send_error(404)
     def do_POST(self):
-        if self.path not in ('/round','/testnet','/status','/field','/live','/pressure') or self.headers.get('X-Axiom')!='local': return self.send_error(403)
+        if self.path not in ('/health18','/round','/testnet','/status','/field','/live','/pressure') or self.headers.get('X-Axiom')!='local': return self.send_error(403)
         try:
+            if self.path=='/health18':
+                import watch760
+                return self.send(json.dumps(watch760.check()).encode(),'application/json')
             if self.path=='/pressure':
                 import contest
                 self.server.pressure=contest.run(self.server.ports)
@@ -147,6 +158,6 @@ if __name__=='__main__':
         server.field=field_round(ports)
         server.history=json.loads(HISTORY.read_text()) if HISTORY.exists() else []
         record(server)
-        print('AXIOM 1.7.1 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
+        print('AXIOM 1.8 | http://127.0.0.1:8772 | Ctrl+C to stop',flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass

@@ -28,7 +28,7 @@ btcli tx burned-register --network test --netuid 760 -w mywallet -H myminer --dr
 Only if you choose to register after reviewing the estimate and have coordinated with the operator, run the second command without --dry-run. That separate transaction spends test TAO. Confirm your public UID and leave the following command running during the session.
 
 ```bash
-python subnet760.py --serve-role formula --wallet mywallet --hotkey myminer --port 8872
+python join760.py --wallet mywallet --hotkey myminer
 ```
 
 Expect a port and temporary public key. The miner binds to 127.0.0.1. Keep the port private. For an operator-provided, dedicated forwarding-only SSH account, the miner can run this in a second terminal after independently confirming the host fingerprint. Replace the example destination with the agreed host. The validator must have access to that host's loopback port.

@@ -36,14 +36,37 @@ def check(manifest,kind,data,signature):
         import subnet760 as s
         s.check(VERSION+'/'+kind,data,signature,manifest['validator'])
 
+OWNER_RULES=dict(RULES,allocation='best-per-coldkey-v1')
+
+def ownership(g,ids):
+    mapping={k:g['coldkeys'][uid] for k,uid in ids.items() if k!='validator'}
+    require(all(type(v) is str and v.strip() for v in mapping.values()),'Missing coldkey')
+    return {k:min(ids[x] for x in mapping if mapping[x]==owner) for k,owner in mapping.items()}
+
+def check_owners(n,g):
+    if 'owners' in n:
+        require(ownership(g,n['uids'])==n['owners'],'Coldkey grouping changed')
+
+def owners_for(m):
+    if m['rules']==RULES:return None
+    return {k:m['network']['owners'][role(k)] for k in m['keys']}
+
 def validate_manifest(m):
     require(set(m)=={'network','keys','validator','rules','training_hash','secret_hash'},'Bad manifest')
-    require(digest(m['rules'])==digest(RULES) and hex64(m['secret_hash']) and hex64(m['training_hash']),'Bad rules')
+    require(digest(m['rules']) in (digest(RULES),digest(OWNER_RULES)) and hex64(m['secret_hash']) and hex64(m['training_hash']),'Bad rules')
     keys=m['keys']
     require({'search','basic','constant'}<=set(keys) and len(keys)<=12,'Missing reference policies')
     require(all(k in ('search','basic','constant') or re.fullmatch('peer_[0-9]+',k) for k in keys),'Bad role')
     require(all(map(hex64,keys.values())) and len(set(keys.values()))==len(keys),'Bad keys')
     n=m['network']
+    if m['rules']==OWNER_RULES:
+        require(n and isinstance(n.get('owners'),dict),'Missing owner groups')
+        groups=n['owners']
+        require(set(groups)=={role(k) for k in keys},'Owner roster mismatch')
+        for k,label in groups.items():
+            require(type(label) is int and label==min(n['uids'][x] for x in groups if groups[x]==label),'Invalid owner group')
+    else:
+        require(n is None or 'owners' not in n,'Unexpected owner groups')
     if n is None:
         require(hex64(m['validator']),'Bad validator')
         return
@@ -67,7 +90,7 @@ def run(ports,network=None,validator=None,announce=None,holdout=None):
         address=validator.public_key().public_bytes_raw().hex()
     else:address=network['addresses']['validator']
     m=dict(network=network,keys={k:v.key for k,v in ports.items()},validator=address,
-           rules=RULES,training_hash=digest(tasks),secret_hash=digest([VERSION,secret]))
+           rules=OWNER_RULES if network and "owners" in network else RULES,training_hash=digest(tasks),secret_hash=digest([VERSION,secret]))
     validate_manifest(m)
     commit=digest(m)
     r=dict(manifest=m,commit=commit,precommit=sign(validator,'precommit',commit))
@@ -81,7 +104,7 @@ def run(ports,network=None,validator=None,announce=None,holdout=None):
     target=holdout() if network else digest([VERSION,secret,'local'])
     _,truth=generate(secret,target)
     r.update(secret=secret,target_hash=target,receipts=receipts,
-             results=score(tasks,truth,receipts))
+             results=score(tasks,truth,receipts,owners_for(m)))
     r['signature']=sign(validator,'report',digest(r))
     verify(r)
     return r
@@ -110,7 +133,7 @@ def verify(r,expected=None):
         if p is not None:
             require(seal is not None,'Uncommitted reply')
             require(opening(key,ch,tasks,seal,[p['answers'],p['salt'],p['signature']])==p,'Bad reply')
-    require(digest(score(tasks,truth,r['receipts']))==digest(r['results']),'Scores differ')
+    require(digest(score(tasks,truth,r['receipts'],owners_for(m)))==digest(r['results']),'Scores differ')
     return all(v is not None for v in r['receipts'].values())
 
 def complete_roster(g,addresses):
@@ -133,6 +156,7 @@ def verify_chain(r, minimum=0):
     require(n is not None,'Local round')
     g,h=asyncio.run(s.snapshot(n['block']))
     require(h==n['hash'] and complete_roster(g,n['addresses'])==n['uids'],'Historical roster mismatch')
+    check_owners(n,g)
     require(asyncio.run(s.target_hash(n['target']))==r['target_hash'],'Target block mismatch')
 
     return external_owners(g,n['uids'],minimum)
@@ -147,6 +171,7 @@ def registered(peers,announce,minimum=0):
         g,h=asyncio.run(s.snapshot())
         n=dict(netuid=760,block=g['block'],hash=h,target=g['block']+3,addresses=addresses,
                sessions=proofs,uids=complete_roster(g,addresses))
+        n['owners']=ownership(g,n['uids'])
         external_owners(g,n['uids'],minimum)
         async def wait():
             return await asyncio.wait_for(s.target_hash(n['target'],True),150)

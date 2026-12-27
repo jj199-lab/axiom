@@ -1,13 +1,39 @@
 <img src="assets/axiom.svg" alt="AXIOM" width="78">
 
-# AXIOM 1.7.1 · A read-only validator for engineering models
+# AXIOM 1.8 · A read-only validator for engineering models
 
 Bittensor testnet · Subnet 760 · Build a Subnet
 
 [Start the wallet-free miner rehearsal](MINER.md) · [Scientific and incentive review](REVIEW.md) · [Security reporting](SECURITY.md) · [Rights and attribution](NOTICE.md)
 
-AXIOM evaluates pressure-drop equations for extrapolation to higher flows. This release runs bounded competitions, records costs, checks registered identities and converts scores to a proposed weight vector. Scheduled runs cannot sign a weight transaction. The existing on-chain weight predates the pressure trial.
+AXIOM evaluates pressure-drop equations for extrapolation to higher flows. This release runs bounded competitions, records costs, checks registered identities and converts scores to a proposed weight vector. Scheduled runs cannot sign a weight transaction. The original archived weight commitment predates the pressure trial.
 
+## What changed in v1.8
+
+- **Validator alerts.** Run `python watch760.py` once or `python watch760.py --watch` in a dedicated terminal. While running, it reads finalized state every minute and warns when the remaining margin reaches the larger of two tempos or 20% of the cutoff. Missing permits, inactivity and RPC errors are distinct conditions. A terminal bell depends on local settings. This cannot refresh weights, run while the laptop sleeps or predict exact epoch timing.
+- **Guest onboarding.** After the wallet-free rehearsal and coordinated registration, the [guest launcher](MINER.md) checks the miner hotkey against subnet 760 before starting the reference service on loopback. Older reference miners still speak the same protocol. Keep the validator and historical verifier on v1.8 for new rounds.
+- **Allocation.** New registered rounds commit to best-per-coldkey-v1 and a mapping of miner roles to the lowest miner UID under each coldkey. Chain verification reconstructs the mapping at the anchor block and previews check it again. Offline verification only authenticates the signed declaration. Legacy rounds and wallet-free local simulations retain their previous per-entry rule. No new on-chain allocation is claimed.
+
+### Reproduce the comparison
+
+Run `python policy_replay.py` or open the policy replay in `python demo.py`. Two signed archives provide 16 simulated pressure cases. Only the inputs and original answers come from those records. Guest entries and ownership assignments are hypothetical. The reference fitter is the only qualifying original entry in these cases.
+
+| Matching guest entries | Previous combined share | New combined share |
+|---|---:|---:|
+| One guest coldkey, one hotkey | 50% | 50% |
+| One guest coldkey, three hotkeys | 75% | 50% |
+| Three guest coldkeys, one hotkey each | 75% | 75% |
+
+This limits duplication within a single prediction group and coldkey. Independently operated miners can converge on the same equation. Several people can share one coldkey and one person can own several. The rule neither identifies copying nor guarantees resistance to multiple identities.
+
+For optional integration, use a reviewed checkout of [SRTK v0.4.2](https://github.com/KOL2016/subnet-red-team-kit/tree/03bcbf9018d76288fcc93076d9ceb68aff2a5843) in an isolated environment. From the AXIOM root run
+
+```bash
+PYTHONPATH=/path/to/subnet-red-team-kit python policy_replay.py --srtk > replay.json
+cmp replay.json policy-results.json
+```
+
+The adapter consumes per-hotkey simulated shares relative to Search. Its multiplier is a ratio, not the combined share. The checked-in results include the adapter output. This exercises Incentive CI conversion only. It is not a full SRTK gate run or evidence of a live attack.
 ## Chain activity and signed participation
 
 Version 1.7.1 reports chain activity separately from registration. An inactive permitted validator may rehearse and preview. All registered UIDs must be accounted for, including inactive ones. A missing signed reply prevents a complete preview. The external_uids and external_coldkeys fields retain their active-only meanings. Use registered_external_uids and registered_external_coldkeys for onboarding. A preview cannot refresh on-chain activity or demonstrate acceptance of a future transaction.
@@ -175,7 +201,7 @@ The files alone do not prove when anything was published. There is no external t
 
 Models must be positive and finite throughout. Every test error must stay within 5%, and mean absolute percentage error E as a fraction must beat the training-only linear and log-log power fits by more than 1e-12. Credit is (1 − E) × (1 − 0.005 × max(0, tokens − 10)). Failed cases earn zero.
 
-Per bed, process qualified entries by descending credit and name for ties. Assign a model to the first group whose leader is within 0.5% at every held-out prediction, using the larger prediction as denominator. Compare directly to the leader to limit chaining. Group budgets are proportional to squared leader credit. Members split the budget in proportion to their squared credits. Average shares over eight beds, leaving empty beds unallocated. Identical copies cannot increase the combined budget of an unchanged group. Copies can dilute another member, independent models can coincide, and larger variations can form separate groups. This is not Sybil resistance.
+Per bed, process qualified entries by descending credit and name for ties. Assign a model to the first group whose leader is within 0.5% at every held-out prediction, using the larger prediction as denominator. Compare directly to the leader to limit chaining. Group budgets are proportional to squared leader credit. In new registered rounds each coldkey receives a portion proportional to its best squared credit within that group. Its own entries divide that portion by squared credit. Legacy rounds divide directly by squared entry credit. Average shares over eight beds, leaving empty beds unallocated. Identical copies cannot increase the combined budget of an unchanged group. Copies can dilute another member, independent models can coincide, and larger variations can form separate groups. This is not Sybil resistance.
 
 ## Reproducible stress study
 
