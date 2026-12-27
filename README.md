@@ -1,6 +1,12 @@
 <img src="assets/axiom.svg" alt="AXIOM" width="78">
 
-# AXIOM 1.8 · A read-only validator for engineering models
+# AXIOM 1.9 · A read-only validator for engineering models
+
+## Browser edition · v1.9
+
+Open `index.html` directly or run `python demo.py` at http://127.0.0.1:8772. The full Python lab remains at /validator.html. The browser page embeds the public v1.8 pipeline report, policy results, cycle14 snapshot and evidence checksums. The public measurements are visible to miners. Holding out two high flows tests this pipeline and cannot establish scientific discovery. Head losses are illustrative estimates.
+
+The browser competition runs a separate synthetic exercise. It does not change search, signed scoring or network weights. The network panel starts with the dated snapshot. On request the standalone page reads finalized chain height over WebSocket. The local server can additionally refresh the subnet roster through monitor760. A failed refresh leaves the previous reading labeled. File checks compare bytes locally and do not validate signatures.
 
 Bittensor testnet · Subnet 760 · Build a Subnet
 
@@ -61,7 +67,7 @@ python archive760.py
 python demo.py
 ```
 
-Open http://127.0.0.1:8772 and select **Replay signed round**. The [six archived records](evidence/cycle14) include the signed manifest, seals and report plus the operator log, snapshot and proposed allocation. The replay checks signatures, regenerates simulated cases, recomputes scores and compares the operator records. Those records are supporting data from the operator. For a separate historical check against a testnet node run
+Open http://127.0.0.1:8772/validator.html and select **Replay signed round**. The [six archived records](evidence/cycle14) include the signed manifest, seals and report plus the operator log, snapshot and proposed allocation. The replay checks signatures, regenerates simulated cases, recomputes scores and compares the operator records. Those records are supporting data from the operator. For a separate historical check against a testnet node run
 
 ```bash
 python operator760.py --verify-chain evidence/cycle14/f420b933d73efd33.report.json --expect f420b933d73efd33e3f884a8b096ddb96c2091db9f800d54ef8b4c6bc9cdefb8
@@ -171,7 +177,7 @@ python contest.py
 python demo.py
 ```
 
-Open http://127.0.0.1:8772. Select a bed and compare errors and model groups. **Run fresh round** regenerates both calibration observations and held-out cases. **Export signed JSON** preserves the original report. The dashboard signs local rounds in memory. Use the CLI to retain pre-reveal files.
+Open http://127.0.0.1:8772/validator.html. Select a bed and compare errors and model groups. **Run fresh round** regenerates both calibration observations and held-out cases. **Export signed JSON** preserves the original report. The dashboard signs local rounds in memory. Use the CLI to retain pre-reveal files.
 
 For a registered trial only, use the machine with the axiom hotkeys. No transactions are submitted.
 
@@ -299,7 +305,7 @@ python -m unittest -v
 python demo.py
 ```
 
-Open http://127.0.0.1:8772 and select a cell. Export JSON preserves the original nonce. The Testnet round button samples a finalized height for local scoring. Use the CLI below for registered identities. The dashboard never submits weights. Run ./start.sh instead for a fourth local miner that repeats the basic strategy to demonstrate shared credit.
+Open http://127.0.0.1:8772/validator.html and select a cell. Export JSON preserves the original nonce. The Testnet round button samples a finalized height for local scoring. Use the CLI below for registered identities. The dashboard never submits weights. Run ./start.sh instead for a fourth local miner that repeats the basic strategy to demonstrate shared credit.
 
 ## Verify a synthetic round
 

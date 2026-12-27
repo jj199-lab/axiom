@@ -1,327 +1,123 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>AXIOM · Verification lab</title>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><style>
-*{box-sizing:border-box}body{margin:0;background:#0a151b;color:#eff7f6;font:15px/1.5 system-ui,sans-serif;--mint:#74efbc;--sub:#9bb4bd;--line:#294049}main{max-width:1200px;margin:auto;padding:24px 4vw 60px}header,.row,.pair,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid var(--line)}.brand{letter-spacing:4px;font-size:19px;font-weight:750}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.21em}.brand img{display:block}small,.mono,code{font:13px/1.6 monospace;color:var(--sub)}small{letter-spacing:1.3px;font-size:11px;text-transform:uppercase}.status{border:1px solid #326451;border-radius:30px;padding:6px 14px;color:var(--mint)}h1{font-size:clamp(32px,4vw,52px);letter-spacing:-2px;line-height:1.15;margin:10px 0}p{color:var(--sub);margin:5px 0 14px}h2{font-size:20px;letter-spacing:-.5px;margin:0 0 12px}.intro{margin:32px 0 22px}button,select{cursor:pointer;background:#15272f;color:inherit;border:1px solid #38525b;border-radius:9px;font:inherit;padding:11px 15px}button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.6}#start{color:#09221e;background:var(--mint);font-weight:700}.cards,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px;margin:14px 0 24px}article,section{border:1px solid var(--line);border-radius:15px;background:#101f27;padding:20px;min-width:0}article b{font-size:17px}strong{font-size:34px;letter-spacing:-1px}meter{display:none}.bar{height:6px;background:#293b45;border-radius:8px;margin:8px 0 15px;overflow:hidden}.bar div{height:100%;background:var(--mint)}.grid{grid-template-columns:1.18fr 1fr}.cell{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1.7fr repeat(var(--count,3),minmax(0,1fr));gap:6px;align-items:center;font-size:13px}.cell span{text-align:center}.cell button{border:0;padding:8px 2px;color:#9ceac5;background:#173b34;font:13px monospace}.cell button.bad{color:#fbb796;background:#382e2c}.cell button.current{outline:2px solid white}.box{padding:14px;background:#0a171e;border-radius:10px;margin:14px 0;overflow-wrap:anywhere}code{color:var(--mint);font-size:16px}.sub{color:var(--sub)}.accent{color:var(--mint)}.bad{color:#ffb498}.pair{margin:9px 0}select{max-width:100%;padding:7px;font-size:13px}footer{color:var(--sub);font-size:13px}#error{color:#ffb498}
-@media(max-width:860px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}article,section{padding:14px}.intro{margin-top:20px}.tools{gap:8px}.cell{font-size:12px}main{padding:16px}.brand{font-size:16px}}
-#seed{overflow-wrap:anywhere;min-width:0}</style>
-<main><header><div class=brand><img src="/assets/axiom.svg" alt="" width="44" height="40">AXIOM</div><small>Validator lab &nbsp; / &nbsp; 1.8</small><small class=status id=status>Connecting</small></header>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AXIOM | Engineering model lab</title>
+<!-- Inline /assets/axiom.svg and /assets/favicon.svg for offline use -->
 <style>
-#proof15{margin:26px 0;padding:clamp(18px,3vw,34px);border-radius:18px;background:linear-gradient(110deg,#10212b,#112e30);border:1px solid #315452}
-#proof15 h2{margin:13px 0;font-size:clamp(25px,3vw,40px);letter-spacing:-.04em;line-height:1.15}
-#proof15 p{margin:12px 0;color:#bed2da;max-width:78ch}
-#proof15 a{color:var(--mint);display:inline-block;padding:9px 0;margin-right:20px}
-#proof15 output{color:var(--mint);font:14px monospace}
-#proof15 summary{cursor:pointer;padding:10px 0;color:#eaf8f6}
-#proof15 code{overflow-wrap:anywhere;white-space:normal}
-#proof15 .facts15{display:flex;gap:18px 36px;flex-wrap:wrap;margin:20px 0}
-#proof15 strong{display:block;color:#f1ffff;font-size:26px}
-#proof15 .facts15 div{color:#acc4cb;font-size:14px}
+*{box-sizing:border-box}html{background:#081315;color:#eff8f4;font:16px/1.55 Arial,sans-serif;--mint:#78efbd;--rule:#284042;scroll-padding-top:20px}
+body{margin:auto;width:min(1190px,91%)}header,nav,.row,.brand{display:flex;align-items:center;gap:24px;flex-wrap:wrap}header{justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--rule)}.brand{font-weight:800;letter-spacing:5px;font-size:21px;gap:13px;color:white}.brand svg{width:38px}
+a{color:var(--mint);text-underline-offset:5px}nav a,.brand{text-decoration:none}nav a{color:#c1d1d1;font-size:15px}nav a:hover{color:var(--mint)}
+section{padding:64px 0;border-bottom:1px solid var(--rule)}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+h1,h2,h3{line-height:1.06;letter-spacing:-.05em;margin:18px 0}h1{font-size:clamp(48px,5.3vw,78px)}h2{font-size:clamp(34px,3.5vw,52px)}h3{font-size:24px;letter-spacing:-.03em}p{color:#b4c8c9;max-width:64ch;margin:16px 0 25px}small,.tag,footer{font:13px/1.55 monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}em{color:var(--mint);font-style:normal}
+button,.btn,select{display:inline-block;border:1px solid #486462;background:#112426;color:white;border-radius:8px;padding:13px 18px;font:600 15px Arial;cursor:pointer;text-decoration:none;max-width:100%}button:hover,.btn:hover{border-color:var(--mint)}.primary{background:var(--mint);color:#062122}select{appearance:none;background:#132729 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12'%3E%3Cpath d='M2 2L9 9L16 2' fill='none' stroke='white'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:36px}
+.card{border:1px solid var(--rule);background:#0d1e21;padding:clamp(16px,2vw,32px);border-radius:16px;min-width:0}
+#pipe{background:radial-gradient(ellipse,#153d38,transparent 68%),radial-gradient(#25403e 1px,transparent 1px) 0 0/18px 18px;width:100%;display:block}
+figure{margin:0;overflow:hidden;border:1px solid var(--rule);border-radius:18px}figcaption{border-top:1px solid var(--rule);padding:15px 20px;color:#aac9c6;font:13px monospace}.row{gap:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0;gap:10px;color:#adc2c2}.stats b{display:block;font-size:26px;color:white}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}td,th{padding:12px 0;border-bottom:1px solid var(--rule);text-align:right}td:first-child,th:first-child{text-align:left}th{font-weight:400;color:#a1bbba}output{display:block;margin-top:16px;color:var(--mint);overflow-wrap:anywhere}meter,input{max-width:100%;accent-color:var(--mint)}.bar{height:12px;background:#223739;border-radius:8px;overflow:hidden;margin:8px 0 24px}.bar i{display:block;background:var(--mint);height:100%}footer{padding:32px 0}summary{cursor:pointer;color:var(--mint)}#menu{display:none}
+@media(max-width:850px){.split{grid-template-columns:100%;gap:30px}section{padding:38px 0}#menu{display:block}nav{display:none;width:100%;gap:18px}nav.open{display:flex}header{gap:14px;padding:15px 0}table{font-size:14px}.stats b{font-size:21px}.stats{font-size:14px}td,th{padding:10px 2px}figure{max-width:580px}.btn,button{padding:12px}.row{gap:10px}}
 </style>
-<section id="proof15">
-<small>TESTNET 760 &nbsp; / &nbsp; ARCHIVED ROUND &nbsp; · &nbsp; 23 DEC 2026</small>
-<h2>Which model handled higher flow?</h2>
-<output id="check15" aria-live="polite">Checking signed evidence…</output>
-<div id="verified15" hidden>
-<div class="facts15" id="facts15"></div>
-<p>Three owner-operated miners submitted models for simulated pressure loss. Only Search qualified. The validator previewed a 100% weight for UID 1. No transaction was submitted.</p>
-<details><summary>Inspect the evidence</summary>
-<p>Replay checks the signatures and recomputes the scores offline. The operator recorded the testnet snapshot. The files were published after the round.</p>
-<code id="pin15"></code><br>
-<a href="https://github.com/jj199-lab/axiom/tree/main/evidence/cycle14">Open six evidence files</a>
-
-</details>
-</div>
-<div style="display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap"><button id="again15">Replay signed round</button><a href="https://github.com/jj199-lab/axiom/issues/1">Volunteer for the next miner trial</a></div>
-</section>
+<header><a class=brand href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 208" fill="#74efbc" role="img" aria-label="AXIOM">
+  <path fill-rule="evenodd" d="M106 15Q116 -2 126 15L225 196Q229 202 222 202H162Q153 186 133 173Q157 181 190 184Q133 172 96 137Q103 154 120 166Q72 165 56 202H10Q3 202 7 195ZM30 161Q68 107 116 102L96 137H137Q159 94 128 41Q143 82 137 137L116 102Q62 130 30 161Z"/>
+</svg>
+ AXIOM</a><button id=menu aria-expanded=false aria-controls=nav>Menu</button><nav id=nav><a href="#pilot">Field test</a><a href="#network">Network</a><a href="#lab">Lab</a><a href="#incentives">Incentives</a><a href="#evidence">Evidence</a><a href="https://github.com/jj199-lab/axiom">GitHub</a></nav></header>
+<main>
+<section class=split><div><small>Bittensor testnet &nbsp; / &nbsp; Subnet 760</small>
+<h1>Can the formula<br>handle <em>higher flow?</em></h1>
+<p>AXIOM tests engineering models beyond the conditions they trained on. Miners submit equations. A validator compares their predictions with two simple baselines before assigning credit.</p>
+<div class=row><a class="btn primary" href="#pilot">Explore measured data</a><a class=btn href="#lab">Run a simulation</a></div></div>
+<figure><svg id=pipe viewBox="0 0 560 350" role=img aria-label="Conceptual streamlines through a narrowing pipe"></svg><figcaption>Flow through a contraction &nbsp; / &nbsp; Concept sketch</figcaption></figure></section>
+<section class=split id=pilot><div><small>Measured data &nbsp; / &nbsp; Pipeline pilot</small><h2>Estimate the head loss.</h2><p>A process engineer needs to check a higher flow before sizing a pump. Fit four lower flows, then compare the predictions with the two highest measured flows.</p>
+<label for=flow>Held-out flow</label> &nbsp; <select id=flow></select><div id=loss aria-live=polite></div>
+<details><summary>How the estimate works</summary><p>Velocity v = 4Q / (πD²). Head loss = Kv² / (2g). The candidate uses K = 39.9112 + 563950 / Re. D = 0.0486 m and g = 9.79 m/s². The chart shows the dimensionless loss coefficient K against Reynolds number.</p><p>Derived from <a href="https://doi.org/10.3390/mca25030056">Table 1</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This public dataset is visible to miners. Two points test the pipeline and cannot prove discovery or establish design safety.</p></details></div>
+<div class=card><small>Loss coefficient K &nbsp; / &nbsp; Reynolds number</small><svg id=chart viewBox="0 0 460 210" width="100%" role=img aria-label="Six measured coefficients and three fitted curves with two higher flows held out"></svg><div id=results></div><p>White dots are measurements converted to K. Mean absolute percentage error covers both held-out flows.</p></div></section>
+<section id=network class=split><div><small>Network &nbsp; / &nbsp; Testnet 760</small><h2>Who took part?</h2><p>Bittensor connects each miner’s signing key to a registered identity and records validator weights. Multiple keys can belong to one operator. Registration alone tells us little about independent participation.</p><div id=live></div><p id=status role=status></p></div><div class=card id=roster></div></section>
+<section class=split id=lab><div><small>Browser lab &nbsp; / &nbsp; Synthetic data</small><h2>Run a model competition.</h2><p>Fit 12 low-flow samples and test 32 higher flows. Change the noise to see when a two-term pressure model loses its advantage. All quantities are normalized.</p><label>Measurement noise ±<b id=nval></b>% &nbsp; <input type=range id=noise min=0 max=20 value=2></label><p><button class=primary id=run>Run new round</button></p><details><summary>Scoring rules</summary><p>For x from 0.2 to 1 in training and 1.1 to 2 in testing, generate y = ax + bx² with uniform relative noise. Fit y/x against x for the candidate. Fit linear and log-log baselines. The candidate must beat both mean errors and stay within 5% mean error. Deduct 0.5 percentage points for complexity from 100% minus error. This simplified browser exercise has no effect on subnet weights.</p></details></div><div class=card id=scores aria-live=polite></div></section>
+<section class=split id=incentives><div><small>Incentives &nbsp; / &nbsp; Offline policy replay</small><h2>Can extra keys earn more?</h2><p>Compare the combined guest share across 16 simulated cases. Grouping by coldkey limits duplicate rewards within one wallet. A single person can still control several wallets.</p><select aria-label="Guest configuration" id=scenario><option value=three_one_coldkey>3 keys · 1 wallet</option><option value=three_distinct>3 keys · 3 wallets</option><option value=one_guest>1 key · 1 wallet</option></select></div><div class=card><div id=bars aria-live=polite></div><a href="https://github.com/jj199-lab/axiom/blob/538615502fd31b72138dfcbf3694ad55fbf899c0/policy-results.json">Inspect replay and SRTK adapter output</a><p>The adapter converts simulated shares for Incentive CI. This comparison covers one policy question only.</p></div></section>
+<section class=split id=evidence><div><small>Evidence &nbsp; / &nbsp; 23 Dec 2026</small><h2>Inspect the signed round.</h2><p>At block 8,724,104, Search qualified on 8 of 8 simulated pressure tasks. Basic and Constant qualified on none. All three were owner-operated. The preview assigned UID 1 100% of the weight. This round submitted no transaction.</p><div class=row><a href="https://github.com/jj199-lab/axiom/blob/538615502fd31b72138dfcbf3694ad55fbf899c0/evidence/cycle14/cycle.json">Round record</a><a href="https://github.com/jj199-lab/axiom/blob/538615502fd31b72138dfcbf3694ad55fbf899c0/REVIEW.md">Review guide</a><a href="https://github.com/jj199-lab/axiom/blob/538615502fd31b72138dfcbf3694ad55fbf899c0/MINER.md">Try the miner</a></div></div>
+<div class=card><h3>Check an evidence file</h3><p>Download a file from the <a href="https://github.com/jj199-lab/axiom/tree/538615502fd31b72138dfcbf3694ad55fbf899c0/evidence">archive</a> and select it below. Its SHA-256 digest is compared locally with the <a href="https://github.com/jj199-lab/axiom/blob/538615502fd31b72138dfcbf3694ad55fbf899c0/evidence/SHA256SUMS">pinned checksums</a>. This checks file integrity only. Use the Python verifier to replay signatures and scoring.</p><input type=file id=file aria-label="Evidence file"><output id=match></output></div></section></main>
+<footer>AXIOM &nbsp; / &nbsp; 1.9 &nbsp; · &nbsp; Read-only browser edition</footer>
 <script>
-(()=>{
-const out=document.querySelector('#check15'),btn=document.querySelector('#again15'),panel=document.querySelector('#verified15');
-async function replay(){
- btn.disabled=true;panel.hidden=true;out.textContent='Checking signed evidence…';
- try{
- const result=await fetch('/archive15',{cache:'no-store'});
- if(!result.ok)throw Error();
- const a=await result.json(),b=a.board;
- document.querySelector('#facts15').replaceChildren(...[
- ['Search',b.search.qualified+' / 8'],['Basic',b.basic.qualified+' / 8'],['Constant',b.constant.qualified+' / 8'],
- ['Search credit',(100*b.search.credit).toFixed(2)+'%'],['External coldkeys',a.external]
- ].map(([label,value])=>{const d=document.createElement('div'),v=document.createElement('strong');v.textContent=value;d.append(v,label);return d}));
- document.querySelector('#pin15').textContent=a.commit;
- out.textContent='Replay verified · Block '+a.block.toLocaleString('en-US');panel.hidden=false;
- }catch{out.textContent='Replay unavailable. Run python archive760.py to check the evidence.'}
- finally{btn.disabled=false}
-}
-btn.onclick=replay;replay();
-})();
-</script>
-<style>
-#lab18{margin:22px 0;padding:clamp(18px,3vw,32px);background:#10232b;border:1px solid #315452;border-radius:18px}
-#lab18 h2{margin:10px 0;font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;line-height:1.12}
-#lab18 p{color:#bed2da;max-width:80ch}
-#lab18 select{width:min(100%,420px);background:#09171d;color:#fff;border:1px solid #47616a;border-radius:8px;padding:12px;font:inherit}
-#lab18 .meter18{display:grid;grid-template-columns:60px 1fr 58px;align-items:center;gap:12px;margin:14px 0}
-#lab18 b{text-align:right}#lab18 i{height:12px;border-radius:6px;background:#2b414a;overflow:hidden}
-#lab18 em{display:block;height:100%;background:#74efbc}
-#lab18 #old18{background:#b0a5ea}#lab18 output{display:block;margin-top:14px;color:#74efbc}
-</style>
-<section id="lab18">
-<small>POLICY REPLAY · OFFLINE SIMULATION</small>
-<h2>Does another hotkey earn more?</h2>
-<p>Compare the combined share of identical guest entries against one matching reference fit in 16 archived cases.</p>
-<label>Guest setup<br><select id="scenario18" disabled>
-<option value="three_one_coldkey">3 hotkeys under 1 coldkey</option>
-<option value="three_distinct">3 hotkeys under 3 coldkeys</option>
-<option value="one_guest">1 hotkey under 1 coldkey</option></select></label>
-<div class="meter18">v1.7.1<i><em id="old18" style="width:0"></em></i><b id="oldval18">—</b></div>
-<div class="meter18">v1.8<i><em id="new18" style="width:0"></em></i><b id="newval18">—</b></div>
-<p id="explain18" aria-live="polite">Checking archived signatures and recalculating…</p>
-<hr><small>VALIDATOR · TESTNET 760</small>
-<p>Read the current activity flag and cutoff from the testnet.</p>
-<button id="health18">Check activity</button>
-<output id="state18" aria-live="polite"></output>
-</section>
-<script>
-(()=>{
-const get=k=>document.getElementById(k+'18'),select=get('scenario');
-fetch('/comparison18').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
- select.onchange=()=>{
- const row=data[select.value];
- for(const [key,v] of [['old',row.legacy],['new',row.v18]]){
- const pct=(v*100).toFixed(0)+'%';get(key).style.width=pct;get(key+'val').textContent=pct;
+const $=x=>document.getElementById(x),data={"p": {"version": "pipeline-1", "source": "https://doi.org/10.3390/mca25030056", "table": 1, "license": "CC BY 4.0", "sha256": "c46cb833ab9c7d40d10342bd1870a1c9ea0e8754d27b7717172ff3bcb47a0c31", "diameter_m": 0.0486, "gravity_m_s2": 9.79, "train_count": 4, "tolerance": 0.05, "rows": [{"row": 1, "raw": {"Hin_m": "3.7528", "Hout_m": "1.6063", "Q_m3_s": "0.0016903", "nu_m2_s": "8.4116e-7"}, "Re": 52645.230133544894, "K": 50.622179229829044}, {"row": 2, "raw": {"Hin_m": "4.7461", "Hout_m": "1.7960", "Q_m3_s": "0.0020166", "nu_m2_s": "8.3951e-7"}, "Re": 62931.450016255534, "K": 48.88039864187334}, {"row": 3, "raw": {"Hin_m": "5.8550", "Hout_m": "2.0033", "Q_m3_s": "0.0023346", "nu_m2_s": "8.3713e-7"}, "Re": 73062.3142970186, "K": 47.61732763936542}, {"row": 4, "raw": {"Hin_m": "7.0908", "Hout_m": "2.2399", "Q_m3_s": "0.0026452", "nu_m2_s": "8.3513e-7"}, "Re": 82980.92630149773, "K": 46.71354443398687}, {"row": 5, "raw": {"Hin_m": "8.4442", "Hout_m": "2.4941", "Q_m3_s": "0.0029531", "nu_m2_s": "8.3296e-7"}, "Re": 92881.20830125501, "K": 45.97327945276909}, {"row": 6, "raw": {"Hin_m": "9.8962", "Hout_m": "2.7663", "Q_m3_s": "0.0032562", "nu_m2_s": "8.3061e-7"}, "Re": 102704.09638368899, "K": 45.31049660012692}], "models": {"Linear": {"coefficients": [57.18888428952933, -0.00012856968339012756], "predictions": [50.42030371925905, 49.09780768565771, 47.795285672611655, 46.52005286752625, 45.24717674534448, 43.98425113460929], "errors": [0.01579401591680174, 0.029270159566379905], "mape": 0.022532087741590823}, "Power law": {"coefficients": [347.0908016990114, -0.17723188088328432], "predictions": [50.543785278050215, 48.970072739782424, 47.6915646465636, 46.62762899224711, 45.705441286639264, 44.89830838341591], "errors": [0.005825953017012719, 0.009096969745192696], "mape": 0.0074614613811027075}, "Candidate": {"tokens": ["100000", "Re", "/", "56395", "10000", "/", "*", "399112", "10000", "/", "+"], "origin": "Existing basic fit", "predictions": [50.6234715309522, 48.8725380885762, 47.629953579408756, 46.70734009068758, 45.982934103316786, 45.4022175918705], "errors": [0.00021000569597418028, 0.002024276903275668], "mape": 0.0011171412996249241, "qualified": true, "penalty": 0.005, "credit": 99.38884444068732}}}, "snapshot": {"network": "test", "netuid": 760, "block": 8724104, "block_hash": "0xd44173b4abd01d0f5e11bc2bbfae7e5668e45f5b57afc5025ba9667c260c2263", "validator_uid": 0, "peers": [{"uid": 0, "hotkey": "5CfXJsNAaNxo5k1mAFYV5kqsGF9FTrvAzbgStsHWvTqozebq", "active": true, "permit": true, "owner_controlled": true, "advertised": false}, {"uid": 1, "hotkey": "5FpyjxhZNWzR1RavG2pr21eitEKzBX5g58Gm9wZde6hBZTZ8", "active": true, "permit": false, "owner_controlled": true, "advertised": false}, {"uid": 2, "hotkey": "5HpGCK2wV2YNsx5bqEoRycLUv5MVAefMcPopf1tMD8JToQ9H", "active": true, "permit": false, "owner_controlled": true, "advertised": false}, {"uid": 3, "hotkey": "5E7tCr5eD3ixmq1iietgBs1W4rr7vYUy8iap1RG9uA4ustV9", "active": true, "permit": false, "owner_controlled": true, "advertised": false}], "pending": [], "last_update": 8722173, "weights": {"1": 1.0}, "rate_limit": 100, "commit_reveal": true}, "policy": {"one_guest": {"legacy": 0.5, "v18": 0.5}, "three_one_coldkey": {"legacy": 0.75, "v18": 0.5}, "three_distinct": {"legacy": 0.75, "v18": 0.75}}, "hashes": {"a478e3631444510945455ff3f08c184b90f5786bb04b34fc7395e413f0f824da": "evidence/field-2dcb17c205553869.json", "9367f01b6407be2baacfb1783c4dc7637b489a12b63de859db4bd296943f4814": "evidence/registered/pressure-1ecb631f04eb7c4b.manifest.json", "c3c08ade01da0d9dc6919cea287092c0f49a2adbf9913e160e21953abc00d864": "evidence/registered/pressure-1ecb631f04eb7c4b.report.json", "6a7e958b775a14ad8b78d72b45b6ab5ea844336910571cd18fbe8f65ca356c70": "evidence/registered/pressure-1ecb631f04eb7c4b.sealed.json", "b56a848c42ac534b61a8123436e0d70d2f1f01f15bf03f089825e5e4852f5fa7": "evidence/public/5c2ccf736ca6608f.manifest.json", "6426c8fb1bd493478c8ec1b53d2b0889a8825db518697703f93ff415b83ba8b8": "evidence/public/5c2ccf736ca6608f.report.json", "1f18496af01a9cb96170474d3fd6e5e077ec0a9266356a25f70a16c05e622853": "evidence/public/5c2ccf736ca6608f.sealed.json", "c20d1a91b13f5e259083c41808fda4d2e2dfff6a8fee4e15a7104a159e19249e": "evidence/cycle14/cycle.json", "47422068668ed0a5d1d10eaec605300467b95aca6f6465863ed9f1221cdd1aeb": "evidence/cycle14/f420b933d73efd33.manifest.json", "6c33c7e5c99d490ac0c2cd68fd64ed4e24c000dc4a6f974984ece0e6a5c79e04": "evidence/cycle14/f420b933d73efd33.report.json", "14131ae135525855cf323a93d3fbc3b50f8a49fb548fe0a22fa9c1ee8834d9fe": "evidence/cycle14/f420b933d73efd33.sealed.json", "df87fa1f6bb55ccd335a9b6c398d287f4218891f437da2274c9095c8320346e9": "evidence/cycle14/plan.json", "99228dc847fe315a824b40ab48d740193a26657f1e1e6c67762a9db6f441f9da": "evidence/cycle14/snapshot.json"}},percent=x=>(100*x).toFixed(2)+'%',colors=['#ffae83','#bbabff','#78efbd']
+$('menu').onclick=()=> $('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
+let lines=''
+for(let j=0;j<=38;j++){
+ let pts=[]
+ for(let x=0;x<=560;x+=4){
+ let r=114-72*Math.exp(-(((x-318)/109)**2)),t=j/38*Math.PI
+ pts.push(x+','+(175+r*Math.cos(t)+20*Math.sin(x/110)).toFixed(1))
  }
- get('explain').textContent=select.value==='three_one_coldkey'?'One guest coldkey shares its budget across all three matching entries.':select.value==='three_distinct'?'Each distinct coldkey receives its own share. One person may control several coldkeys.':'Two equally accurate entries under separate coldkeys split the allocation equally.';
- };
- select.disabled=false;select.onchange();
-}).catch(()=>get('explain').textContent='Replay unavailable. Run python policy_replay.py for details.');
-get('health').onclick=async()=>{
- const btn=get('health'),out=get('state');btn.disabled=true;out.textContent='Reading finalized block…';
- try{const r=await fetch('/health18',{method:'POST',headers:{'X-Axiom':'local'}});if(!r.ok)throw Error();
- const s=await r.json();out.textContent=s.level.toUpperCase()+' · Block '+s.block+' · '+s.remaining_blocks+' blocks to cutoff';
- }catch{out.textContent='Activity unknown. Check testnet connectivity.'}finally{btn.disabled=false}
-};
-})();
-</script>
-<style>
-#field{margin-top:25px}#field h1{font-size:clamp(30px,4vw,52px);letter-spacing:-1.5px}
-#field a{color:var(--mint)}#field .row{flex-wrap:wrap;gap:12px}
-#field table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
-#field th,#field td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line)}
-#field td:first-child,#field th:first-child{text-align:left}
-#field .scroll{overflow:auto}#plot svg{min-width:560px;width:100%;max-height:330px}
-#field button,#field select{padding:10px 14px;font-size:14px}
-#field select{max-width:100%;width:auto}
-#field .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
-#field p{margin:10px 0}#field .verdict{background:#0a191f;padding:12px 18px;border-left:3px solid var(--mint);overflow-wrap:anywhere}
-#field .verdict b{color:var(--mint)}
-#chainbar{margin:20px 0}#pointRead{font-variant-numeric:tabular-nums}
-</style>
-<div id=field>
-<div class=row id=chainbar><small id=ledger>Loading saved subnet 760 snapshot…</small><button id=live>Refresh testnet weights</button></div>
-<style>
-#pressure{border-top:1px solid var(--line);padding:26px 0;margin-bottom:22px;border-bottom:1px solid var(--line)}
-#pressure .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:20px 0}
-#pressure article{padding:18px}
-#pressure strong{font-size:26px;display:block;margin:6px 0}
-#pressure code{overflow-wrap:anywhere}
-#pressure .track{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
-#pressure .track button{flex:1;min-width:62px}
-#pressure button[aria-pressed=true],#fresh{background:var(--mint);color:#08221e}
-#pressure .muted{color:var(--sub)}
-</style>
-<div id=pressure>
-<small class=accent>Pressure challenge &nbsp; / &nbsp; Simulated physics</small>
-<h1>Predict pressure loss at higher flows</h1>
-<p>Eight simulated packed beds. Each miner sees 12 noisy samples per bed. The validator checks its equation at 32 faster flows. Similar predictions share one group budget.</p>
-<div class=row><div class=tools><button id=fresh>Run fresh round</button><button id=archivePressure>Inspect block 8,723,995</button><button id=loadPressure>Latest registered round</button></div><a id=pressureDownload download="pressure-report.json">Export signed JSON</a></div>
-<p id=pStatus aria-live=polite></p>
-<details><summary>Validator cycles · local logs</summary><p id=logRows style="white-space:pre-wrap"></p><button id=reloadLogs>Refresh logs</button></details>
-<div id=metrics class=metrics></div>
-<section><div class=row><h2>Inspect a simulated bed</h2><small>Test error · Lower is better</small></div>
-<div class=track id=beds></div>
-<p id=coeffs></p>
-<div class=scroll><table id=scores></table></div>
-<p id=reason></p>
-<details><summary>Round evidence</summary><p>Manifest digest</p><code id=phash></code><p id=phase></p>
-<p>Files can verify internal consistency. Only an independently retained commitment can corroborate what was announced earlier. A local timestamp cannot prove publication.</p></details>
-</section>
-<p class=muted>Each share is simulated. No weight transaction. The reference fitter knows the two-term pressure law. The tests measure coefficient recovery under noise.</p>
-</div>
-<script>
-(()=>{
-const id=k=>document.getElementById(k),pct=n=>n==null?'—':(100*n).toFixed(2)+'%',name=k=>({search:'Pressure fit',basic:'Linear fit',constant:'Constant'})[k]||k
-let r,link
-function show(i){
- const c=r.results.cases[i]
- id('beds').innerHTML=r.results.cases.map((_,j)=>'<button aria-pressed="'+(j===i)+'" data-bed="'+j+'">Bed '+(j+1)+'</button>').join('')
- id('coeffs').textContent='Linear baseline '+pct(c.baselines.linear)+' · Power law '+pct(c.baselines.power)+' · Qualifying groups '+c.groups
- id('scores').innerHTML='<tr><th>Miner<th>Mean error<th>Worst error<th>Decision<th>Group lead<th>Bed share</tr>'+Object.entries(c.miners).map(([k,v])=>'<tr><td>'+name(k)+'<td>'+pct(v.mape)+'<td>'+pct(v.worst)+'<td>'+v.reason+'<td>'+(v.group?name(v.group):'—')+'<td>'+pct(v.share)+'</tr>').join('')
- id('reason').textContent='To qualify, beat both baseline means and stay within 5% at every test point. Models within 0.5% of the group lead at every test point share its budget.'
+ lines+='<polyline points="'+pts.join(' ')+'" stroke-opacity="'+(.25+.65*Math.abs(j-19)/19)+'"/>'
 }
-async function run(mode){
- id('archivePressure').disabled=id('fresh').disabled=id('loadPressure').disabled=true
+for(let x=22;x<560;x+=22)lines+='<ellipse cx="'+x+'" cy="'+(175+20*Math.sin(x/110))+'" rx="17" ry="'+(114-72*Math.exp(-(((x-318)/109)**2)))+'" opacity=".36"/>'
+$('pipe').innerHTML='<g stroke="#75efbf" fill="none">'+lines+'</g><g fill="#b2d6ca" font-family="monospace" font-size="15"><text x="24" y="32">INLET</text><text x="283" y="94">THROAT</text><text x="470" y="32">OUTLET</text></g>'
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const {rows,models}=data.p,entries=Object.entries(models),X=r=>42+(r.Re-50000)/133,Y=k=>15+(52-k)*18
+rows.slice(4).forEach((r,i)=>$('flow').add(new Option((r.raw.Q_m3_s*1000).toFixed(4)+' L/s',4+i)))
+function pilot(){
+ const i=+$('flow').value,r=rows[i],h=k=>k*(4*r.raw.Q_m3_s/(Math.PI*.0486**2))**2/19.58
+ $('loss').innerHTML='<div class=stats>'+[["Observed",r.K],["Candidate",models.Candidate.predictions[i]],["Power law",models['Power law'].predictions[i]]].map(([n,k])=>'<div>'+n+'<b>'+h(k).toFixed(3)+' m</b></div>').join('')+'</div>'
+ $('chart').innerHTML='<rect x="320" width="137" height="179" fill="#203939"/><g fill="#bbcccc" font-size="14"><text x="341" y="23">Held out</text>'+[44,46,48,50,52].map(k=>'<text x="7" y="'+(Y(k)+4)+'">'+k+'</text><path stroke="#355053" d="M40 '+Y(k)+'h415"/>').join('')+[50,65,80,95].map(k=>'<text x="'+(X({Re:k*1000})-10)+'" y="199">'+k+'k</text>').join('')+'</g>'+entries.map(([,m],j)=>'<polyline fill="none" stroke="'+colors[j]+'" stroke-width="3" points="'+rows.map((r,n)=>X(r)+','+Y(m.predictions[n])).join(' ')+'"/>').join('')+rows.map((r,n)=>'<circle cx="'+X(r)+'" cy="'+Y(r.K)+'" r="'+(i===n?7:4)+'" stroke="#081315" fill="white"/>').join('')
+ $('results').innerHTML=table(['Model','Predicted K','Error','Mean error'],entries.map(([n,m],j)=>['<span style="color:'+colors[j]+'">'+n+'</span>',m.predictions[i].toFixed(3),percent(m.errors[i-4]),percent(m.mape)]))
+}
+$('flow').onchange=pilot;pilot()
+function roster(s,label){
+ if(s.network!=='test'||s.netuid!==760||!Number.isSafeInteger(s.block)||!Array.isArray(s.peers)||!s.peers.every(p=>Number.isInteger(p.uid)&&[p.active,p.permit,p.owner_controlled].every(x=>typeof x==='boolean')))throw Error()
+ $('roster').innerHTML='<small>'+label+' · Block '+s.block.toLocaleString('en-US')+'</small>'+table(['UID','Control','Active','Permit'],s.peers.map(p=>[p.uid,p.owner_controlled?'Owner':'External',p.active?'Yes':'No',p.permit?'Yes':'No']))
+}
+roster(data.snapshot,'Archive · 23 Dec 2026')
+const local=['localhost','127.0.0.1'].includes(location.hostname)&&location.port==='8772'
+$('live').innerHTML=local?'<button id=refresh>Refresh live roster</button> &nbsp; <a href="/validator.html">Open validator lab</a>':'<button id=refresh>Check latest testnet block</button>'
+$('refresh').onclick=async()=>{
+ $('refresh').disabled=true;$('status').textContent='Reading testnet…'
  try{
- const res=await fetch(mode==='archive'?'/registered-evidence':mode==='registered'?'/pressure-saved':'/pressure',mode==='new'?{method:'POST',headers:{'X-Axiom':'local'}}:{})
- if(!res.ok)throw Error()
- const raw=await res.text()
- r=JSON.parse(raw)
- const n=r.manifest.network, count=Object.values(r.receipts).filter(Boolean).length,total=Object.keys(r.receipts).length
- id('pStatus').textContent=(n?'Embedded subnet 760 roster · block '+n.block+' · check chain separately':'Local session keys')+' · '+count+'/'+total+' signed replies · '+pct(r.results.unallocated)+' unallocated'+(count<total?' · Incomplete round':'')
- id('metrics').innerHTML=Object.entries(r.results.board).map(([k,m])=>'<article><small>'+name(k)+'</small><strong>'+pct(m.share)+'</strong>Simulated share<p>'+m.qualified+'/8 qualified · '+pct(m.credit)+' credit</p></article>').join('')
- id('phash').textContent=r.commit
- id('phase').textContent='Validator signed the manifest, collected commitments and final report. '+(n?'Holdout uses block '+n.target+'.':'Local holdout derived from the committed secret.')
- if(link)URL.revokeObjectURL(link)
- link=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
- id('pressureDownload').href=link
- show(0)
- }catch{id('pStatus').textContent='Round unavailable. Previous results remain unchanged. To create a registered round run python contest.py --registered.'}
- finally{id('archivePressure').disabled=id('fresh').disabled=id('loadPressure').disabled=false}
-}
-id('beds').onclick=e=>{if(e.target.dataset.bed!=null)show(+e.target.dataset.bed)}
-id('fresh').onclick=()=>run('new')
-id('archivePressure').onclick=()=>run('archive')
-id('loadPressure').onclick=()=>run('registered')
-id('reloadLogs').onclick=async()=>{
- const rows=await (await fetch('/cycles')).json()
- id('logRows').textContent=rows.map(v=>v.utc.slice(0,15)+' UTC · '+v.mode+' · '+v.status+' · '+v.wall_seconds+' s elapsed · '+v.cpu_seconds+' CPU s').join('\n')||'No cycle logs yet. Run python operator760.py --local'
-}
-id('reloadLogs').click()
-run('local')
-})()
-</script>
-<small class=accent>Experimental benchmark &nbsp; / &nbsp; Public data</small>
-<h1>Can a model predict higher flows?</h1>
-<p>314 measurements across a pipeline and 22 yacht hulls. Each model faces the highest flows or speeds in its series. These trials do not change subnet weights.</p>
-<div class=row><div class=tools><button id=localField>Run local competition</button><button id=savedField>Load signed subnet trial</button></div>
-<div class=tools><a id=paper href=/field.html download=AXIOM-report.html>Download report</a><a id=proofFile href=/field download=AXIOM-field.json>Evidence JSON</a></div></div>
-<p id=scope aria-live=polite></p>
-<section>
-<div class=row><h2 id=target>Pipeline loss</h2><select id=series aria-label="Select measured series"></select></div>
-<p id=split></p>
-<div class=legend id=legend></div>
-<div id=plot class=scroll></div>
-<div class=row><select id=point aria-label="Inspect a measurement"></select><span id=pointRead></span></div>
-<p class=verdict id=verdict></p>
-<div class=scroll><table id=fieldTable></table></div>
-<p>Each prediction must be positive. Every held-out error must be ≤ 5% and mean absolute percentage error (MAPE) must beat both baselines. Invalid fits show diagnostic errors where available.</p>
-</section>
-<section style="margin-top:18px"><small class=accent>Delft yacht series · 308 measurements</small><h2>Which models qualified across 22 hulls?</h2>
-<p>Each hull uses ten training speeds and four faster test speeds. The 88 test points measure extrapolation within known geometries.</p>
-<div class=scroll><table id=hullTable></table></div>
-<p>Public data can be known to miners. These results test the scoring pipeline and cannot establish independent discovery. <a href="https://doi.org/10.24432/C5XG7R">UCI yacht data</a> · <a href="https://doi.org/10.3390/mca25030056">Pipeline table</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-</section></div>
-<script>
-(()=>{
-const $=id=>document.getElementById(id),post={method:'POST',headers:{'X-Axiom':'local'}}
-const colors=['#ffa789','#bca9ff','#74efbc','#75cfff','#e7cc69'],label=k=>({search:'Formula',basic:'Basic',constant:'Constant'})[k]||k
-const percent=x=>x==null?'—':(100*x).toFixed(3)+'%',num=x=>x==null?'—':Number(x.toPrecision(6))
-let data,t,entries
-function equation(tokens,symbol){
- const stack=[]
- for(const v of tokens){
-  if(['+','-','*','/'].includes(v)){const b=stack.pop(),a=stack.pop();stack.push('('+a+' '+v+' '+b+')')}
-  else stack.push(v=='a'?symbol:v)
+ if(local){
+ const r=await fetch('/network19',{method:'POST',headers:{'X-Axiom':'local'}})
+ if(!r.ok)throw Error()
+ roster(await r.json(),'Finalized snapshot');$('status').textContent='Updated '+new Date().toLocaleTimeString()
+ }else{
+ const height=await new Promise((resolve,reject)=>{
+ const ws=new WebSocket('wss://test.finney.opentensor.ai:443')
+ const timer=setTimeout(()=>{ws.close();reject()},12000)
+ ws.onclose=()=>{clearTimeout(timer);reject()}
+ const send=(id,method,params=[])=>ws.send(JSON.stringify({jsonrpc:'2.0',id,method,params}))
+ ws.onopen=()=>send(1,'chain_getFinalizedHead')
+ ws.onmessage=e=>{try{let {id,result}=JSON.parse(e.data)
+ if(id===1&&/^0x[0-9a-f]{64}$/i.test(result))return send(2,'chain_getHeader',[result])
+ if(id===2&&Number.isSafeInteger(Number(result.number)))resolve(Number(result.number))
+ }catch{}ws.close()}
+ })
+ $('status').textContent='Latest finalized testnet block '+height.toLocaleString('en-US')+'. The roster remains archived. Run the local validator lab for live identities.'
  }
- return stack[0]
+ }catch{$('status').textContent='Testnet unavailable. Displayed roster unchanged.'}finally{$('refresh').disabled=false}
 }
-async function ledger(live){
- const b=$('live');b.disabled=true
- try{
- const resp=await fetch(live?'/live':'/snapshot',live?post:{})
- if(!resp.ok)throw Error()
- const d=await resp.json(),row=d.weights['0']||{}
- $('ledger').textContent='Testnet 760 · '+(live?'Finalized':'Saved')+' block '+d.block+' · UID 0 '+(Object.entries(row).map(([uid,w])=>'to UID '+uid+' · '+(100*w).toFixed(1)+'%').join(', ')||'no weights')
- }catch{$('ledger').textContent='Testnet read unavailable. See subnet760-snapshot.json for the recorded state.'}
- finally{b.disabled=false}
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length
+function fit(rows){
+ const x=mean(rows.map(r=>r[0])),y=mean(rows.map(r=>r[1]))
+ const m=mean(rows.map(([u,v])=>(u-x)*(v-y)))/mean(rows.map(([u])=>(u-x)**2))
+ return u=>y+m*(u-x)
 }
-$('live').onclick=()=>ledger(true);ledger(false)
-function inspect(i){
- $('point').value=i
- const [x,y]=t.rows[i]
- $('pointRead').textContent=(i<t.train?'Train':'Test')+' · '+(t.id=='pipeline'?'Re ':'Fn ')+num(x)+' · Measured target '+num(y)
- $('fieldTable').innerHTML='<tr><th>Model<th>Prediction<th>Error here<th>Test MAPE<th>Credit<th>Outcome</tr>'+entries.map(([k,v])=>{
- const p=v.predictions?.[i]
- return '<tr><td>'+label(k)+'<td>'+num(p)+'<td>'+percent(p==null?null:Math.abs(p/y-1))+'<td>'+percent(v.mape)+'<td>'+(v.credit?.toFixed(2)??'—')+'<td>'+(!v.tokens?'Baseline':!data.receipts[k]?'Unavailable':v.reason||(v.qualified?'Qualified':'Did not qualify'))+'</tr>'
- }).join('')
+let seed=1
+function compete(){
+ let s=seed
+ const rand=()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296)
+ const a=.4+rand(),b=.4+rand(),noise=+$('noise').value
+ $('nval').textContent=noise
+ const sample=(n,start,end)=>Array.from({length:n},(_,i)=>{let x=start+(end-start)*i/(n-1);return [x,x*(a+b*x)*(1+noise/100*(2*rand()-1))]})
+ const train=sample(12,.2,1),test=sample(32,1.1,2)
+ const log=fit(train.map(r=>r.map(Math.log))),ratio=fit(train.map(([x,y])=>[x,y/x]))
+ const errors=[fit(train),x=>Math.exp(log(Math.log(x))),x=>x*ratio(x)].map(f=>mean(test.map(([x,y])=>Math.abs(f(x)/y-1))))
+ const [l,p,c]=errors,pass=c<Math.min(l,p)&&c<=.05
+ $('scores').innerHTML='<small>Simulation · Seed '+seed+'</small><h3>'+(pass?'Two-term model qualifies':'No model qualifies')+'</h3>'+table(['Fit','Mean error'],errors.map((e,i)=>[['Linear','Power law','Two-term'][i],percent(e)]))+'<output>Candidate credit &nbsp; '+percent(pass?1-c-.005:0)+'</output>'
 }
-function draw(){
- t=data.results.cases[+$('series').value];entries=Object.entries(t.models)
- const pipe=t.id=='pipeline',sym=pipe?'Re':'Fn',xvalues=t.rows.map(r=>r[0]),ys=t.rows.map(r=>r[1])
- $('target').textContent=pipe?'Total pipeline loss coefficient K':'Residuary resistance per displacement weight'
- $('split').textContent=t.train+' training points · '+(ys.length-t.train)+' held out (shaded) · '+(pipe?'Reynolds number':'Froude number')+' · Select any dot to inspect.'
- $('legend').innerHTML='<span>● Measurements</span>'+entries.map(([k,v],i)=>'<span style="color:'+colors[i%5]+'">━ '+label(k)+'</span>').join('')
- const all=ys.concat(entries.flatMap(([,v])=>v.predictions||[])),lo=Math.min(...all),hi=Math.max(...all)
- const X=v=>65+760*(v-xvalues[0])/(xvalues.at(-1)-xvalues[0]),Y=v=>262-218*(v-lo)/(hi-lo)
- const cut=X((xvalues[t.train-1]+xvalues[t.train])/2)
- let s='<svg viewBox="0 0 850 310" fill="#bad1d3" font-size="14"><rect fill="#243e49" x="'+cut+'" y="24" width="'+(840-cut)+'" height="256"/><text x="'+cut+'" y="18">Held out</text>'
- for(let i=0;i<=4;i++){
- const v=lo+(hi-lo)*i/4
- s+='<path stroke="#38505a" d="M65 '+Y(v)+'H835"/><text x="4" y="'+(4+Y(v))+'">'+v.toFixed(2)+'</text>'
- }
- entries.forEach(([,v],i)=>{if(v.predictions)s+='<polyline stroke="'+colors[i%5]+'" stroke-width="2.4" fill="none" points="'+v.predictions.map((p,j)=>X(xvalues[j])+','+Y(p)).join(' ')+'"/>'})
- ys.forEach((v,i)=>{const x=X(xvalues[i]);s+='<circle data-i="'+i+'" style="cursor:pointer" cx="'+x+'" cy="'+Y(v)+'" r="6" fill="white" stroke="#07171b" stroke-width="2"><title>'+sym+' '+num(xvalues[i])+' · '+num(v)+'</title></circle><text x="'+x+'" y="302" text-anchor="middle">'+(pipe?Math.round(xvalues[i]):xvalues[i])+'</text>'})
- $('plot').innerHTML=s+'</svg>'
- $('point').innerHTML=ys.map((_,i)=>'<option value="'+i+'">Point '+(i+1)+'</option>').join('')
- $('verdict').textContent=t.winners.map(k=>label(k)+' qualified · '+(pipe?'K':'Resistance')+' = '+equation(t.models[k].tokens,sym)).join(' | ')||'No model qualified. No credit awarded for this series.'
- inspect(t.train)
+$('run').onclick=()=>{seed=crypto.getRandomValues(new Uint32Array(1))[0];compete()}
+$('noise').oninput=compete;compete()
+function compare(){
+ const row=data.policy[$('scenario').value]
+ $('bars').innerHTML=['legacy','v18'].map((k,i)=>{let w=100*row[k];return (i?'Grouped by wallet':'Legacy policy')+' · '+w.toFixed(1)+'%<div class=bar><i style="width:'+w+'%;background:'+colors[i*2]+'"></i></div>'}).join('')
 }
-$('point').onchange=()=>inspect(+$('point').value)
-$('plot').onclick=e=>{if(e.target.dataset.i!=null)inspect(+e.target.dataset.i)}
-$('series').onchange=draw
-async function loadField(mode){
- const path=mode=='saved'?'/saved':'/field'
- $('savedField').disabled=$('localField').disabled=true
- try{
- const resp=await fetch(path,mode=='new'?post:{})
- if(!resp.ok)throw Error()
- data=await resp.json()
- $('scope').textContent=(data.network?'Saved signatures · embedded UIDs at block '+data.network.block+' · verify roster via CLI':'Local experimental sessions')+' · '+Object.values(data.receipts).filter(Boolean).length+' signed replies of '+Object.keys(data.keys).length
- $('paper').href=path+'.html';$('proofFile').href=path
- $('series').innerHTML=data.results.cases.map((c,i)=>'<option value="'+i+'">'+(i?'Yacht hull '+i:'Pipeline')+'</option>').join('')
- $('hullTable').innerHTML='<tr><th>Model<th>Mean MAPE<th>Invalid fits<th>Qualified</tr>'+Object.entries(data.results.yachts).map(([k,v])=>'<tr><td>'+label(k)+'<td>'+percent(v.mape)+(data.keys[k]?'<td>'+v.invalid+'<td>'+v.qualified+' / 22':'<td>—<td>—')+'</tr>').join('')
- draw()
- }catch{$('scope').textContent=mode=='saved'?'No verified saved trial loaded. Run python fieldlab.py --registered first. Previous results remain below.':'Experiment unavailable. Check the server log.'}
- finally{$('savedField').disabled=$('localField').disabled=false}
+$('scenario').onchange=compare;compare()
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ try{if(f.size>20000000)throw Error()
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')
+ $('match').textContent=data.hashes[digest]?'Matches '+data.hashes[digest]:'No matching checksum in this release.'
+ }catch{$('match').textContent='Check requires HTTPS or localhost and a file under 20 MB.'}
 }
-$('localField').onclick=()=>loadField('new');$('savedField').onclick=()=>loadField('saved');loadField('initial')
-})()
-</script>
-<div class="row intro"><div><small class=accent>Synthetic validator lab</small><h1>Can the formula generalize?</h1><p>Three exact laws. Three noisy fits. Two unscored engineering exercises. Each miner gets 12 examples per task.</p></div><div class=tools><button id=exporter>Export JSON</button><button id=chain>Testnet round</button><button id=start>Run new round</button></div></div>
-<div class=row><span class=mono id=seed></span><small>Local miners · Simulated weights</small></div><div id=error></div>
-<section style="margin:16px 0"><div class=row><small class=accent>AXIOM · Testnet 760</small><button id=trial>View latest signed trial</button></div><div id=trialInfo>Run python subnet760.py --preview in a separate terminal to create a signed local trial.</div></section><div id=cards class=cards></div>
-<section style="margin-bottom:20px"><div class=row><b>Score history</b><small id=histTitle></small></div><div id=history></div></section><div class=grid><section><h2>Validation results</h2><p>Choose a cell to inspect the model and its test inputs.</p><div id=matrix></div><p style="margin-top:16px">Cells show hidden hits out of 32. Noisy fits use a 2% tolerance for hits and continuous error for credit. Demo rows earn zero.</p></section>
-<section><small class=accent>Case inspector</small><h2 id=title></h2><div id=detail></div><select aria-label="Choose test case" id=pick></select><div id=sample></div></section></div>
-<footer>Weights use squared scores. Equivalent scored predictions share one group allocation. History is informational. Latency measures the local HTTP request and does not affect rewards. These reference miners search a limited formula library.</footer></main>
-<script>
-const el=id=>document.getElementById(id), names=['Formula search','Basic search','Constant answer','Guest solver'],pct=v=>(v*100).toFixed(1)+'%'
-let r,i=0,j=2,raw
-function unpack(data){raw=data.record;r=JSON.parse(raw);r.history=data.history}
-function calc(tokens,x){const s=[];for(const t of tokens){if(t in x)s.push(x[t]);else if(!isNaN(+t))s.push(+t);else{const b=s.pop(),a=s.pop();s.push(({'+':a+b,'-':a-b,'*':a*b,'/':a/b})[t])}}return s.pop()}
-function sample(){const t=r.tasks[i],c=r.miners[j].checks[i],v=[...t.examples,...t.audit][+el('pick').value],y=calc(c.tokens,v.x),[a,b=1]=v.y.split('/'),z=a/b
-el('sample').innerHTML='<div class=box>'+t.labels.split(' · ').map((l,k)=>'<div class=pair><span class=sub>'+('abc'[k])+' · '+l+'</span><b>'+v.x['abc'[k]]+'</b></div>').join('')+'</div><div class=pair>Expected <b>'+Number(z.toFixed(5))+' '+t.units+'</b></div><div class=pair>Returned <b class="'+(Math.abs(y-z)<=Math.max(1,Math.abs(z))*(t.kind=='noisy'?0.02:1e-10)?'accent':'bad')+'">'+(Number.isFinite(y)?Number(y.toFixed(5)):'No value')+'</b></div>'}
-function inspect(){const t=r.tasks[i],c=r.miners[j].checks[i];el('title').textContent=t.name+' / '+names[j]+(t.kind=='demo'?' · unscored':'');el('detail').innerHTML='<div class=box><small>Expression · postfix</small><br><code id=expr></code></div><p>Public '+c.visible+'/12 &nbsp; · &nbsp; Hidden '+c.hits+'/32 &nbsp; · &nbsp; Credit '+Number(c.credit.toFixed(3))+'/32</p><p>Dimensions · <b class="'+(c.dimension=='Pass'?'accent':'bad')+'">'+c.dimension+'</b></p>';el('expr').textContent=c.tokens.join(' ')||'No formula found';el('detail').insertAdjacentHTML('beforeend','<div class=box><small>Reference · postfix</small><br><code id=reference></code></div><p>Standard '+c.regular+'/24 · Extrapolation '+c.wide+'/8</p>');el('reference').textContent=t.formula.join(' ');el('pick').innerHTML=Array.from({length:44},(_,n)=>'<option value="'+n+'">'+(n<12?'Public example '+(n+1):n<36?'Hidden case '+(n-11):'Extrapolation '+(n-35))+'</option>').join('');el('pick').value='12';sample();document.querySelectorAll('.cell button').forEach(b=>b.classList.toggle('current',b.dataset.xy==i+','+j))}
-function draw(){
-el('exporter').disabled=r.miners.some(m=>!m.key)
-el('exporter').title=el('exporter').disabled?'A miner without a session key cannot be verified':'Save signed replies and hidden checks'
-
-const net=r.network
-r.miners.forEach((m,k)=>{if(k>2)names[k]='Peer '+m.name.slice(5)})
-el('trialInfo').textContent=net?'Embedded roster at block '+net.block+' · '+Object.entries(net.uids).map(([name,id])=>name+' UID '+id).join(' · ')+' · Offline signatures only · verify chain separately':'Local simulation · Select a saved trial to inspect signed identities.'
-
-document.documentElement.style.setProperty('--count',r.miners.length)
-el('histTitle').textContent=(r.history||[]).length+' rounds stored · newest on right'
-el('history').innerHTML=r.miners.map((m,k)=>'<div style="display:grid;grid-template-columns:92px 1fr 52px;align-items:center;gap:10px;margin-top:8px"><span class=mono>'+names[k]+'</span><div style="display:flex;align-items:end;gap:3px;height:23px">'+(r.history||[]).map(h=>{let a=h.scores[m.name];return '<div title="'+h.time+' '+(a==null?'Absent':pct(a))+'" style="max-width:35px;flex:1;height:'+Math.max(2,(a||0)*23)+'px;background:'+(a==null?'#31414b':a?'#73dfbb':'#ed987f')+'"></div>'}).join('')+'</div><span class=mono>'+pct(m.score)+'</span></div>').join('')
-const online=r.miners.filter(m=>m.status=='online').length;el('status').textContent=online+'/'+r.miners.length+(net?' signed replies':' miners online');el('seed').textContent='Seed '+r.seed+'  /  '+(r.height?'Block '+r.height:'Local round')
-el('cards').innerHTML=r.miners.map((m,k)=>'<article><div class=row><b>'+names[k]+'</b><small>'+(m.receipt?'signed · '+m.receipt.key.slice(0,8):m.status=='online'?'unsigned guest':m.status)+'</small></div><div class=row><strong>'+pct(m.score)+'</strong><span class=mono>'+Number(m.points.toFixed(2))+' / 192</span></div><div class=bar><div style="width:'+pct(m.score)+'"></div></div><div class=row><span>Weight <b class=accent>'+pct(m.weight)+'</b></span><span class=mono>'+m.ms+' ms · group '+m.group_size+'</span></div></article>').join('')
-el('matrix').innerHTML='<div class="cell sub">Problem<span>Formula</span><span>Basic</span><span>Constant</span>'+r.miners.slice(3).map((m,k)=>'<span>Peer '+m.name.slice(5)+'</span>').join('')+'</div>'+r.tasks.map((t,n)=>'<div class=cell>'+t.name+(t.kind=='demo'?' · demo':'')+r.miners.map((m,k)=>'<button class="'+(m.checks[n].hits==32?'':'bad')+'" data-xy="'+n+','+k+'">'+m.checks[n].hits+'/32</button>').join('')+'</div>').join('');inspect()}
-el('matrix').onclick=e=>{if(e.target.dataset.xy){[i,j]=e.target.dataset.xy.split(',').map(Number);inspect()}}
-el('pick').onchange=sample
-async function load(method,url='/round'){el('chain').disabled=true;el('chain').textContent=url=='/testnet'?'Reading testnet…':'Testnet round';el('start').disabled=true;el('error').textContent='';try{const res=await fetch(url,{method,headers:{'X-Axiom':'local'}});if(!res.ok)throw Error();unpack(await res.json());draw()}catch{el('error').textContent=url=='/testnet'?'Testnet unavailable. Check Bittensor 11.3.15 and connectivity. The previous round is unchanged.':'Round unavailable. Check the local validator terminal.'}finally{el('start').disabled=false;el('chain').disabled=false;el('chain').textContent='Testnet round'}}
-el('chain').onclick=()=>load('POST','/testnet')
-el('start').onclick=()=>load('POST')
-el('exporter').onclick=()=>{if(!r)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));a.download='AXIOM-'+r.seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-el('trial').onclick=async()=>{
- const response=await fetch('/trial')
- if(!response.ok){el('trialInfo').textContent='No signed trial available. Run python subnet760.py --preview first.';return}
- unpack(await response.json());i=0;j=0;draw()
-}
-load('GET')
 </script></html>
