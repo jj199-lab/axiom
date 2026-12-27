@@ -53,7 +53,7 @@ def plan(report,state,g):
     n=report['manifest']['network']
     require(n and state['network']=='test' and state['netuid']==760,'Registered testnet reports only')
     require(state['block']==g['block'] and n['target']<=g['block']<=n['target']+g['tempo'],'Report outside one-tempo window')
-    require(contest.complete_roster(g,n['addresses'])==n['uids'],'Roster changed')
+    require(contest.check_roster(g,n)==n['uids'],'Roster changed')
     contest.check_owners(n,g)
     require(state['commit_reveal'] and not state['pending'],'Commit-reveal disabled or pending commit')
     require(g['block']-state['last_update']>=state['rate_limit'],'Validator rate limit')
@@ -101,6 +101,8 @@ def cycle(root,peers,local=False,dry_run=False,publish_dir=None,public_url=None,
             r=contest.registered(peers,record,minimum)
         path=record('report',r)
         log.update(commit=r['commit'],report=path.name,board=r['results']['board'])
+        if contest.current(r['manifest']):
+            log.update(absent_uids=r['results']['absent_uids'],missing_replies=r['results']['missing_replies'])
         bundle(path,r['commit'])
         if not local:
             owners=contest.verify_chain(r,minimum)
@@ -151,7 +153,8 @@ def main():
         r=bundle(args.verify or args.verify_chain,args.expect)
         if args.verify_chain:
             print('Distinct peer coldkeys outside owner',contest.verify_chain(r,args.min_independent))
-            print('Historical roster and both finalized hashes matched')
+            print('Historical roster and finalized hashes matched')
+        if not args.verify_chain:print('Offline consistency only. Pin --expect independently and use --verify-chain for identity.')
         print('Three stages verified',r['commit'],json.dumps(r['results']['board'],indent=2))
         return
     require(1<=args.cycles<=100 and args.interval>=1,'Use 1–100 cycles and a positive interval')

@@ -17,7 +17,7 @@ class Policy(unittest.TestCase):
     def test_unequal(self):
         rows={k:dict(credit=c,predictions=[p]) for k,c,p in
               [('a',1,1),('b',.8,1.001),('c',.7,1),('d',1,2)]}
-        pressure.allocate(rows,dict(a=0,b=1,c=1,d=0))
+        pressure.allocate(rows,dict(a=0,b=1,c=1,d=0),per_case=False)
         self.assertAlmostEqual(rows['d']['share'],.5)
         self.assertAlmostEqual(rows['a']['share'],.5/1.64)
         self.assertAlmostEqual(sum(r['share'] for r in rows.values()),1)
@@ -55,7 +55,7 @@ class Guest(unittest.TestCase):
              patch.object(join760.s,'Wallet',return_value=wallet), \
              patch.object(join760.s,'trial_worker') as worker:
             join760.main()
-            worker.assert_called_once_with('formula','trial','guest',8872)
+            worker.assert_called_once_with('formula','trial','guest',8872,'v')
             g['coldkeys'][1]='owner'
             with self.assertRaises(ValueError):join760.main()
             self.assertEqual(worker.call_count,1)

@@ -1,6 +1,6 @@
 # Join one AXIOM miner trial
 
-Start with the offline rehearsal. No GPU, test TAO, tunnel, existing wallet or registration is needed for this step. Use Linux or Ubuntu under WSL with Python 3.12. Run the commands in a new directory. Review the code before running it.
+Use the same 2.0 revision as the validator. Restart older miners. Keep system clocks synchronized for the 30-second signed requests. Allow roughly two minutes plus setup for the two future testnet blocks at the usual pace. Start with the offline rehearsal. No GPU, test TAO, tunnel, existing wallet or registration is needed for this step. Use Linux or Ubuntu under WSL with Python 3.12. Run the commands in a new directory. Review the code before running it.
 
 ```bash
 git clone https://github.com/jj199-lab/axiom.git axiom-trial

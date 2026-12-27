@@ -1,8 +1,14 @@
 <img src="assets/axiom.svg" alt="AXIOM" width="78">
 
-# AXIOM 1.9 · A read-only validator for engineering models
+# AXIOM 2.0 · A read-only validator for engineering models
 
-## Browser edition · v1.9
+## Pressure competition 2.0
+
+Read the [audit response and remaining limits](REMEDIATION.md). Run the validator and all registered guests from the same 2.0 revision. Older reports retain their original scoring rules. The new protocol changes registered pressure rounds only. The local pressure lab also preserves allocation when a miner is silent.
+
+Use `python -m unittest -v test_security_v2 test_handoff` for an offline rehearsal. The independent guest in this test uses temporary credentials and simulated registration. A failed or absent guest cannot satisfy `--min-independent 1`. Automatic weight submission remains disabled.
+
+## Browser edition · v1.9.2
 
 Open `index.html` directly or run `python demo.py` at http://127.0.0.1:8772. The full Python lab remains at /validator.html. The browser page embeds the public v1.8 pipeline report, policy results, cycle14 snapshot and evidence checksums. The public measurements are visible to miners. Holding out two high flows tests this pipeline and cannot establish scientific discovery. Head losses are illustrative estimates.
 
@@ -17,8 +23,8 @@ AXIOM evaluates pressure-drop equations for extrapolation to higher flows. This 
 ## What changed in v1.8
 
 - **Validator alerts.** Run `python watch760.py` once or `python watch760.py --watch` in a dedicated terminal. While running, it reads finalized state every minute and warns when the remaining margin reaches the larger of two tempos or 20% of the cutoff. Missing permits, inactivity and RPC errors are distinct conditions. A terminal bell depends on local settings. This cannot refresh weights, run while the laptop sleeps or predict exact epoch timing.
-- **Guest onboarding.** After the wallet-free rehearsal and coordinated registration, the [guest launcher](MINER.md) checks the miner hotkey against subnet 760 before starting the reference service on loopback. Older reference miners still speak the same protocol. Keep the validator and historical verifier on v1.8 for new rounds.
-- **Allocation.** New registered rounds commit to best-per-coldkey-v1 and a mapping of miner roles to the lowest miner UID under each coldkey. Chain verification reconstructs the mapping at the anchor block and previews check it again. Offline verification only authenticates the signed declaration. Legacy rounds and wallet-free local simulations retain their previous per-entry rule. No new on-chain allocation is claimed.
+- **Guest onboarding.** After the wallet-free rehearsal and coordinated registration, the [guest launcher](MINER.md) checks the miner hotkey against subnet 760 before starting the reference service on loopback. Registered sessions now require the 2.0 protocol.
+- **Allocation.** Historical v1.8 rounds commit to best-per-coldkey-v1 and a mapping of miner roles to the lowest miner UID under each coldkey. Chain verification reconstructs the mapping at the anchor block and previews check it again. Offline verification only authenticates the signed declaration. Legacy rounds and wallet-free local simulations retain their previous per-entry rule. No new on-chain allocation is claimed.
 
 ### Reproduce the comparison
 
@@ -42,7 +48,7 @@ cmp replay.json policy-results.json
 The adapter consumes per-hotkey simulated shares relative to Search. Its multiplier is a ratio, not the combined share. The checked-in results include the adapter output. This exercises Incentive CI conversion only. It is not a full SRTK gate run or evidence of a live attack.
 ## Chain activity and signed participation
 
-Version 1.7.1 reports chain activity separately from registration. An inactive permitted validator may rehearse and preview. All registered UIDs must be accounted for, including inactive ones. A missing signed reply prevents a complete preview. The external_uids and external_coldkeys fields retain their active-only meanings. Use registered_external_uids and registered_external_coldkeys for onboarding. A preview cannot refresh on-chain activity or demonstrate acceptance of a future transaction.
+Version 1.7.1 reports chain activity separately from registration. An inactive permitted validator may rehearse and preview. All registered UIDs must be accounted for, including inactive ones. Version 2.0 records absent UIDs and missing replies with zero share. The external_uids and external_coldkeys fields retain their active-only meanings. Use registered_external_uids and registered_external_coldkeys for onboarding. A preview cannot refresh on-chain activity or demonstrate acceptance of a future transaction.
 
 ## Next testnet trial
 
@@ -156,10 +162,10 @@ If you already operate a static HTTPS directory, provide both --publish-dir and 
 The monitor lists registered on-chain hotkeys, shared ownership, permits and whether an endpoint is advertised. No automatic outbound connection is made. An independently registered miner can run the following under its own wallet and provide an authenticated private tunnel to the validator.
 
 ```bash
-python subnet760.py --serve-role formula --wallet mywallet --hotkey myminer --port 8872
+python join760.py --wallet mywallet --hotkey myminer --port 8872
 ```
 
-On the validator, forward the miner service to localhost port 8872 and add --peer-port 8872 to the registered operator command. Repeat with a distinct port for each peer. A peer must be registered and sign its own session binding. Up to nine additional peers are supported. Never send key files or passwords. Missing peers block the registered cycle.
+On the validator, forward the miner service to localhost port 8872 and add --peer-port 8872 to the registered operator command. Repeat with a distinct port for each peer. A peer must be registered and sign its own session binding. Up to nine additional peers are supported. Never send key files or passwords. Absent peers receive zero share.
 
 AXIOM screens equations for process engineers who want to know how a model behaves beyond its calibration range. The pressure competition uses fresh **simulated** data. The historical experimental benchmark uses public measurements. Neither mode pays rewards.
 
@@ -186,7 +192,7 @@ python contest.py --registered
 python contest.py --verify-chain FILE --expect DIGEST
 ```
 
-Replace FILE with the printed .report.json filename and DIGEST with the full manifest digest retained before answers were collected. The validator uses registered loopback workers. Add --peer-port PORT for each additional operator through a private tunnel as described below. Every registered UID must be represented, with a maximum of nine additional peers. Missing identities stop the round. Missing responses make the entire budget unallocated and the CLI exits with an incomplete status. A registered trial requires the original owner, permit, a live RPC and all registered miners to support this protocol. Select **Load registered round** to inspect a saved pressure report. The dashboard verifies embedded signatures only.
+Replace FILE with the printed .report.json filename and DIGEST with the full manifest digest retained before answers were collected. The validator uses registered loopback workers. Add --peer-port PORT for each additional operator through a private tunnel as described below. At most nine additional peers may connect. A registered trial requires the owner, permit, three reference workers and live RPC. Absent peers and missing responses earn zero. Select **Load registered round** to inspect a saved pressure report. The dashboard verifies embedded signatures only.
 
 ## What the simulation tests
 
@@ -196,18 +202,18 @@ Miners receive noisy input and output pairs with no parameter values. The pressu
 
 ## Commitments and verification
 
-1. A fresh secret determines training samples. Before dispatch, the validator signs a manifest binding the secret digest, public cases digest, rules, sessions and any testnet anchor. The CLI writes a .manifest.json file.
+1. A registered validator commits to a fresh secret digest, rules, sessions and future training block. The finalized hash five blocks after the anchor and the committed secret determine training samples. Local rounds bind a digest of the generated tasks. The CLI writes a .manifest.json file.
 2. Each miner signs a salted answer commitment bound to its assigned name, key and round. The validator collects commitments or timeouts from all slots and signs a .sealed.json record before requesting answers.
-3. A registered run waits for the finalized hash three blocks beyond the anchor. It stops if that block was already finalized at the post-response check. Local runs use a secret-derived seed. The signed final report reveals the secret, commitments and replies.
-4. The verifier regenerates every input and score. The chain check additionally compares the historical registered roster, validator permit and both hashes. The optional --expect check pins the manifest to a previously retained digest.
+3. A registered run waits for the finalized hash ten blocks beyond the anchor. It stops if that block was already finalized at the post-response check. Local runs use a secret-derived seed. The signed final report reveals the secret, commitments and replies.
+4. The verifier regenerates every input and score. The chain check additionally compares the historical registered roster, validator permit and all scheduled hashes. The optional --expect check pins the manifest to a previously retained digest.
 
-The files alone do not prove when anything was published. There is no external timestamp service. A validator can share information, discard rounds or withhold a reply to prevent allocation. Reference keys share one operator. Historical v1.1 evidence below does not demonstrate a live v1.2 run.
+The files alone do not prove when anything was published. There is no external timestamp service. A validator can share information, discard rounds or withhold a reply to influence allocation. Reference keys share one operator. Historical v1.1 evidence below does not demonstrate a live v1.2 run.
 
 ## Scoring and copy controls
 
 Models must be positive and finite throughout. Every test error must stay within 5%, and mean absolute percentage error E as a fraction must beat the training-only linear and log-log power fits by more than 1e-12. Credit is (1 − E) × (1 − 0.005 × max(0, tokens − 10)). Failed cases earn zero.
 
-Per bed, process qualified entries by descending credit and name for ties. Assign a model to the first group whose leader is within 0.5% at every held-out prediction, using the larger prediction as denominator. Compare directly to the leader to limit chaining. Group budgets are proportional to squared leader credit. In new registered rounds each coldkey receives a portion proportional to its best squared credit within that group. Its own entries divide that portion by squared credit. Legacy rounds divide directly by squared entry credit. Average shares over eight beds, leaving empty beds unallocated. Identical copies cannot increase the combined budget of an unchanged group. Copies can dilute another member, independent models can coincide, and larger variations can form separate groups. This is not Sybil resistance.
+Per bed, process qualified entries by descending credit and name for ties. Assign a model to the first group whose leader is within 0.5% at every held-out prediction, using the larger prediction as denominator. Compare directly to the leader to limit chaining. Group budgets are proportional to squared leader credit. In 2.0 registered rounds only the highest-credit qualifying entry per coldkey enters grouping for each bed. Historical v1.8 rounds capped each coldkey within each group separately. Legacy rounds divide directly by squared entry credit. Average shares over eight beds, leaving empty beds unallocated. Identical copies cannot increase the combined budget of an unchanged group. Copies can dilute another member, independent models can coincide, and larger variations can form separate groups. This is not Sybil resistance.
 
 ## Reproducible stress study
 
@@ -358,7 +364,7 @@ Offline verification checks internal consistency against embedded keys. Chain ve
 An independently registered operator can run a loopback worker with their own wallet and hotkey.
 
 ```bash
-python subnet760.py --serve-role formula --wallet mywallet --hotkey myminer --port 8872
+python join760.py --wallet mywallet --hotkey myminer --port 8872
 ```
 
 Use a trusted private tunnel to forward that port to the validator's localhost. Add --peer-port 8872 to the preview, repeating for up to nine peers. No key files need to move. The hotkey signs an ephemeral session binding. The validator checks it against the roster. The transport is a private HTTP prototype with no automatic peer discovery. Keep it off the public internet.

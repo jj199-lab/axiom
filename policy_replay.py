@@ -28,7 +28,7 @@ def compare(srtk=False):
                 guests={f'guest{i}':answers['search'] for i in range(n)}
                 owners={k:'reference' for k in answers}
                 owners.update({k:k if separate else 'guest' for k in guests})
-                scores=pressure.evaluate(task,hidden,{**answers,**guests},owners if version=='v18' else None)['miners']
+                scores=pressure.evaluate(task,hidden,{**answers,**guests},owners if version=='v18' else None,per_case=False)['miners']
                 total=sum(scores[k]['share'] for k in guests)
                 shares.append(total)
                 rows.extend([dict(case=case,strategy='field',per_hotkey=scores['search']['share'],hotkeys=1),

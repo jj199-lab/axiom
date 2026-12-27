@@ -44,6 +44,9 @@ class Miner(BaseHTTPRequestHandler):
     def dispatch(self,body):
         s=self.server
         if self.path=='/identity':return s.identity
+        if s.authorize:
+            body=s.authorize(s.pub,self.path[1:],body)
+            if self.path=='/bind':return s.bind(s.pub,body)
         challenge=body['challenge']
         if not re.fullmatch(r'[a-f0-9]{64}:[a-z0-9_-]{1,64}',challenge):raise ValueError()
         if self.path=='/reveal':
@@ -84,8 +87,9 @@ class Miner(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-def serve(policy,port=0,attest=None):
+def serve(policy,port=0,attest=None,*,authorize=None,bind=None):
     with HTTPServer(('127.0.0.1',port),Miner) as service:
+        service.authorize,service.bind=authorize,bind
         service.policy=policy
         service.pending={}
         service.key=Ed25519PrivateKey.generate()

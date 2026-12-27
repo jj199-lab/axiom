@@ -14,6 +14,13 @@ def record(server,block=None):
     server.history=history
     server.last=r
 class Handler(BaseHTTPRequestHandler):
+    timeout=5
+    def parse_request(self):
+        if not super().parse_request():return False
+        if self.headers.get_all('Host') not in (['127.0.0.1:8772'],['localhost:8772']):
+            self.send_error(400,'Invalid Host')
+            return False
+        return True
     def send(self,data,mime):
         self.send_response(200)
         self.send_header('Content-Type',mime)

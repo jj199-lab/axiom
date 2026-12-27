@@ -32,13 +32,48 @@ def roster(g,addresses):
     need(all(g['coldkeys'][ids[r]]==g['owner_coldkey'] for r in ROLES),'Unexpected reference owner')
     return ids
 
-def trial_worker(role,wallet,hotkey,port):
+def binding(pub,n):
+    return [760,pub,n['addresses']['validator'],n['nonce'],n['block'],n['target']]
+
+def authenticated(endpoint,validator):
+    import time
+    def envelope(path,data):
+        request=dict(pub=endpoint.key,path=path,expires=int(time.time())+30,
+                     token=secrets.token_hex(16),data=data)
+        return dict(request=request,proof=sign_message_key(message('request-v2',request),validator))
+    endpoint.envelope=envelope
+
+def request_guard(validator):
+    import time
+    used={}
+    def authorize(pub,path,body):
+        req=body['request']
+        now=int(time.time())
+        need(req['pub']==pub and req['path']==path and now<=req['expires']<=now+30,'Expired request')
+        check('request-v2',req,body['proof'],validator)
+        for token in list(used):
+            if used[token]<now:del used[token]
+        need(req['token'] not in used and len(used)<256,'Duplicate or excess request')
+        used[req['token']]=req['expires']
+        return req['data']
+    return authorize
+
+def trial_worker(role,wallet,hotkey,port,validator=None):
     from miner import serve
     key=Wallet(name=wallet,hotkey=hotkey or role).hotkey
-    serve(NAMES[role],port,lambda pub:dict(key=pub,att=sign_message_key(message('session',[760,pub]),key)))
+    need(validator,'Pin the testnet validator or launch through join760.py')
+    authorize=request_guard(validator)
+    def bind(pub,data):
+        nonce,start,end=data
+        need(re.fullmatch('[a-f0-9]{64}',nonce) and type(start) is int and end==start+10,'Invalid binding')
+        return sign_message_key(message('session-v2',[760,pub,validator,nonce,start,end]),key)
+    serve(NAMES[role],port,lambda pub:dict(key=pub,att=sign_message_key(message('session',[760,pub]),key)),
+          authorize=authorize,bind=bind)
 
 @contextmanager
-def workers(addresses,peers=(),g=None):
+def workers(addresses,peers=(),g=None,session=None):
+    validator=Wallet(name='axiom',hotkey='validator').hotkey
+    need(validator.ss58_address==addresses['validator'],'Wrong validator key')
     children=[]
     ports,proofs={},{}
     def join(port,role):
@@ -51,12 +86,19 @@ def workers(addresses,peers=(),g=None):
             role='peer_'+str(g['hotkeys'].index(addr))
         else:addr=addresses[role]
         check('session',[760,pub],att,addr)
+        need(re.fullmatch('[0-9a-f]{64}',pub) and all(p.key!=pub for p in ports.values()),'Invalid or duplicate key')
+        endpoint=Endpoint(port,pub)
+        authenticated(endpoint,validator)
+        if session is not None:
+            att=asyncio.run(request(endpoint,'bind',[session['nonce'],session['block'],session['target']]))
+            need(att,'No fresh attestation')
+            check('session-v2',binding(pub,session),att,addr)
         addresses[role]=addr
         proofs[role]=att
-        ports[NAMES.get(role,role)]=Endpoint(port,pub)
+        ports[NAMES.get(role,role)]=endpoint
     try:
         for role in ROLES[1:]:
-            p=subprocess.Popen([sys.executable,str(ROOT/'subnet760.py'),'--serve-role',role],stdout=subprocess.PIPE,text=True)
+            p=subprocess.Popen([sys.executable,str(ROOT/'subnet760.py'),'--serve-role',role,'--validator-address',addresses['validator']],stdout=subprocess.PIPE,text=True)
             children.append(p)
             join(int(p.stdout.readline().split()[0]),role)
         for port in peers:
@@ -140,6 +182,7 @@ def dry_run(r):
 
 def main():
     ap=argparse.ArgumentParser()
+    ap.add_argument('--validator-address')
     ap.add_argument('--serve-role',choices=ROLES[1:])
     ap.add_argument('--wallet',default='axiom')
     ap.add_argument('--hotkey')
@@ -154,7 +197,7 @@ def main():
     if a.preview_file:
         from verify_round import check as read_report
         return dry_run(read_report(a.preview_file))
-    if a.serve_role:return trial_worker(a.serve_role,a.wallet,a.hotkey,a.port)
+    if a.serve_role:return trial_worker(a.serve_role,a.wallet,a.hotkey,a.port,a.validator_address)
     if a.verify or a.verify_chain:
         from verify_round import check as read_report
         r=read_report(a.verify_chain or a.verify)

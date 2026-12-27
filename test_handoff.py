@@ -29,7 +29,7 @@ class Handoff(unittest.TestCase):
                    owner_hotkey=hot[0],hotkeys=hot,owner_coldkey='owner',coldkeys=['owner']*4+['other'],
                    active=[False]*5,validator_permit=[True]+[False]*4)
             with subprocess.Popen([sys.executable,str(contest.ROOT/'subnet760.py'),'--serve-role','formula',
-                                   '--wallet','trial','--hotkey','guest','--port','0'],
+                                   '--wallet','trial','--hotkey','guest','--port','0','--validator-address',hot[0]],
                                   stdout=subprocess.PIPE,text=True) as child:
                 try:
                     port=int(child.stdout.readline().split()[0])
@@ -39,11 +39,17 @@ class Handoff(unittest.TestCase):
                     with patch.object(s,'Wallet',side_effect=lambda **kw: Wallet(path=path,**kw)), \
                          patch.object(s,'graph',return_value=g), \
                          patch.object(s,'snapshot',return_value=(g,'0x'+'a'*64)), \
-                         patch.object(s,'target_hash',return_value='0x'+'b'*64):
+                         patch.object(s,'target_hash',side_effect=lambda block,*a:'0x'+format(block,'064x')):
                         r=contest.registered([port],lambda stage,data:stages.append(stage),1)
                         self.assertEqual(contest.verify_chain(r,1),1)
                         self.assertEqual(r["manifest"]["rules"],contest.OWNER_RULES)
                         self.assertEqual(r["manifest"]["network"]["owners"]["peer_4"],4)
+                        n=r['manifest']['network']
+                        self.assertEqual(r['training_block_hash'],'0x'+format(n['block']+5,'064x'))
+                        self.assertEqual(r['target_hash'],'0x'+format(n['block']+10,'064x'))
+                        with patch.object(s,'target_hash',return_value=r['target_hash']):
+                            with self.assertRaisesRegex(ValueError,'Training block mismatch'):
+                                contest.verify_chain(r)
                         self.assertEqual(stages,['manifest','sealed'])
                         self.assertTrue(contest.verify(r))
                         self.assertEqual(r['receipts']['peer_4']['answers'],r['receipts']['search']['answers'])

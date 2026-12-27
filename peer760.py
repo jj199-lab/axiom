@@ -22,4 +22,4 @@ if __name__=='__main__':
     info=asyncio.run(s.request(args.port,'identity',{}))
     require(info,'No session response')
     g,_=asyncio.run(s.snapshot())
-    print('External session attestation verified',inspect_peer(info,g))
+    print('Preflight only. Fresh session proof required at round start.',inspect_peer(info,g))

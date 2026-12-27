@@ -21,7 +21,7 @@ class Trial(unittest.TestCase):
             for role,key in self.keys.items():
                 w=Wallet(name='axiom',hotkey=role,path=d+'/.bittensor/wallets')
                 w.hotkey_file.set_keypair(key,encrypt=False)
-            with s.workers(self.addr) as (ports,proofs):
+            with patch.object(s,'Wallet',side_effect=lambda **kw: Wallet(path=d+'/.bittensor/wallets',**kw)), s.workers(self.addr) as (ports,proofs):
                 a=dict(block=8719338,target=8719340,hash='0x'+'a'*64)
                 secret='c'*64
                 a['secret_hash']=s.hashlib.sha256(secret.encode()).hexdigest()

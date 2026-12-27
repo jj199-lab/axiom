@@ -86,9 +86,10 @@ class PressureTests(unittest.TestCase):
                 self.assertAlmostEqual(sum(v['share'] for v in m.values()),float(case['groups']>0))
             ports['peer_6']=Endpoint(1,'ab'*32)
             r=c.run(ports)
-            self.assertFalse(c.verify(r))
-            self.assertEqual(r['results']['unallocated'],1)
-            self.assertTrue(all(m['share']==0 for m in r['results']['board'].values()))
+            self.assertTrue(c.verify(r))
+            self.assertEqual(r['results']['missing_replies'],['peer_6'])
+            self.assertEqual(r['results']['board']['peer_6']['share'],0)
+            self.assertGreater(r['results']['board']['search']['share'],0)
 
     def test_registered_and_roster(self):
         keys={k:Keypair.create_from_uri('//Alice//'+k) for k in s.ROLES}
@@ -99,7 +100,18 @@ class PressureTests(unittest.TestCase):
                 w=Wallet(name='axiom',hotkey=k,path=d+'/.bittensor/wallets')
                 w.hotkey_file.set_keypair(v,encrypt=False)
             with patch.object(s,'Wallet',side_effect=lambda **kw: Wallet(path=d+'/.bittensor/wallets',**kw)):
-                r=c.registered([],None)
+                g['hotkeys'].append('offline')
+                g['coldkeys'].append('other')
+                g['active'].append(False)
+                g['validator_permit'].append(False)
+                async def disconnected(port,*args,**kwargs):
+                    if port==1025:return None
+                    return await original(port,*args,**kwargs)
+                original=s.request
+                with patch.object(s,'request',disconnected):
+                    r=c.registered([1025],None)
+                self.assertEqual(r['results']['absent_uids'],{'4':0.0})
+                self.assertGreater(r['results']['board']['search']['share'],0)
             c.verify_chain(json.loads(json.dumps(r)))
             with patch.object(s,'target_hash',return_value='0x'+'c'*64):
                 with self.assertRaises(ValueError):c.verify_chain(r)

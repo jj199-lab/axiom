@@ -56,13 +56,20 @@ def solve(t, policy):
     if min(a,b)<=0:return []
     return coeff(a)+coeff(b)+['a','*','+','a','*']
 
-def allocate(rows, owners=None):
+def allocate(rows, owners=None, *, per_case=True):
     """Best-first representatives. Absorb near-duplicates without chaining."""
+    selected=set()
     groups=[]
     for name in sorted(rows,key=lambda k:(-rows[k]['credit'],k)):
         m=rows[name]
         m.update(group=None,share=0.)
         if not m['credit']:continue
+        if per_case and owners is not None:
+            owner=owners[name]
+            if owner in selected:
+                m['allocation']='same coldkey, lower priority'
+                continue
+            selected.add(owner)
         for group in groups:
             ref=rows[group[0]]['predictions']
             if max(abs(x-y)/max(x,y) for x,y in zip(ref,m['predictions'],strict=True))<=.005:
@@ -89,7 +96,7 @@ def allocate(rows, owners=None):
             rows[k].update(group=group[0],share=cap*rows[k]['credit']**2/total)
     return len(groups)
 
-def evaluate(task,truth,entries,owners=None):
+def evaluate(task,truth,entries,owners=None,*,per_case=True):
     x,y=xy(task['samples'])
     tx,ty=xy(truth['samples'])
     a,b=line(x,y)
@@ -114,13 +121,13 @@ def evaluate(task,truth,entries,owners=None):
             rows[name]=dict(predictions=pred,mape=mean,worst=max(err),reason=reason,credit=value)
         except (ArithmeticError,ValueError,TypeError):
             rows[name]=dict(reason='invalid' if tokens else 'no answer',credit=0.)
-    groups=allocate(rows,owners)
+    groups=allocate(rows,owners,per_case=per_case)
     return dict(baselines=baselines,miners=rows,groups=groups)
 
-def score(tasks,truth,receipts,owners=None):
-    cases=[evaluate(t,h,{k:p['answers'][i] if p else [] for k,p in receipts.items()},owners)
+def score(tasks,truth,receipts,owners=None,*,per_case=True):
+    cases=[evaluate(t,h,{k:p['answers'][i] if p else [] for k,p in receipts.items()},owners,per_case=per_case)
            for i,(t,h) in enumerate(zip(tasks,truth,strict=True))]
-    incomplete=any(p is None for p in receipts.values())
+    incomplete=not per_case and any(p is None for p in receipts.values())
     if incomplete:
         for c in cases:
             for row in c['miners'].values():row['share']=0.

@@ -20,6 +20,6 @@ def main():
     uid=g['hotkeys'].index(address)
     require(g['coldkeys'][uid] and g['coldkeys'][uid]!=g['owner_coldkey'],'Owner wallet cannot join as an external miner')
     print('Registered UID',uid,'at block',state['block'],'| validator',state['level'],flush=True)
-    s.trial_worker('formula',args.wallet,args.hotkey,args.port)
+    s.trial_worker('formula',args.wallet,args.hotkey,args.port,g['owner_hotkey'])
 
 if __name__=='__main__':main()

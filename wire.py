@@ -25,6 +25,8 @@ def decode(raw):
     return json.loads(raw,object_pairs_hook=unique)
 
 async def exchange(port,path,data):
+    if hasattr(port,'envelope') and path!='identity':
+        data=port.envelope(path,data)
     body=json.dumps(data,separators=(',',':')).encode()
     reader,writer=await asyncio.open_connection('127.0.0.1',int(port),limit=8192)
     try:
