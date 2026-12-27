@@ -41,7 +41,7 @@ This requires an existing SSH endpoint configured to keep remote forwards on loo
 
 ## Operator checklist
 
-Confirm the forwarded port, participant consent and available active roster before proceeding. The final command writes public files and previews weights. It cannot submit weights.
+Confirm the forwarded port, participant consent and available registered roster before proceeding. The final command writes public files and previews weights. It cannot submit weights.
 
 ```bash
 python ready760.py --github

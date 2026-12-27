@@ -116,7 +116,7 @@ def verify(r,expected=None):
 def complete_roster(g,addresses):
     import subnet760 as s
     ids=s.roster(g,addresses)
-    require(set(ids.values())=={i for i,a in enumerate(g['active']) if a},'Missing active UID. Connect all active peers.')
+    require(set(ids.values())==set(range(len(g['hotkeys']))),'Missing registered UID. Connect all registered peers.')
     return ids
 
 def external_owners(g, ids, minimum):
@@ -176,7 +176,7 @@ if __name__=='__main__':
     complete=verify(report,args.expect)
     if args.verify_chain or args.registered:
         verify_chain(report)
-        print('Historical active roster, permit and both finalized hashes matched')
+        print('Historical registered roster, permit and both finalized hashes matched')
     print('Reproduced simulated pressure scores. No weight transaction.')
     print(json.dumps(report['results']['board'],indent=2))
     if not complete:raise SystemExit('Incomplete round. Diagnostic results only.')

@@ -27,7 +27,8 @@ def roster(g,addresses):
     need(g['owner_hotkey']==addresses['validator'],'Owner mismatch')
     ids={r:g['hotkeys'].index(addr) for r,addr in addresses.items()}
     need(g['validator_permit'][ids['validator']],'Validator permit missing')
-    need(all(g['active'][i] for i in ids.values()),'Inactive hotkey')
+    # Chain activity is based on last update. Verify participation through signed replies.
+    need(len(g['active'])==len(g['hotkeys'])==len(g['coldkeys'])==len(g['validator_permit']),'Incomplete metagraph')
     need(all(g['coldkeys'][ids[r]]==g['owner_coldkey'] for r in ROLES),'Unexpected reference owner')
     return ids
 

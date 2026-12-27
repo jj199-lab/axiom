@@ -1,12 +1,16 @@
 <img src="assets/axiom.svg" alt="AXIOM" width="78">
 
-# AXIOM 1.7 · A read-only validator for engineering models
+# AXIOM 1.7.1 · A read-only validator for engineering models
 
 Bittensor testnet · Subnet 760 · Build a Subnet
 
 [Start the wallet-free miner rehearsal](MINER.md) · [Scientific and incentive review](REVIEW.md) · [Security reporting](SECURITY.md) · [Rights and attribution](NOTICE.md)
 
 AXIOM evaluates pressure-drop equations for extrapolation to higher flows. This release runs bounded competitions, records costs, checks registered identities and converts scores to a proposed weight vector. Scheduled runs cannot sign a weight transaction. The existing on-chain weight predates the pressure trial.
+
+## Chain activity and signed participation
+
+Version 1.7.1 reports chain activity separately from registration. An inactive permitted validator may rehearse and preview. All registered UIDs must be accounted for, including inactive ones. A missing signed reply prevents a complete preview. The external_uids and external_coldkeys fields retain their active-only meanings. Use registered_external_uids and registered_external_coldkeys for onboarding. A preview cannot refresh on-chain activity or demonstrate acceptance of a future transaction.
 
 ## Next testnet trial
 
@@ -19,7 +23,7 @@ python peer760.py 8872
 python operator760.py --registered --peer-port 8872 --min-independent 1 --publish-github jj199-lab/axiom --preview
 ```
 
-The second command writes public commitments and only previews the weight transaction. Include a separate forwarded port for every additional active miner. If no external miner is available, keep the archived replay clearly labeled as owner-operated.
+The second command writes public commitments and only previews the weight transaction. Include a separate forwarded port for every additional registered miner. If no external miner is available, keep the archived replay clearly labeled as owner-operated.
 
 ## Review the December 23 registered round
 
@@ -49,7 +53,7 @@ python operator760.py --registered --publish-github jj199-lab/axiom
 
 This makes two public commits to the default branch under commitments/. The manifest includes public identities and session attestations. The second file adds sealed commitments. The operator fetches each file anonymously by commit SHA and compares its contents before dispatch and before requesting openings respectively. Keep both URLs in cycle.json. The report stays local. GitHub failures stop the round and prior commits remain visible. Slow publication can miss the three-block target. Restart a failed round with a fresh commitment. A repository controlled by the operator cannot independently certify timing.
 
-For an external miner, first arrange the private tunnel described below. Run `python peer760.py 8872` to check the forwarded session attestation, active testnet UID and different owner coldkey. This check alone cannot prove current key possession. Add `--peer-port 8872 --min-independent 1` to the registered command for the signed competition. No public commits occur by default.
+For an external miner, first arrange the private tunnel described below. Run `python peer760.py 8872` to check the forwarded session attestation, registered testnet UID and different owner coldkey. This check alone cannot prove current key possession. Add `--peer-port 8872 --min-independent 1` to the registered command for the signed competition. No public commits occur by default.
 
 ## Replay a public commitment
 
@@ -69,7 +73,7 @@ Use the [miner intake form](https://github.com/jj199-lab/axiom/issues/new?templa
 python operator760.py --registered --peer-port 8872 --min-independent 1
 ```
 
-Repeat --peer-port for other active peers. To audit the historical roster, use `python operator760.py --verify-chain FILE --min-independent 1` with the report path. This requires at least one distinct peer coldkey outside the subnet owner's wallet. Multiple UIDs under one coldkey count once. A separate wallet cannot establish a separate human operator. The archived registered round has zero external owners and should fail this threshold.
+Repeat --peer-port for other registered peers. To audit the historical roster, use `python operator760.py --verify-chain FILE --min-independent 1` with the report path. This requires at least one distinct peer coldkey outside the subnet owner's wallet. Multiple UIDs under one coldkey count once. A separate wallet cannot establish a separate human operator. The archived registered round has zero external owners and should fail this threshold.
 
 ## Try the pipeline pilot
 
@@ -109,7 +113,7 @@ The third command runs wallet-free local tests. The fourth requires configured h
 
 Cycle folders under cycles/ include the three signed stages, a finalized observation for registered rounds, a proposal when eligible, and cycle.json with elapsed time and CPU seconds including terminated children. Costs exclude hosting, remote peers, electricity and idle capacity. No transaction fee is incurred by this runner. The dashboard reads the last ten cycle logs and can load saved registered reports. **Inspect block 8,723,995** opens the archived trial.
 
-A preview requires all three stages to match, all replies, both historical hashes, a matching current active roster, a permit, a complete allocation, a report no older than one tempo after the target block, no pending owner commitment, an elapsed rate limit and compatible chain weight constraints. It fails closed when positive shares would require clipping. The one-tempo window is a local freshness rule. Repeated dry runs have no effect on the chain.
+A preview requires all three stages to match, all replies, both historical hashes, a matching current registered roster, a permit, a complete allocation, a report no older than one tempo after the target block, no pending owner commitment, an elapsed rate limit and compatible chain weight constraints. It fails closed when positive shares would require clipping. The one-tempo window is a local freshness rule. Repeated dry runs have no effect on the chain.
 
 ### Optional public readback
 
@@ -117,13 +121,13 @@ If you already operate a static HTTPS directory, provide both --publish-dir and 
 
 ### Independent operator onboarding
 
-The monitor lists active on-chain hotkeys, shared ownership, permits and whether an endpoint is advertised. No automatic outbound connection is made. An independently registered miner can run the following under its own wallet and provide an authenticated private tunnel to the validator.
+The monitor lists registered on-chain hotkeys, shared ownership, permits and whether an endpoint is advertised. No automatic outbound connection is made. An independently registered miner can run the following under its own wallet and provide an authenticated private tunnel to the validator.
 
 ```bash
 python subnet760.py --serve-role formula --wallet mywallet --hotkey myminer --port 8872
 ```
 
-On the validator, forward the miner service to localhost port 8872 and add --peer-port 8872 to the registered operator command. Repeat with a distinct port for each peer. A peer must be active and sign its own session binding. Up to nine additional peers are supported. Never send key files or passwords. Missing peers block the registered cycle.
+On the validator, forward the miner service to localhost port 8872 and add --peer-port 8872 to the registered operator command. Repeat with a distinct port for each peer. A peer must be registered and sign its own session binding. Up to nine additional peers are supported. Never send key files or passwords. Missing peers block the registered cycle.
 
 AXIOM screens equations for process engineers who want to know how a model behaves beyond its calibration range. The pressure competition uses fresh **simulated** data. The historical experimental benchmark uses public measurements. Neither mode pays rewards.
 
@@ -150,7 +154,7 @@ python contest.py --registered
 python contest.py --verify-chain FILE --expect DIGEST
 ```
 
-Replace FILE with the printed .report.json filename and DIGEST with the full manifest digest retained before answers were collected. The validator uses registered loopback workers. Add --peer-port PORT for each additional operator through a private tunnel as described below. Every active UID must be represented, with a maximum of nine additional peers. Missing identities stop the round. Missing responses make the entire budget unallocated and the CLI exits with an incomplete status. A registered trial requires the original owner, permit, a live RPC and all active miners to support this protocol. Select **Load registered round** to inspect a saved pressure report. The dashboard verifies embedded signatures only.
+Replace FILE with the printed .report.json filename and DIGEST with the full manifest digest retained before answers were collected. The validator uses registered loopback workers. Add --peer-port PORT for each additional operator through a private tunnel as described below. Every registered UID must be represented, with a maximum of nine additional peers. Missing identities stop the round. Missing responses make the entire budget unallocated and the CLI exits with an incomplete status. A registered trial requires the original owner, permit, a live RPC and all registered miners to support this protocol. Select **Load registered round** to inspect a saved pressure report. The dashboard verifies embedded signatures only.
 
 ## What the simulation tests
 
@@ -163,7 +167,7 @@ Miners receive noisy input and output pairs with no parameter values. The pressu
 1. A fresh secret determines training samples. Before dispatch, the validator signs a manifest binding the secret digest, public cases digest, rules, sessions and any testnet anchor. The CLI writes a .manifest.json file.
 2. Each miner signs a salted answer commitment bound to its assigned name, key and round. The validator collects commitments or timeouts from all slots and signs a .sealed.json record before requesting answers.
 3. A registered run waits for the finalized hash three blocks beyond the anchor. It stops if that block was already finalized at the post-response check. Local runs use a secret-derived seed. The signed final report reveals the secret, commitments and replies.
-4. The verifier regenerates every input and score. The chain check additionally compares the historical active roster, validator permit and both hashes. The optional --expect check pins the manifest to a previously retained digest.
+4. The verifier regenerates every input and score. The chain check additionally compares the historical registered roster, validator permit and both hashes. The optional --expect check pins the manifest to a previously retained digest.
 
 The files alone do not prove when anything was published. There is no external timestamp service. A validator can share information, discard rounds or withhold a reply to prevent allocation. Reference keys share one operator. Historical v1.1 evidence below does not demonstrate a live v1.2 run.
 
@@ -306,7 +310,7 @@ python subnet760.py --check
 python subnet760.py --preview
 ```
 
-The preview signs a local report with hotkeys, verifies it against historical testnet data and invokes btcli set-weights with --dry-run only. All active reference keys, the validator permit and a complete roster are required for preview. No endpoint is advertised. Without --preview the trial stops after saving the report.
+The preview signs a local report with hotkeys, verifies it against historical testnet data and invokes btcli set-weights with --dry-run only. All registered reference keys, the validator permit and a complete roster are required for preview. No endpoint is advertised. Without --preview the trial stops after saving the report.
 
 For independent verification replace FILE with the saved trial filename.
 

@@ -27,7 +27,7 @@ class Handoff(unittest.TestCase):
                 w.hotkey_file.set_keypair(key,encrypt=False)
             g=dict(network_registered_at=8718812,netuid=760,name='AXIOM',block=8723760,
                    owner_hotkey=hot[0],hotkeys=hot,owner_coldkey='owner',coldkeys=['owner']*4+['other'],
-                   active=[True]*5,validator_permit=[True]+[False]*4)
+                   active=[False]*5,validator_permit=[True]+[False]*4)
             with subprocess.Popen([sys.executable,str(contest.ROOT/'subnet760.py'),'--serve-role','formula',
                                    '--wallet','trial','--hotkey','guest','--port','0'],
                                   stdout=subprocess.PIPE,text=True) as child:
