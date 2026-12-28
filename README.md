@@ -1,10 +1,28 @@
 <img src="assets/axiom.svg" alt="AXIOM" width="78">
 
-# AXIOM 2.3 · A read-only validator for engineering models
+# AXIOM 2.4 · A read-only validator for engineering models
 
 [Open the hosted lab](https://axiom-760-jj199-labs-projects.vercel.app) · [Watch the 67-second captioned demo](AXIOM-v2.3-demo.mp4)
 
 The hosted site runs simulations in the browser and displays archived evidence. Only the local operator can query the current testnet roster.
+
+## Supervised validator · v2.4
+
+From a Linux or WSL checkout with the existing AXIOM environment activated, run these separately.
+
+- `python schedule760.py` checks the current finalized state once without opening a wallet.
+- `python schedule760.py --watch` monitors only.
+- `python schedule760.py --watch --preview` runs fresh signed reference competitions and calls btcli with --dry-run when due. This requires the operator’s testnet keys and btcli. No remote miner is contacted. Absent UIDs receive zero in the preview. For a coordinated guest session stop this process first and use the peer instructions in MINER.md.
+
+Keep the terminal and machine awake. Ctrl+C stops the loop. It polls every minute when healthy. The trigger is the larger of 30% of the cutoff or two tempos remaining, or inactivity with a permit. It waits through pending commits, rate limits, unavailable permits, stale reads and disabled commit-reveal. After success, previews pause for one tempo even after restart in this checkout. Failed attempts retry after five minutes. A checkout lock prevents concurrent schedulers here. Other machines and manual operators are outside that lock.
+
+**Human approval remains necessary.** Review cycle.json and rerun a fresh preview if the round is older than one tempo. The scheduler signs trial records only. It never signs or submits a weight transaction, never publishes and cannot keep the validator active by itself.
+
+### Who contributed the same predictions?
+
+New registered reports bind a per-round attribution summary into the validator signature. The verifier reconstructs each complete ordered vector of held-out float predictions and groups identical vectors without salts, UIDs or metadata. A positive-share match across owners stops the operator plan for review. It does not erase the proposed scores. Single-owner duplication remains subject to the existing owner cap. Approximate similarity still follows v2.3 scoring.
+
+Run `python attribution24.py` for an offline view of the verified historical report. The resulting summary is derived locally. It was not part of the original signature. Exact agreement over finite cases cannot prove copying, creation time or authorship. Incomplete vectors are excluded. No automatic reassignment or first-author bonus is applied. Run `python -m unittest -v test_v24 test_handoff test_operator` to reproduce the checks.
 
 ## Reproduce the independent trial
 
@@ -67,11 +85,11 @@ The difference is small. The guest option is opt-in and leaves the owner referen
 
 ## Pressure competition 2.0
 
-Read the [audit response and remaining limits](REMEDIATION.md). Run the validator and all registered guests from the same 2.3 revision. Older reports retain their original scoring rules. The new protocol changes registered pressure rounds only. The local pressure lab also preserves allocation when a miner is silent.
+Read the [audit response and remaining limits](REMEDIATION.md). Run the validator and all registered guests from the same 2.4 revision. Older reports retain their original scoring rules. The new protocol changes registered pressure rounds only. The local pressure lab also preserves allocation when a miner is silent.
 
 Use `python -m unittest -v test_security_v2 test_handoff` for an offline rehearsal. The independent guest in this test uses temporary credentials and simulated registration. A failed or absent guest cannot satisfy `--min-independent 1`. Automatic weight submission remains disabled.
 
-## Browser edition · v2.3
+## Browser edition · v2.4
 
 Open `index.html` directly or run `python demo.py` at http://127.0.0.1:8772. The full Python lab remains at /validator.html. The browser page embeds the public v1.8 pipeline report, policy results, cycle14 snapshot and evidence checksums. The public measurements are visible to miners. Holding out two high flows tests this pipeline and cannot establish scientific discovery. Head losses are illustrative estimates.
 

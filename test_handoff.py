@@ -62,6 +62,7 @@ class Handoff(unittest.TestCase):
                         seed=contest.training_seed(r['secret'],r['training_block_hash'])
                         tasks,_=pressure.generate(seed)
                         self.assertEqual(r['receipts']['peer_4']['answers'],[pressure.solve(t,policy) for t in tasks])
+                        self.assertEqual(r['results']['attribution']['review'],policy=='search')
                         board=r['results']['board']
                         if policy=='search':
                             self.assertEqual(board['search']['share'],board['peer_4']['share'])

@@ -41,6 +41,12 @@ class OperatorTests(unittest.TestCase):
             self.assertIn('--dry-run',cmd)
             self.assertEqual(cmd[cmd.index('--network')+1],'test')
             self.assertEqual(cmd[cmd.index('--netuid')+1],'760')
+    def test_duplicate_hold(self):
+        self.r['results']['attribution']={'review':True}
+        with patch.object(op.contest,'verify',return_value=True):
+            with self.assertRaisesRegex(ValueError,'Shared predictions'):
+                op.plan(self.r,self.state,self.g)
+
     def test_blocks(self):
         for changes in [dict(pending=[1]),dict(rate_limit=999999),dict(commit_reveal=False)]:
             with self.assertRaises(ValueError):op.plan(self.r,dict(self.state,**changes),self.g)

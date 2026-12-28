@@ -58,6 +58,7 @@ def plan(report,state,g):
     require(state['commit_reveal'] and not state['pending'],'Commit-reveal disabled or pending commit')
     require(g['block']-state['last_update']>=state['rate_limit'],'Validator rate limit')
     scores=report['results']
+    require(not scores.get('attribution',{}).get('review'),'Shared predictions across owners require review')
     require(scores['unallocated']==0,'Partial allocation cannot be normalized')
     vector=sorted((n['uids'][contest.role(k)],v['share']) for k,v in scores['board'].items() if v['share']>0)
     require(len(vector)>=max(1,g['min_allowed_weights']) and math.isclose(sum(w for i,w in vector),1,abs_tol=1e-10),'Insufficient weight mass')
@@ -107,6 +108,8 @@ def cycle(root,peers,local=False,dry_run=False,publish_dir=None,public_url=None,
             r=contest.registered(peers,record,minimum)
         path=record('report',r)
         log.update(commit=r['commit'],report=path.name,board=r['results']['board'])
+        if 'attribution' in r['results']:
+            log['attribution']=r['results']['attribution']
         if contest.current(r['manifest']):
             log.update(absent_uids=r['results']['absent_uids'],missing_replies=r['results']['missing_replies'])
         bundle(path,r['commit'])
