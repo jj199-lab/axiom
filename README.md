@@ -2,6 +2,10 @@
 
 # AXIOM 2.3 · A read-only validator for engineering models
 
+[Open the hosted lab](https://axiom-760-jj199-labs-projects.vercel.app) · [Watch the 67-second captioned demo](AXIOM-v2.3-demo.mp4)
+
+The hosted site runs simulations in the browser and displays archived evidence. Only the local operator can query the current testnet roster.
+
 ## Reproduce the independent trial
 
 On 27 December 2026 one external operator ran Relative alongside three owner-operated references on Bittensor testnet 760. Search and Relative qualified on 8/8 simulated pressure tasks each. Their proposed weights were 50.0004% and 49.9996%. Basic and Constant received zero. The validator previewed this round without submitting weights.
@@ -73,7 +77,7 @@ AXIOM evaluates pressure-drop equations for extrapolation to higher flows. This 
 
 ## What changed in v1.8
 
-- **Validator alerts.** Run `python watch760.py` once or `python watch760.py --watch` in a dedicated terminal. While running, it reads finalized state every minute and warns when the remaining margin reaches the larger of two tempos or 20% of the cutoff. Missing permits, inactivity and RPC errors are distinct conditions. A terminal bell depends on local settings. This cannot refresh weights, run while the laptop sleeps or predict exact epoch timing.
+- **Validator alerts.** Run `python watch760.py` once or `python watch760.py --watch` in a dedicated terminal. While running, it reads finalized state every minute and warns when the remaining margin reaches the larger of two tempos or 20% of the cutoff. Missing permits, inactivity and RPC errors are distinct conditions. Use `python watch760.py --watch --json` for timestamped JSON lines. After RPC errors the monitor backs off from 5 to 60 seconds. A regressing block is unknown, and 180 seconds without forward progress triggers a stale alert. Single checks exit 0 for healthy, 1 for an alert and 2 for unknown. A terminal bell depends on local settings. This cannot refresh weights, run while the laptop sleeps or predict exact epoch timing.
 - **Guest onboarding.** After the wallet-free rehearsal and coordinated registration, the [guest launcher](MINER.md) checks the miner hotkey against subnet 760 before starting the reference service on loopback. Registered sessions now require the 2.0 protocol.
 - **Allocation.** Historical v1.8 rounds commit to best-per-coldkey-v1 and a mapping of miner roles to the lowest miner UID under each coldkey. Chain verification reconstructs the mapping at the anchor block and previews check it again. Offline verification only authenticates the signed declaration. Legacy rounds and wallet-free local simulations retain their previous per-entry rule. No new on-chain allocation is claimed.
 

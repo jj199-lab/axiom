@@ -23,16 +23,49 @@ def check():
     g,_=asyncio.run(asyncio.wait_for(subnet760.snapshot(),60))
     return health(g)
 
-if __name__=='__main__':
-    p=argparse.ArgumentParser()
-    p.add_argument('--watch',action='store_true')
-    args=p.parse_args()
-    while True:
+class Monitor:
+    """Track finalized block progress with a monotonic clock across RPC failures."""
+    def __init__(self):
+        self.high=None
+        self.advanced=None
+        self.failures=0
+
+    def poll(self,read=check,clock=time.monotonic):
         try:
-            state=check()
-            print(('' if state['level']=='ok' else '\aALERT ')+json.dumps(state),flush=True)
+            state=read()
+            block=state['block']
+            now=clock()
+            if self.high is not None and block<self.high:
+                raise ValueError('Finalized block regressed')
+            if self.high is None or block>self.high:
+                self.high,self.advanced=block,now
+            lag=int(now-self.advanced)
+            state=dict(state,unchanged_seconds=lag,stale=lag>=180,
+                       recovered_after_errors=self.failures)
+            self.failures=0
+            return state,60
         except Exception as exc:
-            print('Health unknown:',type(exc).__name__,flush=True)
-            if not args.watch:raise SystemExit(2)
-        if not args.watch:break
-        time.sleep(60)
+            self.failures+=1
+            wait=min(60,5*2**min(4,self.failures-1))
+            return dict(level='unknown',error=type(exc).__name__,
+                        consecutive_errors=self.failures,last_good_block=self.high),wait
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--watch',action='store_true')
+    parser.add_argument('--json',action='store_true',help='One JSON object per observation')
+    args=parser.parse_args()
+    monitor=Monitor()
+    while True:
+        state,wait=monitor.poll()
+        code=2 if state['level']=='unknown' else int(state['level']!='ok' or state.get('stale',False))
+        state.update(utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),exit_code=code)
+        if args.watch:
+            state['next_check_seconds']=wait
+        print(('' if args.json or not code else '\aALERT ')+json.dumps(state),flush=True)
+        if not args.watch:
+            return code
+        time.sleep(wait)
+
+if __name__=='__main__':
+    raise SystemExit(main())
