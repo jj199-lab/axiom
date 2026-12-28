@@ -2,7 +2,9 @@
 
 # AXIOM 2.4 · A read-only validator for engineering models
 
-[Open the hosted lab](https://axiom-760-jj199-labs-projects.vercel.app) · [Watch the 67-second captioned demo](AXIOM-v2.3-demo.mp4)
+[Open the hosted lab](https://axiom-760.vercel.app) · [Watch the 67-second captioned demo](AXIOM-v2.3-demo.mp4)
+
+AXIOM is a Bittensor testnet subnet where miners compete to build engineering models that generalize to unseen operating conditions. Validators score their predictions and propose weights based on performance.
 
 The hosted site runs simulations in the browser and displays archived evidence. Only the local operator can query the current testnet roster.
 
@@ -46,7 +48,7 @@ AXIOM’s independent trial prompted a question. If eight more wallets submit th
 
 Subnet Red Team Kit v0.5.0 added this cross-coldkey scenario and credited DREAM / AXIOM in its [changelog](https://github.com/KOL2016/subnet-red-team-kit/blob/v0.5.0/CHANGELOG.md) and [scenario documentation](https://github.com/KOL2016/subnet-red-team-kit/blob/v0.5.0/docs/cross-coldkey.md). We reproduced its seed-42 example with 200 rounds and eight copies. The copies earned 6.30% without its cap and 0% with it in that configuration. SRTK assigns the class budget to the lowest UID. AXIOM divides it by squared credit. Neither rule proves who created a submission.
 
-[Explore the comparison](https://axiom-760-jj199-labs-projects.vercel.app/#ecosystem)
+[Explore the comparison](https://axiom-760.vercel.app/#ecosystem)
 
 ## v2.3 evaluation
 
