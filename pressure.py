@@ -59,7 +59,7 @@ def solve(t, policy):
     if min(a,b)<=0:return []
     return coeff(a)+coeff(b)+['a','*','+','a','*']
 
-def allocate(rows, owners=None, *, per_case=True):
+def allocate(rows, owners=None, *, per_case=True, families=False):
     """Best-first representatives. Absorb near-duplicates without chaining."""
     selected=set()
     groups=[]
@@ -84,6 +84,27 @@ def allocate(rows, owners=None, *, per_case=True):
         cap=rows[group[0]]['credit']**2/pool
         if owners is not None:
             # The best entry determines the coldkey budget within this group.
+            if families:
+                # Compare only to the highest-credit representative, never chain.
+                clusters = []
+                for name in group:
+                    values = rows[name]['predictions']
+                    for cluster in clusters:
+                        ref = rows[cluster[0]]['predictions']
+                        if all(abs(x-y) <= 1e-6*max(x,y)
+                               for x,y in zip(values,ref,strict=True)):
+                            cluster.append(name)
+                            break
+                    else:
+                        clusters.append([name])
+                total = sum(rows[c[0]]['credit']**2 for c in clusters)
+                for cluster in clusters:
+                    budget = cap*rows[cluster[0]]['credit']**2/total
+                    denom = sum(rows[k]['credit']**2 for k in cluster)
+                    for k in cluster:
+                        rows[k].update(group=group[0], family=cluster[0],
+                                       share=budget*rows[k]['credit']**2/denom)
+                continue
             buckets={}
             for k in group:
                 buckets.setdefault(owners[k],[]).append(k)
@@ -99,7 +120,7 @@ def allocate(rows, owners=None, *, per_case=True):
             rows[k].update(group=group[0],share=cap*rows[k]['credit']**2/total)
     return len(groups)
 
-def evaluate(task,truth,entries,owners=None,*,per_case=True):
+def evaluate(task,truth,entries,owners=None,*,per_case=True, families=False):
     x,y=xy(task['samples'])
     tx,ty=xy(truth['samples'])
     a,b=line(x,y)
@@ -124,12 +145,17 @@ def evaluate(task,truth,entries,owners=None,*,per_case=True):
             rows[name]=dict(predictions=pred,mape=mean,worst=max(err),reason=reason,credit=value)
         except (ArithmeticError,ValueError,TypeError):
             rows[name]=dict(reason='invalid' if tokens else 'no answer',credit=0.)
-    groups=allocate(rows,owners,per_case=per_case)
+    groups=allocate(rows,owners,per_case=per_case,families=families)
     return dict(baselines=baselines,miners=rows,groups=groups)
 
-def score(tasks,truth,receipts,owners=None,*,per_case=True):
-    cases=[evaluate(t,h,{k:p['answers'][i] if p else [] for k,p in receipts.items()},owners,per_case=per_case)
+def score(tasks,truth,receipts,owners=None,*,per_case=True, families=False):
+    cases=[evaluate(t,h,{k:p['answers'][i] if p else [] for k,p in receipts.items()},owners,per_case=per_case,families=families is True)
            for i,(t,h) in enumerate(zip(tasks,truth,strict=True))]
+    if families=='round-v4':
+        from contribution import apply
+        if not per_case or owners is None:
+            raise ValueError('Registered owners required')
+        apply(cases,receipts,owners,allocate)
     incomplete=not per_case and any(p is None for p in receipts.values())
     if incomplete:
         for c in cases:

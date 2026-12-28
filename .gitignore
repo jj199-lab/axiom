@@ -33,3 +33,4 @@ private/
 !evidence/registered/*.json
 !evidence/public/*.json
 !evidence/cycle14/*.json
+!evidence/independent/a10751fd36e8c6d2.report.json

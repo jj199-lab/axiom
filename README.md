@@ -1,6 +1,42 @@
 <img src="assets/axiom.svg" alt="AXIOM" width="78">
 
-# AXIOM 2.1 · A read-only validator for engineering models
+# AXIOM 2.3 · A read-only validator for engineering models
+
+## Reproduce the independent trial
+
+On 27 December 2026 one external operator ran Relative alongside three owner-operated references on Bittensor testnet 760. Search and Relative qualified on 8/8 simulated pressure tasks each. Their proposed weights were 50.0004% and 49.9996%. Basic and Constant received zero. The validator previewed this round without submitting weights.
+
+[Signed v2.1 report](evidence/independent/a10751fd36e8c6d2.report.json) · [Manifest](https://github.com/jj199-lab/axiom/commit/3f541293680a48bd7f4a551c41f5ee54aaa80d45) · [Sealed commitments](https://github.com/jj199-lab/axiom/commit/688798d857193fc78f5201a6723b386a3ca1d796) · [Release notes](RELEASE-v2.3.md)
+
+From the repository root in a Python 3.12 virtual environment, run
+
+```bash
+python -m pip install -r requirements.txt
+sha256sum -c evidence/SHA256SUMS
+python compare_trial23.py evidence/independent/a10751fd36e8c6d2.report.json
+```
+
+The offline command verifies the pinned original signatures and scores before comparing hypothetical duplicate entries. It does not query historical chain state. Only the original round was signed. The participant consented to publishing this complete report. Future reports remain local by default.
+
+## v2.3 evaluation
+
+Run `python -m unittest discover -v`, then `python study23.py` to reproduce precision23.json. Run `python demo.py` and open http://127.0.0.1:8772/#precision to inspect the three synthetic sets. Run `python compare_trial23.py PATH_TO_REPORT` for the exact-copy comparison.
+
+New registered rounds use round-v4. Older signatures and local simulations keep their own rules. Model fitting and qualification thresholds are unchanged. Across eight tasks, models within 20 parts per million at every test point share a budget. Rounded versions of finer coefficients matching across the entire round receive no separate allocation when outside that band unless the coarser fit improves case credit by more than 0.005. Exact polynomial coefficients with constant divisors are normalized. Other expressions use structural matching. For eligible entries the best per owner competes. A cluster's best entry competes under v2.2 grouping and its members divide the resulting budget by squared credit. A qualified answer may receive zero allocation.
+
+The 20 ppm and 0.005 choices are experimental. They can group independent fits and favor greater precision. Missing cases, nonuniform changes, different functional forms and larger perturbations remain open. No proof of originality, general Sybil resistance or production readiness. One reserve case had no qualifiers. Such cases retain zero weight. Partial budgets block transaction preview. New preview checks reject wrong networks, repeated UIDs and invalid totals before invoking btcli.
+
+The 150 seeded rounds each use eight cases. The original 50 reproduce the earlier test. The other 100 use separate seeds. All draw from one simulator. Each variant rounds Search coefficients to two, three, four or five decimals and is rescored as a separate synthetic owner. The independent guest did not participate in this simulation. Public engineering data is accessible to miners and tests the pipeline only.
+
+## Historical v2.2 candidate · 27 December 2026
+
+Run `python -m unittest discover -v` and `python demo.py` with the existing AXIOM environment. Visit http://127.0.0.1:8772. No wallet is needed for the offline suite.
+
+New registered pressure manifests use prediction-families-v3. Historical manifests retain their scoring. After selecting one entry per owner within each case, the validator keeps the existing 0.5% group budget. Inside each group, predictions within one part per million of a representative on every held-out value share one budget based on the highest squared credit in that family. Members divide it in proportion to squared credit. This experimental threshold was chosen after observing the pilot. It has no independent calibration. Local simulations retain historical rules.
+
+The 27 Dec v2.1 round used one guest and three references. Relative and Search each qualified on 8/8 simulated cases. No weights were sent. With eight hypothetical additional Search copies on separate coldkeys, Relative retained 49.9996% in the new offline replay versus about 10% before. Copies still took 44.44% combined from Search's budget. The rule cannot detect provenance, guarantee rewards to the first author or stop sufficiently different submissions. The boundary test demonstrates dilution at 1.1 ppm in a constructed example. No claim of general Sybil resistance.
+
+The report is now public. Run `python compare_trial22.py PATH_TO_REPORT` to verify and compare. The public commitments alone cannot reproduce the full round. The GitHub fallback checks a public repository and exact contents but an authenticated read does not establish anonymous availability. Signed requests expire after 20 seconds. The receiver retains its 30-second upper bound and single-use check.
 
 ## Compare two miners · 2.1
 
@@ -19,11 +55,11 @@ The difference is small. The guest option is opt-in and leaves the owner referen
 
 ## Pressure competition 2.0
 
-Read the [audit response and remaining limits](REMEDIATION.md). Run the validator and all registered guests from the same 2.1 revision. Older reports retain their original scoring rules. The new protocol changes registered pressure rounds only. The local pressure lab also preserves allocation when a miner is silent.
+Read the [audit response and remaining limits](REMEDIATION.md). Run the validator and all registered guests from the same 2.3 revision. Older reports retain their original scoring rules. The new protocol changes registered pressure rounds only. The local pressure lab also preserves allocation when a miner is silent.
 
 Use `python -m unittest -v test_security_v2 test_handoff` for an offline rehearsal. The independent guest in this test uses temporary credentials and simulated registration. A failed or absent guest cannot satisfy `--min-independent 1`. Automatic weight submission remains disabled.
 
-## Browser edition · v2.1
+## Browser edition · v2.3
 
 Open `index.html` directly or run `python demo.py` at http://127.0.0.1:8772. The full Python lab remains at /validator.html. The browser page embeds the public v1.8 pipeline report, policy results, cycle14 snapshot and evidence checksums. The public measurements are visible to miners. Holding out two high flows tests this pipeline and cannot establish scientific discovery. Head losses are illustrative estimates.
 
@@ -104,7 +140,7 @@ The validator needs a GitHub CLI login with write access to a public repository.
 python operator760.py --registered --publish-github jj199-lab/axiom
 ```
 
-This makes two public commits to the default branch under commitments/. The manifest includes public identities and session attestations. The second file adds sealed commitments. The operator fetches each file anonymously by commit SHA and compares its contents before dispatch and before requesting openings respectively. Keep both URLs in cycle.json. The report stays local. GitHub failures stop the round and prior commits remain visible. Slow publication can miss the three-block target. Restart a failed round with a fresh commitment. A repository controlled by the operator cannot independently certify timing.
+This makes two public commits to the default branch under commitments/. The manifest includes public identities and session attestations. The second file adds sealed commitments. The operator fetches each file by commit SHA (anonymous first, authenticated gh on HTTP 403/429, marked authenticated_readback in the receipt) and compares its contents before dispatch and before requesting openings respectively. Keep both URLs in cycle.json. The report stays local. GitHub failures stop the round and prior commits remain visible. Slow publication can miss the training or holdout deadline. Restart a failed round with a fresh commitment. A repository controlled by the operator cannot independently certify timing.
 
 For an external miner, first arrange the private tunnel described below. Run `python peer760.py 8872` to check the forwarded session attestation, registered testnet UID and different owner coldkey. This check alone cannot prove current key possession. Add `--peer-port 8872 --min-independent 1` to the registered command for the signed competition. No public commits occur by default.
 

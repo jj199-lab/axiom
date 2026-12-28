@@ -37,17 +37,19 @@ def check(manifest,kind,data,signature):
         s.check(VERSION+'/'+kind,data,signature,manifest['validator'])
 
 LEGACY_OWNER_RULES=dict(RULES,allocation='best-per-coldkey-v1')
-OWNER_RULES=dict(RULES,allocation='one-entry-per-owner-per-case-v2',training='future-block-v2')
+V2_OWNER_RULES=dict(RULES,allocation='one-entry-per-owner-per-case-v2',training='future-block-v2')
+V3_OWNER_RULES=dict(V2_OWNER_RULES,allocation='prediction-families-v3',family_ppm=1)
+OWNER_RULES=dict(V2_OWNER_RULES,allocation='round-v4',family_ppm=1,round_ppm=20,rounding_credit_margin=.005)
 LOCAL_RULES=dict(RULES,allocation='local-responders-v2')
 
 def current(m):
-    return m['rules'] in (OWNER_RULES,LOCAL_RULES)
+    return m['rules'] in (OWNER_RULES,V3_OWNER_RULES,V2_OWNER_RULES,LOCAL_RULES)
 
 def training_seed(secret,block_hash):
     return digest(['AXIOM/760/training/v2',secret,block_hash])
 
 def results(m,tasks,truth,receipts):
-    out=score(tasks,truth,receipts,owners_for(m),per_case=current(m))
+    out=score(tasks,truth,receipts,owners_for(m),per_case=current(m),families='round-v4' if m['rules']==OWNER_RULES else m['rules']==V3_OWNER_RULES)
     if current(m):
         out['missing_replies']=sorted(k for k,p in receipts.items() if p is None)
         out['absent_uids']={str(uid):0.0 for uid in (m['network'] or {}).get('absent',[])}
@@ -77,7 +79,7 @@ def owners_for(m):
 
 def validate_manifest(m):
     require(set(m)=={'network','keys','validator','rules','training_hash','secret_hash'},'Bad manifest')
-    require(digest(m['rules']) in tuple(map(digest,(RULES,LEGACY_OWNER_RULES,OWNER_RULES,LOCAL_RULES))) and hex64(m['secret_hash']) and hex64(m['training_hash']),'Bad rules')
+    require(digest(m['rules']) in tuple(map(digest,(RULES,LEGACY_OWNER_RULES,OWNER_RULES,V3_OWNER_RULES,V2_OWNER_RULES,LOCAL_RULES))) and hex64(m['secret_hash']) and hex64(m['training_hash']),'Bad rules')
     keys=m['keys']
     require({'search','basic','constant'}<=set(keys) and len(keys)<=12,'Missing reference policies')
     require(all(k in ('search','basic','constant') or re.fullmatch('peer_[0-9]+',k) for k in keys),'Bad role')
@@ -86,7 +88,7 @@ def validate_manifest(m):
     if m['rules']==LOCAL_RULES:require(n is None,'Local rules only')
     if n is not None:
         require(('absent' in n)==current(m),'Wrong roster version')
-    if m['rules'] in (OWNER_RULES,LEGACY_OWNER_RULES):
+    if m['rules'] in (OWNER_RULES,V3_OWNER_RULES,V2_OWNER_RULES,LEGACY_OWNER_RULES):
         require(n and isinstance(n.get('owners'),dict),'Missing owner groups')
         groups=n['owners']
         require(set(groups)=={role(k) for k in keys},'Owner roster mismatch')
@@ -152,7 +154,7 @@ def run(ports,network=None,validator=None,announce=None,holdout=None,training=No
     return r
 
 def verify(r,expected=None):
-    extra={'training_block_hash'} if r['manifest']['rules']==OWNER_RULES else set()
+    extra={'training_block_hash'} if r['manifest']['rules'] in (OWNER_RULES,V3_OWNER_RULES,V2_OWNER_RULES) else set()
     require(set(r)==extra|{'manifest','commit','precommit','seals','barrier','secret','target_hash','receipts','results','signature'},'Bad report schema')
     m=r['manifest']
     validate_manifest(m)

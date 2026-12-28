@@ -38,7 +38,7 @@ def binding(pub,n):
 def authenticated(endpoint,validator):
     import time
     def envelope(path,data):
-        request=dict(pub=endpoint.key,path=path,expires=int(time.time())+30,
+        request=dict(pub=endpoint.key,path=path,expires=int(time.time())+20,
                      token=secrets.token_hex(16),data=data)
         return dict(request=request,proof=sign_message_key(message('request-v2',request),validator))
     endpoint.envelope=envelope

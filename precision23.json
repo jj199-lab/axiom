@@ -1,0 +1,59 @@
+{
+  "review22-": {
+    "unallocated": {
+      "base": 0,
+      "v22": 0,
+      "v23": 0
+    },
+    "cases": 400,
+    "joined_reference_cases": 0,
+    "mean_percent": {
+      "base": 50.00005328480582,
+      "v22": 17.42484940045566,
+      "v23": 50.00002727354972
+    },
+    "losses_over_one_point": {
+      "v22": 400,
+      "v23": 0
+    },
+    "minimum_percent": 49.94367595138439
+  },
+  "fresh23-": {
+    "unallocated": {
+      "base": 0,
+      "v22": 0,
+      "v23": 0
+    },
+    "cases": 400,
+    "joined_reference_cases": 0,
+    "mean_percent": {
+      "base": 50.001301179012636,
+      "v22": 17.73202806559606,
+      "v23": 50.001277963698456
+    },
+    "losses_over_one_point": {
+      "v22": 400,
+      "v23": 0
+    },
+    "minimum_percent": 49.96090524453541
+  },
+  "reserve23-": {
+    "unallocated": {
+      "base": 1,
+      "v22": 1,
+      "v23": 1
+    },
+    "cases": 400,
+    "joined_reference_cases": 0,
+    "mean_percent": {
+      "base": 49.87492678790172,
+      "v22": 17.721124539852934,
+      "v23": 49.87489885972803
+    },
+    "losses_over_one_point": {
+      "v22": 399,
+      "v23": 0
+    },
+    "minimum_percent": 0.0
+  }
+}

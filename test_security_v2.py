@@ -99,6 +99,12 @@ class RequestAuthentication(unittest.TestCase):
         with patch('time.time',return_value=231):
             with self.assertRaises(ValueError):self.guard(self.endpoint.key,'commit',body)
 
+    def test_three_second_clock_offset(self):
+        with patch('time.time',return_value=200):
+            body=self.endpoint.envelope('bind',{'round':1})
+        with patch('time.time',return_value=197):
+            self.assertEqual(self.guard(self.endpoint.key,'bind',body),{'round':1})
+
     def test_unsigned_or_changed_body_rejected(self):
         with self.assertRaises(KeyError):self.guard(self.endpoint.key,'commit',{})
         body=self.endpoint.envelope('commit',{'round':1})

@@ -66,6 +66,12 @@ def plan(report,state,g):
                 uids=[i for i,w in vector],weights=[w for i,w in vector],version=int(g['weights_version']))
 
 def preview(p):
+    require(p['network']=='test' and p['netuid']==760,'Testnet 760 only')
+    ids, weights = p['uids'],p['weights']
+    require(len(ids)==len(weights)>0 and all(type(i) is int and i>=0 for i in ids)
+            and len(set(ids))==len(ids),'Invalid or repeated UID')
+    require(all(type(w) in (float,int) and 0<w<=1 for w in weights)
+            and math.isclose(sum(weights),1,rel_tol=0,abs_tol=1e-9),'Invalid weight budget')
     cmd=['btcli','tx','set-weights','--network','test','--netuid','760','-w','axiom','-H','validator',
          '--uids',','.join(map(str,p['uids'])),'--weights',','.join(map(str,p['weights'])),
          '--version-key',str(p['version']),'--dry-run']
