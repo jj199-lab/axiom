@@ -22,6 +22,14 @@ python compare_trial23.py evidence/independent/a10751fd36e8c6d2.report.json
 
 The offline command verifies the pinned original signatures and scores before comparing hypothetical duplicate entries. It does not query historical chain state. Only the original round was signed. The participant consented to publishing this complete report. Future reports remain local by default.
 
+## Ecosystem contributions
+
+AXIOM’s independent trial prompted a question. If eight more wallets submit the same equation, should that equation earn more? Our offline replay showed the original and eight copies taking 90% together under v2.1. Under v2.3 the whole group retained its single-entry share of about 50%. The eight copies were simulated.
+
+Subnet Red Team Kit v0.5.0 added this cross-coldkey scenario and credited DREAM / AXIOM in its [changelog](https://github.com/KOL2016/subnet-red-team-kit/blob/v0.5.0/CHANGELOG.md) and [scenario documentation](https://github.com/KOL2016/subnet-red-team-kit/blob/v0.5.0/docs/cross-coldkey.md). We reproduced its seed-42 example with 200 rounds and eight copies. The copies earned 6.30% without its cap and 0% with it in that configuration. SRTK assigns the class budget to the lowest UID. AXIOM divides it by squared credit. Neither rule proves who created a submission.
+
+[Explore the comparison](https://axiom-760-jj199-labs-projects.vercel.app/#ecosystem)
+
 ## v2.3 evaluation
 
 Run `python -m unittest discover -v`, then `python study23.py` to reproduce precision23.json. Run `python demo.py` and open http://127.0.0.1:8772/#precision to inspect the three synthetic sets. Run `python compare_trial23.py PATH_TO_REPORT` for the exact-copy comparison.
