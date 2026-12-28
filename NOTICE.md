@@ -2,7 +2,7 @@
 
 Copyright © 2026 AXIOM contributors, for their respective original contributions.
 
-No software license is granted by this notice. The proposed license remains under review. The AXIOM name, logo and demo are separate from any proposed code license. This notice grants no endorsement or branding rights.
+The [MIT License](LICENSE) covers AXIOM’s original software and associated software documentation. It excludes datasets, third-party material, submitted models, recorded evidence, demo videos, logos and other branding. Those materials retain their respective terms. No trademark rights or endorsement are granted.
 
 ## External material
 

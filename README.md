@@ -97,7 +97,7 @@ The browser competition runs a separate synthetic exercise. It does not change s
 
 Bittensor testnet · Subnet 760 · Build a Subnet
 
-[Start the wallet-free miner rehearsal](MINER.md) · [Scientific and incentive review](REVIEW.md) · [Security reporting](SECURITY.md) · [Rights and attribution](NOTICE.md)
+[Start the wallet-free miner rehearsal](MINER.md) · [Scientific and incentive review](REVIEW.md) · [Security reporting](SECURITY.md) · [MIT license for original code](LICENSE) · [Rights and attribution](NOTICE.md)
 
 AXIOM evaluates pressure-drop equations for extrapolation to higher flows. This release runs bounded competitions, records costs, checks registered identities and converts scores to a proposed weight vector. Scheduled runs cannot sign a weight transaction. The original archived weight commitment predates the pressure trial.
 
