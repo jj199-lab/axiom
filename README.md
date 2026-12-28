@@ -8,6 +8,8 @@ AXIOM is a Bittensor testnet subnet where miners compete to build engineering mo
 
 The hosted site runs simulations in the browser and displays archived evidence. Only the local operator can query the current testnet roster.
 
+[Validation and measured costs](VALIDATION.md) · [Private lab pilot](LAB-PILOT.md) · [Documentation](https://axiom-760.vercel.app/docs/)
+
 ## Supervised validator · v2.4
 
 From a Linux or WSL checkout with the existing AXIOM environment activated, run these separately.
