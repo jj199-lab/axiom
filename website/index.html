@@ -1,0 +1,241 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon href="axiom.svg"><meta name=description content="Explore AXIOM on Bittensor testnet 760. Compare engineering models, inspect signed trials and simulate duplicate submissions."><title>AXIOM • Flow lab</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;--m:#86ffd1;--l:#253437;background:#070e11;color:#eef7f5;font:16px Arial,sans-serif}body,h1,h2,p{margin:0}body{overflow-x:hidden}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{background:none;border:none;padding:0}header,footer,.row,nav,.buttons,.brand,.metrics{display:flex;align-items:center;gap:25px}header,footer,.row{justify-content:space-between}header,main,footer,.hero{width:min(88%,1340px);margin:auto}header{height:84px;border-bottom:1px solid var(--l)}.brand{letter-spacing:5px;font-size:21px;font-weight:800;gap:12px}.brand img{width:37px}nav,footer,.buttons{font-size:14px;color:#aebfc1}nav{gap:38px}a:hover,button:hover,em,small,output{color:var(--m)}small,output,.tag{font:12px monospace;letter-spacing:1.3px;text-transform:uppercase}.tag{border:1px solid #34504b;border-radius:30px;padding:10px 16px;color:var(--m)}.hero{position:relative;padding:clamp(82px,8vw,132px) 0 105px}canvas{position:absolute;top:0;right:-7%;width:73%;height:100%;mask-image:linear-gradient(to right,transparent,#000 25%);z-index:-1}h1{font-size:clamp(64px,7.3vw,115px);line-height:.99;letter-spacing:-.074em;margin:30px 0 24px;font-weight:550}em{font-style:normal}p{color:#a9babe;line-height:1.6;max-width:440px;font-size:18px}.buttons{margin-top:33px;gap:24px}.cta{display:inline-flex;align-items:center;gap:28px;padding:17px 22px;background:var(--m);color:#041812;border-radius:9px;font-weight:bold;transition:.23s}.cta:hover{transform:translateY(-3px);color:black;background:#adffdf}.control{position:absolute;right:0;bottom:46px;display:flex;align-items:center;gap:15px;background:#071113cc;backdrop-filter:blur(14px);padding:9px 16px 9px 9px;border-radius:40px;border:1px solid #354949}.control button{font-family:Arial;width:34px;height:34px;border-radius:50%;background:#223536;color:var(--m)}input{accent-color:var(--m);cursor:pointer;width:145px}main{border-top:1px solid var(--l)}section{padding:65px 0;border-bottom:1px solid var(--l)}h2{font-size:clamp(32px,3.4vw,58px);letter-spacing:-.055em;font-weight:500;margin:15px 0 24px}section p{font-size:16px;max-width:610px}.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:5%;align-items:center;margin-top:28px}svg{display:block;width:100%}.panel{padding:28px;background:#0e191d;border-radius:18px;border:1px solid var(--l)}.line{border-bottom:1px solid var(--l);padding:17px 0}.line:last-child{border:none}b{font:16px monospace}select{background:#132425;color:white;border:1px solid #344;padding:12px;border-radius:8px;font-size:15px}section input{width:100%;margin:24px 0}.bar{height:10px;margin:12px 0 25px;background:#283639;border-radius:8px;overflow:hidden}.bar div{height:100%;background:var(--m);transition:width .25s}footer{padding:38px 0}section a{text-decoration:underline;text-underline-offset:4px}#flow{width:125px}.legend{font:13px monospace;color:#afc5ca;margin-top:15px}.legend span{margin-right:15px}.eyebrow:before{content:'';display:inline-block;width:24px;height:1px;background:var(--m);vertical-align:middle;margin-right:12px}
+@media(max-width:900px){nav{display:none}.hero{padding:60px 0 340px}canvas{top:auto;bottom:40px;height:325px;width:115%;mask-image:none}.control{bottom:18px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}.grid{grid-template-columns:1fr;gap:26px}h1{font-size:clamp(53px,12vw,80px)}.buttons{gap:17px;font-size:13px}.cta{gap:10px;padding:14px}.panel{padding:18px}.tag{font-size:10px}section{padding:38px 0}.row{gap:10px;flex-wrap:wrap}p{font-size:16px}footer{flex-wrap:wrap}}
+</style>
+<style>
+html{--m:#006f59;--l:#d7e3de;background:#f8faf7;color:#092e29;scroll-padding-top:90px}header,main,footer,.hero{width:min(89%,1320px)}header{height:80px;border:0}.stick{position:sticky;top:0;z-index:9;background:#f8faf7f5;backdrop-filter:blur(12px);border-bottom:1px solid #dae6df}.brand{font:bold 27px Arial;letter-spacing:-1.5px;gap:6px}.brand img{width:36px}nav,footer,.buttons{color:#153d36;font-size:15px}nav{gap:30px}button,a{transition:color .18s,background-color .18s,transform .18s}header a:hover,footer a:hover,nav button:hover{color:#008165}nav button:after{content:'';display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 1px 4px 9px}.pop{position:relative}.links{display:none;position:absolute;top:36px;left:-22px;width:275px;background:white;border-radius:19px;padding:10px;box-shadow:0 12px 42px #00382f1a;border:1px solid #e0ebe4}.links a{display:block;padding:14px;border-radius:11px}.links a:hover{background:#ecf8f1}.pop.open .links{display:block}.cta,.alt{border-radius:50px;padding:17px 26px;display:inline-flex;align-items:center;font-weight:600;font-size:15px}.cta{background:#063831;color:white;gap:17px}.cta:hover,header .cta:hover{background:#00664f;color:white}.alt{border:1px solid #bccdc7}.alt:hover{background:white}.buttons{gap:12px;flex-wrap:wrap}.hero{padding:clamp(90px,9vw,145px) 0;isolation:isolate}.hero p{font-size:clamp(18px,1.45vw,23px);max-width:485px;width:46%;line-height:1.48}h1{font-size:clamp(52px,5.65vw,101px);letter-spacing:-.071em;line-height:1.01;margin:25px 0}em{color:#00876a}small,output{font:600 13px Arial;letter-spacing:.02em;text-transform:none}.eyebrow{background:#e2f5ec;padding:9px 14px;border-radius:20px;display:inline-flex;align-items:center;gap:8px}.eyebrow:before{width:7px;height:7px;border-radius:50%;margin:0;background:#00a67e}.art{position:absolute;right:-5%;top:0;height:100%;width:58%;z-index:-1;background:radial-gradient(ellipse,#d6f8e9,transparent 69%)}#sculpt{inset:0;width:100%;height:100%;mask:none;cursor:default;touch-action:pan-y}#motion{position:absolute;bottom:7%;right:12%;border-radius:50%;border:1px solid #bed8cf;width:39px;height:39px;background:#ffffff99;display:grid;place-items:center}#motion svg{width:16px}p{color:#48625e}.routes{display:grid;grid-template-columns:repeat(3,1fr);border:0;padding:0;gap:16px;margin-bottom:40px}.routes a{background:#e5f5ed;border-radius:24px;padding:30px;text-decoration:none;position:relative}.routes a:nth-child(2){background:#eaf0fc}.routes a:last-child{background:#f4efdf}.routes a:hover{transform:translateY(-5px)}.routes svg{width:34px;margin-bottom:32px}.routes strong{display:block;font-size:23px;letter-spacing:-.04em;margin-bottom:9px}.routes a:after{content:'';position:absolute;right:30px;top:36px;width:11px;height:11px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}main{border:0}.panel{background:white;border-color:var(--l);border-radius:24px}.bar{background:#e1ebe7}#chart{background:#092b2a;border-radius:22px;padding:14px}.legend,.legend span{color:#40635b!important}.labflow{position:relative;height:225px;border-radius:22px;overflow:hidden;isolation:isolate;background:#082426;margin-top:32px}.labflow canvas{width:100%;height:100%;inset:0;mask:none}.control{right:20px;bottom:20px}.control *{color:#86ffd1;accent-color:#86ffd1}.control button{color:#86ffd1}footer{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;align-items:start;padding:56px 0}footer div a{display:block;margin:15px 0;font-size:14px}footer strong{font-size:16px}section a{text-underline-offset:5px}#menu{display:none}dialog{background:#f8faf7;color:inherit;border:0;border-radius:28px;padding:32px;width:min(480px,92vw)}dialog::backdrop{background:#082a2577;backdrop-filter:blur(6px)}dialog a{display:block;padding:17px 0;border-bottom:1px solid var(--l)}dialog p{font-size:15px;margin-top:18px}
+@media(max-width:950px){#menu{display:block}nav{display:none}nav.show{display:grid;gap:18px;position:absolute;top:70px;left:0;width:100%;padding:25px;background:#f8faf7;max-height:80vh;overflow:auto}.links{position:static;box-shadow:none;width:100%;margin-top:10px}header{height:70px;gap:12px}header .cta{margin-left:auto;padding:12px 18px}.hero{padding:54px 0 8px}.hero p{width:100%;margin:auto}.hero{text-align:center}.buttons{justify-content:center;margin-top:24px}.art{position:relative;width:110%;height:min(78vw,435px);right:5%}.routes{grid-template-columns:1fr;gap:10px}.routes svg{margin-bottom:15px}.routes a{padding:22px}h1{font-size:clamp(43px,10vw,74px)}footer{grid-template-columns:1fr 1fr}.cta,.alt{padding:15px 18px;font-size:14px}.control{left:50%;right:auto;transform:translateX(-50%);width:max-content}#flow{width:100px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:360px){.control{gap:8px}#flow{width:72px}.panel{padding:12px}header .cta{padding:10px 12px}footer{gap:16px}.brand{font-size:22px}.brand img{width:30px}}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #159978;outline-offset:4px}
+.links{max-height:65vh;overflow:auto}nav.show{overscroll-behavior:contain}.buttons a{white-space:nowrap}
+</style>
+<div class=stick><header><a class=brand href="#"><img src="axiom.svg" alt="">Axiom</a>
+<nav><div class=pop><button aria-expanded=false>Explore</button><div class=links><a href="#lab">Flow lab</a><a href="#trial">Independent miner trial</a><a href="#copies">Incentive simulator</a><a href="advanced.html#lab">Advanced lab</a><a href="advanced.html#network">Network check</a></div></div>
+<div class=pop><button aria-expanded=false>Get involved</button><div class=links><a href="https://github.com/jj199-lab/axiom/blob/main/MINER.md">Run a miner</a><a href="https://github.com/jj199-lab/axiom/issues/new?template=pilot.md">Propose a lab pilot</a><a href="https://github.com/jj199-lab/axiom/blob/main/REVIEW.md">Review the science</a></div></div>
+<div class=pop><button aria-expanded=false>Resources</button><div class=links><a href="https://github.com/jj199-lab/axiom#readme">Developer guide</a><a href="https://github.com/jj199-lab/axiom/blob/main/AXIOM-v2.3-demo.mp4">Watch the demo</a><a href="https://github.com/jj199-lab/axiom/tree/main/evidence">Evidence archive</a><a href="https://github.com/jj199-lab/axiom/blob/main/SECURITY.md">Security reporting</a></div></div><a href="https://github.com/jj199-lab/axiom">GitHub</a></nav>
+<button class=cta onclick="document.getElementById('contact').showModal()">Contact us</button><button id=menu aria-label="Navigation" aria-expanded=false><svg width="24" height="24" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" stroke="currentColor" stroke-width="2"/></svg></button></header></div>
+<dialog id=contact><div class=row><strong>Contact Axiom</strong><button aria-label=Close onclick="document.getElementById('contact').close()">Close</button></div><h2>Get involved</h2><a href="https://github.com/jj199-lab/axiom/issues/new?template=pilot.md">Propose an engineering pilot</a><a href="https://github.com/jj199-lab/axiom/issues/new?template=miner.md">Volunteer a testnet miner</a><a href="https://github.com/jj199-lab/axiom/issues/new">Ask a question on GitHub</a><p>GitHub issues are public. Keep credentials and private measurements out of your message.</p><a href="https://github.com/jj199-lab/axiom/blob/main/SECURITY.md">Report a security concern privately</a></dialog>
+<div class=hero><small class=eyebrow>Bittensor testnet · Subnet 760</small><h1>Engineering models<br><em>under pressure.</em></h1><p>See how competing formulas predict pressure loss when water flows faster than it did in training.</p><div class=buttons><a class=cta href="#lab">Try the lab <svg style="width:18px" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a><a class=alt href="#trial">View results</a></div><div class=art><canvas id=sculpt aria-label="Rotating triangular flow channels inspired by the Axiom logo"></canvas><button id=motion></button></div></div>
+<main><section class=routes>
+<a href="#lab"><svg viewBox="0 0 24 24"><path d="M3 20V4M3 20H22M6 15L11 10L15 12L22 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><strong>Test a formula</strong><p>Compare predictions with measured flow data.</p></a><a href="#trial"><svg viewBox="0 0 24 24"><path d="M5 3H19V21H5ZM8 8H16M8 12H16M8 16H13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><strong>Review a trial</strong><p>See how an independent miner performed.</p></a><a href="#copies"><svg viewBox="0 0 24 24"><path d="M8 8H21V21H8ZM16 5V3H3V16H5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><strong>Explore weights</strong><p>See what changes when miners submit copies.</p></a></section><section id=lab><small>01 / Experimental data</small><div class=row><h2>Beyond the training range</h2><select id=model aria-label="Compare model"><option>Candidate</option><option>Linear</option><option>Power law</option></select></div><p>Four measured flows to fit a formula. Two faster flows to test it. Select a point to inspect the head loss, in metres of water.</p>
+<div class=labflow><canvas aria-label="Illustration of flow through a narrowing pipe"></canvas><div class=control><button id=pause aria-label="Pause animation">Ⅱ</button><small>Flow</small><input type=range id=flow min=0 max=5 value=4 aria-label="Flow setting"><output aria-live=polite id=rate></output></div></div>
+<div class=grid><div><svg id=chart viewBox="0 0 560 260"></svg><div class=legend><span>● Measured</span><span style="color:var(--m)">━ Prediction</span>Shaded range · Held out</div></div><div class=panel><div id=stats></div><input aria-label="Select measured flow" type=range min=0 max=5 id=point value=4><p>Public data checks the pipeline. Miners can see every value. This experiment has no effect on weights.</p></div></div><p style="margin-top:26px"><a href="https://doi.org/10.3390/mca25030056">Santos-Ruiz et al. (2020), Table 1 &#8599;&#65038;</a> · CC BY 4.0</p></section>
+<section id=trial><small>02 / Signed archive · 27 Dec 2026</small><h2>Two models qualified on all eight tasks.</h2><div class=grid><p>One independent operator ran Relative alongside three reference miners on testnet 760. The trial used simulated pressure losses. The validator previewed these weights without submitting them.<br><br><a href="https://github.com/jj199-lab/axiom/blob/main/evidence/independent/a10751fd36e8c6d2.report.json">Inspect signed report &#8599;&#65038;</a></p><div class=panel id=results></div></div></section>
+<section id=copies><small>03 / Incentive simulator</small><h2>What if eight miners copy Search?</h2><div class=grid><div><p>Give each extra copy a different owner. Watch how much of the proposed weight remains for Relative when copies share a single budget.</p><input id=count type=range aria-label="Extra Search copies" min=0 max=8 value=8><output id=number></output></div><div class=panel id=bars></div></div></section></main><footer><a href="#" class=brand><img src=axiom.svg alt="">Axiom</a><div><strong>Explore</strong><a href="#lab">Flow lab</a><a href="#trial">Miner results</a><a href="#copies">Incentives</a><a href="advanced.html">Advanced lab</a></div><div><strong>Resources</strong><a href="https://github.com/jj199-lab/axiom">GitHub</a><a href="https://github.com/jj199-lab/axiom/blob/main/REVIEW.md">Research notes</a><a href="https://github.com/jj199-lab/axiom/blob/main/NOTICE.md">Attribution</a></div><div><strong>Connect</strong><a href="https://github.com/jj199-lab/axiom/issues/new?template=miner.md">Join a trial</a><a href="https://github.com/jj199-lab/axiom/issues/new?template=pilot.md">Partner with us</a><a href="https://github.com/jj199-lab/axiom/blob/main/SECURITY.md">Security</a></div></footer>
+<script>
+const data={
+  "version": "pipeline-1",
+  "source": "https://doi.org/10.3390/mca25030056",
+  "table": 1,
+  "license": "CC BY 4.0",
+  "sha256": "c46cb833ab9c7d40d10342bd1870a1c9ea0e8754d27b7717172ff3bcb47a0c31",
+  "diameter_m": 0.0486,
+  "gravity_m_s2": 9.79,
+  "train_count": 4,
+  "tolerance": 0.05,
+  "rows": [
+    {
+      "row": 1,
+      "raw": {
+        "Hin_m": "3.7528",
+        "Hout_m": "1.6063",
+        "Q_m3_s": "0.0016903",
+        "nu_m2_s": "8.4116e-7"
+      },
+      "Re": 52645.230133544894,
+      "K": 50.622179229829044
+    },
+    {
+      "row": 2,
+      "raw": {
+        "Hin_m": "4.7461",
+        "Hout_m": "1.7960",
+        "Q_m3_s": "0.0020166",
+        "nu_m2_s": "8.3951e-7"
+      },
+      "Re": 62931.450016255534,
+      "K": 48.88039864187334
+    },
+    {
+      "row": 3,
+      "raw": {
+        "Hin_m": "5.8550",
+        "Hout_m": "2.0033",
+        "Q_m3_s": "0.0023346",
+        "nu_m2_s": "8.3713e-7"
+      },
+      "Re": 73062.3142970186,
+      "K": 47.61732763936542
+    },
+    {
+      "row": 4,
+      "raw": {
+        "Hin_m": "7.0908",
+        "Hout_m": "2.2399",
+        "Q_m3_s": "0.0026452",
+        "nu_m2_s": "8.3513e-7"
+      },
+      "Re": 82980.92630149773,
+      "K": 46.71354443398687
+    },
+    {
+      "row": 5,
+      "raw": {
+        "Hin_m": "8.4442",
+        "Hout_m": "2.4941",
+        "Q_m3_s": "0.0029531",
+        "nu_m2_s": "8.3296e-7"
+      },
+      "Re": 92881.20830125501,
+      "K": 45.97327945276909
+    },
+    {
+      "row": 6,
+      "raw": {
+        "Hin_m": "9.8962",
+        "Hout_m": "2.7663",
+        "Q_m3_s": "0.0032562",
+        "nu_m2_s": "8.3061e-7"
+      },
+      "Re": 102704.09638368899,
+      "K": 45.31049660012692
+    }
+  ],
+  "models": {
+    "Linear": {
+      "coefficients": [
+        57.18888428952933,
+        -0.00012856968339012756
+      ],
+      "predictions": [
+        50.42030371925905,
+        49.09780768565771,
+        47.795285672611655,
+        46.52005286752625,
+        45.24717674534448,
+        43.98425113460929
+      ],
+      "errors": [
+        0.01579401591680174,
+        0.029270159566379905
+      ],
+      "mape": 0.022532087741590823
+    },
+    "Power law": {
+      "coefficients": [
+        347.0908016990114,
+        -0.17723188088328432
+      ],
+      "predictions": [
+        50.543785278050215,
+        48.970072739782424,
+        47.6915646465636,
+        46.62762899224711,
+        45.705441286639264,
+        44.89830838341591
+      ],
+      "errors": [
+        0.005825953017012719,
+        0.009096969745192696
+      ],
+      "mape": 0.0074614613811027075
+    },
+    "Candidate": {
+      "tokens": [
+        "100000",
+        "Re",
+        "/",
+        "56395",
+        "10000",
+        "/",
+        "*",
+        "399112",
+        "10000",
+        "/",
+        "+"
+      ],
+      "origin": "Existing basic fit",
+      "predictions": [
+        50.6234715309522,
+        48.8725380885762,
+        47.629953579408756,
+        46.70734009068758,
+        45.982934103316786,
+        45.4022175918705
+      ],
+      "errors": [
+        0.00021000569597418028,
+        0.002024276903275668
+      ],
+      "mape": 0.0011171412996249241,
+      "qualified": true,
+      "penalty": 0.005,
+      "credit": 99.38884444068732
+    }
+  }
+}
+, $=id=>document.getElementById(id), line=(a,b)=>'<div class="row line">'+a+'<b>'+b+'</b></div>',flow=$('flow'),point=$('point'),model=$('model')
+function draw(i){
+flow.value=point.value=i;let rows=data.rows,m=data.models[model.value],q=j=>rows[j].raw.Q_m3_s*1000,h=j=>rows[j].raw.Hin_m-rows[j].raw.Hout_m,p=j=>h(j)*m.predictions[j]/rows[j].K,x=j=>44+480*(q(j)-q(0))/(q(5)-q(0)),y=v=>225-(v-2)*36
+$('rate').textContent=q(i).toFixed(2)+' L/s'
+$('stats').innerHTML='<small>'+ (i>3?'Held out':'Training')+' / '+q(i).toFixed(4)+' L/s</small>'+line('Measured',h(i).toFixed(4)+' m')+line('Prediction',p(i).toFixed(4)+' m')+line('Absolute error',Math.abs(h(i)-p(i)).toFixed(4)+' m')
+$('chart').innerHTML='<rect x="388" y="10" width="165" height="222" fill="#143234"/>'+[2,3,4,5,6,7].map(v=>'<path stroke="#314245" d="M35 '+y(v)+'h518"/><text fill="#abc" x="8" y="'+(y(v)+4)+'">'+v+'</text>').join('')+'<polyline fill="none" stroke="#86ffd1" stroke-width="3" points="'+rows.map((_,j)=>x(j)+','+y(p(j))).join(' ')+'"/>'+rows.map((_,j)=>'<g style="cursor:pointer" onclick="draw('+j+')"><circle cx="'+x(j)+'" cy="'+y(h(j))+'" r="16" fill="transparent" stroke="'+(j==i?'#86ffd1':'none')+'"/><circle cx="'+x(j)+'" cy="'+y(h(j))+'" r="6" stroke="#071416" fill="white"/><text x="'+x(j)+'" y="255" text-anchor="middle" fill="#abc">'+q(j).toFixed(2)+'</text></g>').join('')}
+flow.oninput=point.oninput=e=>draw(+e.target.value);model.onchange=()=>draw(+flow.value);draw(4)
+$('results').innerHTML='<small>Miner / qualified / proposed</small>'+line('Search','8/8 · 50.0004%')+line('Relative','8/8 · 49.9996%')+line('Basic','0/8 · 0%')+line('Constant','0/8 · 0%')
+function simulate(){let n=+$('count').value,r=.49999620614477347;$('number').textContent=n+' extra copies · offline replay';$('bars').innerHTML=['Original policy','Shared budget'].map((label,i)=>{let v=100*r/(1+(i?0:n)*(1-r));return line(label,v.toFixed(4)+'%')+'<div class=bar><div style="width:'+v+'%;background:'+(i?'#86ffd1':'#ffac84')+'"></div></div>'}).join('')}
+$('count').oninput=simulate;simulate()
+</script>
+<script>
+const c=document.querySelector('.labflow canvas'),ctx=c.getContext('2d'),sin=Math.sin,cos=Math.cos
+let flowVisible=false,heroVisible=false;const visibility=new IntersectionObserver(entries=>{for(const e of entries){if(e.target===c)flowVisible=e.isIntersecting;else heroVisible=e.isIntersecting}});visibility.observe(c);visibility.observe($("sculpt"));let t=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,last=0
+function resize(){let d=Math.min(1.65,devicePixelRatio);c.width=c.clientWidth*d;c.height=c.clientHeight*d;ctx.setTransform(c.width/900,0,0,c.height/630,0,0);render()}
+function pos(u,a,r=1){
+let k=175-114*Math.exp(-((u-.57)**2)*32)+14*sin(9*u+t),b=a+1.4*u+.11*sin(6*u+t)
+return [900*u+cos(b)*k*.37*r,326+113*cos(u*4.9-.3)+27*sin(8*u+t)+sin(b)*k*r+cos(b)*k*.18*r]}
+let sparks=Array.from({length:innerWidth<650?460:950},()=>[Math.random(),Math.random()*6.28,Math.sqrt(Math.random()),Math.random()])
+function render(){
+ctx.clearRect(0,0,900,630);ctx.globalCompositeOperation='lighter'
+let grad=ctx.createLinearGradient(60,0,870,0);grad.addColorStop(0,'#157186');grad.addColorStop(.48,'#45ffbf');grad.addColorStop(.7,'#49e6dc');grad.addColorStop(1,'#2469db')
+ctx.strokeStyle=grad
+for(let j=0;j<78;j++){ctx.beginPath();ctx.globalAlpha=.14+.18*(j%4===0);ctx.lineWidth=.9;for(let i=0;i<=102;i++){ctx.lineTo(...pos(i/90,j*6.283/78))}ctx.stroke()}
+for(let j=0;j<51;j+=2){let u=j/45;ctx.beginPath();ctx.globalAlpha=j%5===0?.46:.13;for(let i=0;i<=64;i++)ctx.lineTo(...pos(u,i*.098175));ctx.stroke()}
+for(let [x,a,r,w] of sparks){let u=(x+t*.14*(1.35-.46*r*r))%1.16;ctx.globalAlpha=.15+.8*w;ctx.lineWidth=.6+w*1.5;ctx.beginPath();ctx.moveTo(...pos(u,a,r));ctx.lineTo(...pos(u+.002+w*w*.024,a,r));ctx.stroke()}
+ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
+function frame(now){if(!paused&&flowVisible&&now-last>16){t+=Math.min(60,now-last)*.00045*(1+.27*flow.value);last=now;render()}requestAnimationFrame(frame)}
+function label(){$('pause').textContent=paused?'▶︎':'Ⅱ';$('pause').ariaLabel=paused?'Play animation':'Pause animation'}
+$('pause').onclick=()=>{paused=!paused;label()};label();new ResizeObserver(resize).observe(c);resize();requestAnimationFrame(frame)
+</script><script>
+const nav=document.querySelector('nav'),menuBtn=$('menu')
+document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&e.target!==menuBtn){closeNav();nav.classList.remove('show');menuBtn.ariaExpanded=false}})
+function closeNav(){document.querySelectorAll('.open').forEach(p=>{p.classList.remove('open');p.firstChild.ariaExpanded=false})}
+document.addEventListener('click',e=>{const b=e.target.closest('button'),pop=b?.closest('.pop'),on=pop?.classList.contains('open');closeNav();if(pop&&!on){pop.classList.add('open');b.ariaExpanded=true}
+if(!pop){menuBtn.ariaExpanded=nav.classList.toggle('show',b===menuBtn&&!nav.classList.contains('show'))}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();nav.classList.remove('show');menuBtn.ariaExpanded=false}})
+const art=$('sculpt'),g=art.getContext('2d'),motion=$('motion')
+let idle=matchMedia('(prefers-reduced-motion: reduce)').matches,angle=0,tilt=0,aim=0,pitch=0,clock=0,prev=0
+function icon(){motion.ariaLabel=idle?'Play 3D motion':'Pause 3D motion';motion.innerHTML='<svg viewBox="0 0 20 20"><path fill="#063831" d="'+(idle?'M4 2L18 10 4 18Z':'M4 3h4v14H4ZM12 3h4v14h-4Z')+'"/></svg>'}
+motion.onclick=()=>{idle=!idle;icon()};icon()
+art.onpointermove=e=>{if(idle||e.pointerType==='touch')return;let b=art.getBoundingClientRect();aim=(e.clientX-b.left)/b.width-.5;pitch=(e.clientY-b.top)/b.height-.5}
+art.onpointerleave=()=>{aim=pitch=0}
+function fit(){let k=Math.min(1.65,devicePixelRatio);art.width=art.clientWidth*k;art.height=art.clientHeight*k;paint()}
+function paint(){
+let s=Math.min(art.width/680,art.height/560);g.resetTransform();g.clearRect(0,0,art.width,art.height);g.translate(art.width*(innerWidth<=950?.5:.55),art.height*.47);g.scale(s,s)
+g.save();g.translate(0,245);g.scale(1,.12);let shadow=g.createRadialGradient(0,0,0,0,0,230);shadow.addColorStop(0,'#004d4044');shadow.addColorStop(1,'#004d4000');g.fillStyle=shadow;g.fillRect(-240,-240,480,480);g.restore()
+let a=.59+.21*sin(clock)+angle*.85,b=-.26+.1*cos(clock)+tilt*.54
+function project(x,y,z){let u=x*cos(a)+z*sin(a),v=z*cos(a)-x*sin(a),r=1100/(1100+v*cos(b)+y*sin(b));return [u*r,(y*cos(b)-v*sin(b))*r+10*sin(clock)]}
+for(let i=4;i>=0;i--){
+let z=(i-2)*(53+9*sin(clock*1.3)),rot=.11+i*.085*sin(clock*1.2+.7)-.15*i/4
+function triangle(r,h){let p=[];for(let j=0;j<3;j++){let q=j*2.094395+rot;p.push(project(r*sin(q),-r*cos(q)+25,h))}
+let mix=(j,k)=>p[j].map((x,l)=>x*.83+p[k][l]*.17)
+g.moveTo(...mix(0,2));for(let j=0;j<3;j++){g.quadraticCurveTo(...p[j],...mix(j,(j+1)%3));g.lineTo(...mix((j+1)%3,j))}g.closePath()}
+function ramp(colors){let fill=g.createLinearGradient(-195,-170,190,175);colors.forEach((c,j)=>fill.addColorStop(j/(colors.length-1),c));return fill}
+let edge=ramp(['#01372e','#00aa86','#074538','#5efaca','#027b61','#00261e','#2ed8ad','#004835'])
+let face=ramp(i===0?['#039875','#68ffe0','#00c799','#008569','#18e0ac','#007960']:['#013930','#72ffdb','#00ad8c','#005749','#5cffe2','#027360'])
+for(let j=22;j>=0;j-=2){g.beginPath();triangle(249,z+j);triangle(144,z+j);g.fillStyle=j?edge:face;g.fill('evenodd');g.lineWidth=j?.9:1.6;g.strokeStyle=j?edge:'#beffed';g.stroke()}
+}
+}
+function anim(ms){if(!idle&&ms-prev>12&&heroVisible){clock+=Math.min(ms-prev,50)*.00085;let blend=1-Math.exp(-Math.min(ms-prev,50)/110);angle+=(aim-angle)*blend;tilt+=(pitch-tilt)*blend;prev=ms;paint()}requestAnimationFrame(anim)}fit();new ResizeObserver(fit).observe(art);requestAnimationFrame(anim)
+</script>
+</html>
