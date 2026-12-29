@@ -20,6 +20,10 @@ python replay760.py
 
 No wallet required. Add `--chain` for the historical testnet checks. Run `python ready760.py` separately for current network status. [See the signed trial](#reproduce-the-independent-trial).
 
+## Acknowledgements
+
+Thank you to [@KOL2016](https://github.com/KOL2016), creator of [Subnet Red Team Kit](https://github.com/KOL2016/subnet-red-team-kit), for testing our setup instructions and running Relative in [AXIOM’s first independent testnet trial](#reproduce-the-independent-trial). Their clock diagnostics helped us investigate a signed-request failure. They also helped refine the duplicate-submission test and added a cross-coldkey regression scenario to [SRTK v0.5.0](https://github.com/KOL2016/subnet-red-team-kit/releases/tag/v0.5.0).
+
 ## Release history
 
 **v2.9 [Subnet economics](https://axiom-760.vercel.app/economics.html)** compares a dated burn report with approximate issuance. Explore a configurable proportional reserve reduction in a simplified fee-free constant-product pool. The example does not use live reserves or provide trade quotes. Run `node test_economics29.cjs` from the repository root to verify the calculator. No validator or wallet changes.
