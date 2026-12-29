@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AXIOM · Validator status</title>
+<style>
+*{box-sizing:border-box}body{background:#0a151c;color:#edfaf6;font:17px/1.55 system-ui;margin:6vh auto;padding:0 6%;max-width:1130px}a,small{color:#7af0c4}a{display:inline-flex;gap:12px;align-items:center}header{display:flex;justify-content:space-between;align-items:center}header a{text-decoration:none;font-weight:800;letter-spacing:.18em}small,dt{font:14px/1.55 monospace}h1{font-size:clamp(38px,6vw,72px);letter-spacing:-.05em;margin:9vh 0 0}p,dt{color:#acc3cb}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}dl div{padding:22px;background:#10242c;border-radius:16px;border:1px solid #23414a}dd{font-weight:650;font-size:23px;margin:6px 0 0}#message{color:#ffd79d}footer{margin-top:50px;border-top:1px solid #29434d}img{width:36px}
+</style>
+<header><a href="/"><img alt="" src="/axiom.svg">AXIOM</a><small>TESTNET / 760</small></header>
+<h1>Validator status</h1>
+<p id="message" role="status">Checking for a recent observation…</p><dl id="metrics"></dl>
+<footer><p>Operator snapshots every 15 minutes when reporting is enabled. After 30 minutes the reading is stale. Active means the chain marked the validator active at that block. Registration alone does not show who answered a round.</p>
+<p>Qualification counts show tasks passed by each respondent in the last local run, sorted lowest first. The next round block is an estimate. The 24-hour sample count excludes gaps and does not measure continuous uptime.</p>
+<a href="https://github.com/jj199-lab/axiom/blob/main/CONTINUITY.md">Verify from the testnet ↗</a></footer>
+<script>
+const note=document.querySelector('#message'), grid=document.querySelector('#metrics');
+async function update(){
+ try{
+ const r=await fetch('https://raw.githubusercontent.com/jj199-lab/axiom/validator-status/health760.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});
+ if(!r.ok)throw Error();
+ const d=await r.json(),age=Date.now()/1000-d.checked;
+ if(!Number.isFinite(age)||age< -60||!Number.isInteger(d.block))throw Error();
+ const stale=age>1800;
+ note.textContent=(stale?'Stale snapshot · current state unknown':'Last observation')+' · '+new Date(d.checked*1000).toUTCString();
+ note.style.color=stale?'#ffd79d':'#7af0c4';
+ const rows={'Validator at snapshot':d.active?'Active':'Inactive','Permit':d.permit?'Granted':'Missing','Finalized block':d.block,'Last weight update':d.last_update,'Blocks to cutoff':Math.max(0,d.remaining),'Registered UIDs':d.registered,'Pending commits':d.pending,'Worker mode':d.mode,'Cycle':d.phase,'Estimated next block':d.next_block_estimate,'External owners in run':d.external,'Tasks passed / 8':d.qualified?.join(' · '),'Last verified transaction':d.verified_tx,'Active samples / 24 h':d.samples.filter(x=>x[1]).length+' of '+d.samples.length};
+ grid.replaceChildren();
+ for(const [k,v] of Object.entries(rows)){let box=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v??'Unknown';box.append(a,b);grid.append(box)}
+ }catch{grid.replaceChildren();note.style.color='#ffd79d';note.textContent='No verified recent feed available. Current validator state is unknown.'}
+}
+update();setInterval(update,60000)
+</script></html>

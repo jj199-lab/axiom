@@ -7,6 +7,8 @@
 
 Can an equation fitted at low flow predict high-flow losses? AXIOM compares competing equations on withheld inputs. The independent pressure round used simulated data and previewed weights. Public experimental studies are separate, offline and visible to miners.
 
+[Validator 3.1 setup](CONTINUITY.md) · [Testnet status](https://axiom-760.vercel.app/status.html)
+
 ## Replay
 
 From the repository root on Linux or WSL with Python 3.12 installed, run
