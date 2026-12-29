@@ -1,0 +1,52 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Research lab · AXIOM</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f8f6;color:#102924;font:17px/1.5 system-ui;margin:0 auto;padding:24px 5% 80px;max-width:1130px}header,section{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{margin-bottom:58px}a,summary{color:#126357;cursor:pointer}header a:first-child{background:#102924;color:white;padding:9px 16px;display:flex;gap:10px;border-radius:25px;font-weight:800;text-decoration:none;letter-spacing:3px}small{font:13px monospace;letter-spacing:1px;color:#186458}h1{font-size:clamp(38px,6vw,70px);line-height:1.04;letter-spacing:-.055em;margin:16px 0}p{max-width:710px}article{padding:clamp(14px,3vw,36px);background:white;border:1px solid #d9e3dd;border-radius:24px;margin:32px 0}select,button{font:inherit;padding:10px;border:1px solid #aac3ba;border-radius:12px;background:white;color:inherit;max-width:100%}button{cursor:pointer;background:#bcf6dd}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right}td,th{padding:12px 4px;border-bottom:1px solid #e8edeb}td:first-child,th:first-child{text-align:left}#bars div{height:7px;background:#20806c;border-radius:6px}details{overflow:auto;margin-top:24px}#status{color:#92411e}#bars{margin:24px 0}footer{font-size:15px}
+</style>
+<header><a href="/"><img width=26 src="/axiom.svg" alt="">AXIOM</a><a href="/docs/#benchmarks">Docs ↗</a></header>
+<style>
+#hero{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:center}#stat{background:#102924;color:#a5f3d1;border-radius:26px;padding:26px}#stat strong{display:block;font-size:clamp(42px,6vw,74px);letter-spacing:-3px}#plot{width:100%;display:block}button[aria-pressed=true]{background:#102924;color:white}button{background:#edf5f1;font-size:15px}#stage{display:flex;gap:4px}#stage button{padding:10px 13px}#legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}#legend b{border-bottom:3px solid;padding-bottom:3px}#box{overflow:auto}#choice{background:#ecf6ef;border-radius:14px;padding:16px;margin-top:20px;overflow-wrap:anywhere}#list button{padding:6px 10px}h2{letter-spacing:-.04em}tr{white-space:nowrap}td,th{padding:10px}#chart{margin:20px 0}footer{margin-top:28px} @media(max-width:680px){#hero{display:block}header{margin-bottom:32px}#stat strong{font-size:36px}#stat{padding:16px}section{gap:10px}#list{font-size:14px}}
+</style>
+<small>RESEARCH LAB &nbsp; / &nbsp; 01 &nbsp; · &nbsp; MODEL SELECTION</small>
+<div id=hero><div><h1>Does the early<br>leader hold up?</h1><p>Four methods. Three training sizes. The same high-range test points every time. See how more observations change the result.</p></div><div id=stat><strong id=count></strong>series changed leaders from early to full training</div></div>
+<article>
+<section><select aria-label="Experiment" id=series></select><div id=stage></div></section>
+<div id=summary aria-live=polite></div>
+<div id=chart><small>MEAN ABSOLUTE PERCENTAGE ERROR (%) ↓ &nbsp; / &nbsp; LOWER LEFT IS BETTER</small><svg id=plot role=img aria-label="Average absolute percentage error versus median CPU fit time"></svg><div id=legend></div></div>
+<p>Each point shows one fit strategy. CPU time uses a logarithmic scale. A crossed point falls outside physical bounds. Points can overlap.</p>
+<div id=box><table id=list></table></div><div id=choice></div>
+<details><summary>Inspect the measurements</summary><div id=values></div></details>
+</article>
+<section><a href="/benchmarks.html">Experimental data ↗</a><a href="https://github.com/jj199-lab/axiom/blob/main/RESEARCH.md">Reproduce the study ↗</a><a href="/research26.json" download>Download JSON ↓</a></section>
+<footer><p id=note>Loading experiment…</p><p>Public data can be seen by miners. This study compares fits on known data and cannot establish discovery. No subnet weights changed.</p></footer>
+<script>
+const $=id=>document.getElementById(id), pct=x=>(x*100).toFixed(3)+'%', fmt=x=>Number(x.toPrecision(6));
+let runs, stage=0, selected='Power';
+const colors=['#125da9','#bc5119','#8054ba','#008065'];
+function render(){
+ const i=+$('series').value, r=runs[i+stage], entries=Object.entries(r.models);
+ $('stage').innerHTML=['Early','Middle','Full'].map((s,j)=>'<button aria-pressed="'+(stage===j)+'" onclick="stage='+j+';render()">'+s+'</button>').join('');
+ $('summary').innerHTML='<h2>'+(r.leaders.length?r.leaders.join(' + ')+(r.leaders.length>1?' tie':' leads'):'No physically valid fit')+'</h2>'+r.train.length+' training points · '+r.held.length+' held out · '+(r.series==='pump'?'Flow (dm³/s) → head (m)':r.series.startsWith('VLE')?'Liquid → vapor mole fraction':'Reynolds number → '+(r.series.startsWith('Nu')?'Nusselt number':'friction factor'));
+ const w=Math.max(248,$('chart').clientWidth),h=255, max=Math.ceil(Math.max(...entries.map(([,m])=>m.mape))*125)/100;
+ const times=entries.map(([,m])=>Math.log10(m.us)),lo=Math.floor(Math.min(...times)),hi=Math.ceil(Math.max(...times)),X=v=>45+(w-72)*(v-lo)/(hi-lo),Y=v=>195-170*v/max;
+ let svg='';
+ for(let k=0;k<=4;k++){let v=max*k/4,y=Y(v);svg+='<path stroke="#dae5df" d="M45 '+y+'H'+(w-18)+'"/><text x="38" y="'+(y+4)+'" text-anchor="end">'+Number((v*100).toFixed(2))+'</text>'}
+ for(let k=lo;k<=hi;k++)svg+='<text text-anchor="middle" x="'+X(k)+'" y="216">'+(k>=3?10**(k-3)+'k':10**k)+'</text>';
+ svg+='<text x="'+w/2+'" y="246" text-anchor="middle">Median CPU fit time (µs)</text>';
+ $('plot').setAttribute('viewBox','0 0 '+w+' '+h);
+ $('plot').innerHTML='<g font-size="11" fill="#436156">'+svg+'</g>'+entries.map(([k,m],j)=>'<g transform="translate('+X(times[j])+' '+Y(m.mape)+')" onclick="selected=\''+k+'\';render()" style="cursor:pointer"><title>'+k+' '+pct(m.mape)+'</title><circle r="7" fill="'+colors[j]+'"/>'+(m.valid?'':'<path stroke="white" d="M-4 -4L4 4M-4 4L4 -4"/>')+(k===selected?'<circle r="11" stroke="'+colors[j]+'" fill="none"/>':'')+'</g>').join('');
+ $('legend').innerHTML=entries.map(([k],j)=>'<b style="border-color:'+colors[j]+'">'+k+'</b>').join('');
+ $('list').innerHTML='<tr><th>Inspect<th>Mean error<th>Worst error<th>CPU (µs)<th>Result</tr>'+entries.map(([k,m])=>'<tr><td><button aria-pressed="'+(k===selected)+'" onclick="selected=\''+k+'\';render()">'+k+'</button><td>'+pct(m.mape)+'<td>'+pct(m.worst)+'<td>'+m.us.toFixed(2)+'<td>'+(!m.valid?'Invalid':m.qualified===undefined?'Baseline':m.qualified?'Qualified':'No credit')+'</tr>').join('');
+ const m=r.models[selected];
+ $('choice').innerHTML='<b>'+selected+' · '+(m.length?'postfix expression':'normalized fit')+'</b><p>'+(m.length?m.fit.join(' ')+'<br>a = '+(r.inverse?'1/u':'u')+', b = c = 1':fmt(m.fit[0])+(selected==='Linear'?' + '+fmt(m.fit[1])+' × u':' × u ^ '+fmt(m.fit[1])))+'</p>u = input / '+r.scale[0]+'. Multiply the result by '+r.scale[1]+'.';
+ $('values').innerHTML='<p>Training (input → response)</p>'+r.train.map(t=>t.join(' → ')).join(' · ')+'<table><tr><th>Held input<th>Observed<th>'+selected+'</tr>'+r.held.map(([x,y],j)=>'<tr><td>'+x+'<td>'+y+'<td>'+fmt(m.predicted[j])+'</tr>').join('')+'</table>';
+}
+fetch('/research26.json').then(r=>r.json()).then(d=>{
+ runs=d.runs;let n=0,changes=0;
+ for(let i=0;i<runs.length;i+=3){
+ let a=runs[i],c=runs[i+2];$('series').add(new Option(a.series,i));
+ if(a.leaders.length&&c.leaders.length){n++;if(!a.leaders.some(k=>c.leaders.includes(k)))changes++}}
+ $('count').textContent=changes+' / '+n;
+ $('note').textContent='A change means the early and full leaders share no method. Two series lacked valid comparisons. Lowest valid error determines the leader. Miner credit also requires beating both baselines and staying within 5% on every test point. Nine CPU measurements per fit on '+d.system+' '+d.cpu+', Python '+d.python+'. Timings vary by machine.';
+ $('series').value=runs.findIndex(r=>r.series==='friction-polygon-10');$('series').onchange=render;window.onresize=render;render();
+}).catch(e=>{$('note').textContent='Unable to load results. Reload or download the JSON.';console.error(e)});
+</script></html>
