@@ -1,0 +1,34 @@
+[Unit]
+Description=AXIOM testnet 760 reference validator
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/axiom760/enable-testnet-signing
+
+[Service]
+Type=simple
+User=axiom760
+Group=axiom760
+Environment=HOME=/var/lib/axiom760
+Environment=PATH=/opt/axiom760/venv/bin:/usr/bin:/bin
+Environment=NO_COLOR=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+WorkingDirectory=/opt/axiom760/app
+ExecStart=/usr/bin/env /opt/axiom760/venv/bin/python -u continuous760.py --watch --submit-testnet-760
+Restart=on-failure
+RestartSec=60
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/axiom760/.local/state/axiom760 /opt/axiom760/app/cycles
+ReadOnlyPaths=/var/lib/axiom760/.bittensor
+
+[Install]
+WantedBy=multi-user.target
