@@ -1,8 +1,12 @@
 <img src="assets/axiom.svg" alt="AXIOM" width="78">
 
-# AXIOM 2.4 · A read-only validator for engineering models
+# AXIOM 2.5 · A read-only validator for engineering models
 
 [Open the hosted lab](https://axiom-760.vercel.app) · [Watch the 67-second captioned demo](AXIOM-v2.3-demo.mp4)
+
+[Explore experimental data](https://axiom-760.vercel.app/benchmarks.html) · [Reproduce the benchmark and review licenses](BENCHMARKS.md)
+
+**v2.5** adds 170 published response pairs across 17 series. Search qualified on 0 of 17 against both baselines and the physical and error checks. Public data is visible to miners, so this tests the pipeline and cannot prove discovery. Run `python benchmark25.py` after setup. The operator and subnet scoring are unchanged.
 
 AXIOM is a Bittensor testnet subnet where miners compete to build engineering models that generalize to unseen operating conditions. Validators score their predictions and propose weights based on performance.
 
