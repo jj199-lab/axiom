@@ -1,8 +1,26 @@
 <img src="assets/axiom.svg" alt="AXIOM" width="78">
 
-# AXIOM 2.9 · A read-only validator for engineering models
+# AXIOM 3.0 · Engineering equation verification
 
-[Open the hosted lab](https://axiom-760.vercel.app) · [Watch the 67-second captioned demo](AXIOM-v2.3-demo.mp4)
+**Build a Subnet · Bittensor testnet 760**  
+[Guided demo](https://axiom-760.vercel.app/?tour=1) · [72-second captioned video](AXIOM-v3-demo.mp4) · [Pitch and pilot plan](PITCH.md)
+
+Can an equation fitted at low flow predict high-flow losses? AXIOM compares competing equations on withheld inputs. The independent pressure round used simulated data and previewed weights. Public experimental studies are separate, offline and visible to miners.
+
+## Replay
+
+From the repository root on Linux or WSL with Python 3.12 installed, run
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python replay760.py
+```
+
+No wallet required. Add `--chain` for the historical testnet checks. Run `python ready760.py` separately for current network status. [See the signed trial](#reproduce-the-independent-trial).
+
+## Release history
 
 **v2.9 [Subnet economics](https://axiom-760.vercel.app/economics.html)** compares a dated burn report with approximate issuance. Explore a configurable proportional reserve reduction in a simplified fee-free constant-product pool. The example does not use live reserves or provide trade quotes. Run `node test_economics29.cjs` from the repository root to verify the calculator. No validator or wallet changes.
 

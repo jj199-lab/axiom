@@ -25,11 +25,21 @@ def stages(report):
     return {'manifest':{k:report[k] for k in fields},
             'sealed':{k:report[k] for k in fields+['seals','barrier']}}
 
+ARCHIVE_PIN = 'a10751fd36e8c6d2b4522c859e17f83b0ea0316f70c2f4643649c3caa5fdc52e'
+ARCHIVE_ROOT = Path(__file__).resolve().parent
+ARCHIVE = ARCHIVE_ROOT/'evidence'/'independent'/(ARCHIVE_PIN[:16]+'.report.json')
+
+
 def bundle(path,expected=None):
     require(path.name.endswith('.report.json'),'Supply a .report.json file')
+    archived = path.resolve() == ARCHIVE
+    if archived and expected is None:
+        expected = ARCHIVE_PIN
     r=contest.file_json(path)
     for stage,wanted in stages(r).items():
         source=path.with_name(path.name.removesuffix('.report.json')+'.'+stage+'.json')
+        if archived:
+            source = ARCHIVE_ROOT/'commitments'/(ARCHIVE_PIN+'.'+stage+'.json')
         require(digest(contest.file_json(source))==digest(wanted),stage+' differs from report')
     require(contest.verify(r,expected),'Incomplete round')
     return r
