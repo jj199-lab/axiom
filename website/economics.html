@@ -1,0 +1,55 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Subnet economics · AXIOM</title><link rel=icon href=/axiom.svg>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#091114;color:#eef7f4;--mint:#89ffd2;--line:#284044;--soft:#abc4c6;font:16px/1.5 system-ui;width:min(1120px,92%);padding-bottom:60px;font-variant-numeric:tabular-nums}header,nav,.row,.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--line);margin-bottom:46px}a{color:var(--mint);text-underline-offset:4px}header a{color:inherit;text-decoration:none}.brand{font-weight:800;letter-spacing:4px;font-size:20px}img{filter:brightness(1.65)}small{font:12px/1.6 monospace;color:var(--mint);letter-spacing:1px}h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,6vw,74px);line-height:1.07;letter-spacing:-.06em;margin:16px 0}h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.04em}p{color:var(--soft);max-width:740px;margin:12px 0}article,details{background:#101e22;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);min-width:0}section{margin-top:36px}.split{display:grid;grid-template-columns:1fr 1.35fr;gap:18px;margin:18px 0}.split>div{min-width:0}strong{display:block;font-size:clamp(29px,4vw,45px);letter-spacing:-.04em;line-height:1.2;margin:8px 0}.metric{background:linear-gradient(120deg,#163934,#102226)}#bar{display:flex;gap:4px;margin:20px 0 10px;height:22px}#bar i{background:var(--mint);border-radius:6px}#bar i+i{background:#90aaf9}.soft,article p,details,footer{color:var(--soft);font-size:14px}button,input,select{color:inherit;font:inherit;min-width:0;border:1px solid #416062;border-radius:11px;background:#0b1619;padding:10px 12px}button,select,summary{cursor:pointer}button:hover,button:focus-visible,input:focus,select:focus{border-color:var(--mint)}label{display:block;margin:12px 0;font-size:14px;color:var(--soft)}input,select{width:100%;margin-top:5px;color:white}input[type=range]{accent-color:var(--mint);padding:0}output{float:right;color:var(--mint)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{min-width:0}#error{color:#ffba8a}svg{width:100%;display:block}table{width:100%;text-align:right;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:10px 4px;white-space:nowrap}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}.blue{color:#90aaf9}.green,summary{color:var(--mint)}footer{margin-top:28px}#status{overflow-wrap:anywhere}#results[hidden]{display:none}@media(max-width:750px){.split{grid-template-columns:1fr}header{font-size:14px;margin-bottom:30px}.brand{font-size:16px;gap:8px}.row{gap:8px}table{font-size:12px}}
+</style>
+<header><a class=brand href="/"><img width=32 src=/axiom.svg alt="">AXIOM</a><nav><a href="/atlas.html">Atlas</a><a href="/docs/#economics">Docs ↗</a></nav></header>
+<main><small>ECONOMICS / BITTENSOR MAINNET</small>
+<h1>Same price. Less liquidity.</h1><p>Remove the same percentage of TAO and alpha from a pool and their ratio stays the same. Try the same trade in the smaller pool to see how execution changes.</p>
+<section><small>01 / HISTORICAL SNAPSHOT · 27 DEC 2026</small>
+<div class=split><article class=metric><h3>Reported TAO burned</h3><strong>11,147 TAO</strong><p>From 16 December to 27 December at 11:21 UTC, according to BSCN. The last 24 hours accounted for 1,067 TAO.</p><a href="https://pinews.bsc.news/en/news/bittensor-tao-10000-burned">Read the report ↗</a></article>
+<article><h3>Estimated daily supply change</h3><strong>+2,554 TAO</strong><div id=bar aria-hidden=true><i style="flex:1046"></i><i style="flex:2554"></i></div><div class="row soft"><span class=green>29.06% offset</span><span class=blue>70.94% remaining</span></div><p>Approximate issuance of 3,600 TAO per day minus the reported seven-day average burn of 1,046. This comparison excludes other supply changes.</p></article></div></section>
+<section><div class=row><small>02 / HYPOTHETICAL POOL</small><button id=reset>Reset example</button></div><h2>What would the same trade return?</h2>
+<div class=split><article><h3>Starting reserves</h3><form id=inputs>
+<div class=two><label>TAO<input id=t type=number min=1 max=1000000000 step=any required value=10000></label><label>Alpha<input id=a type=number min=1 max=1000000000 step=any required value=1000000></label></div>
+<label>Annual removal <output id=rLabel for=r></output><input id=r type=range min=0 max=50 step=.5 value=18></label>
+<label>Elapsed days <output id=dLabel for=d></output><input id=d type=range min=0 max=365 value=365></label>
+<label>Direction<select id=side><option value=buy>Buy alpha with TAO</option><option value=sell>Sell alpha for TAO</option></select></label>
+<label><span id=units>Input in TAO</span><input id=size type=number min=0 max=1000000000 step=any required value=100></label>
+<p id=error role=alert></p><p>Changing direction converts the input at the initial spot price. Illustrative reserves and rate. No wallet, live quote or transaction. Reserves must be 1 to 1 billion. Input may be zero.</p></form></article>
+<article><div id=results><small id=metric></small><div id=status aria-live=polite></div>
+<div class="row soft"><span class=blue>● Starting pool</span><span class=green>● Reduced pool</span></div>
+<svg id=chart role=img aria-label="Average execution price impact by trade size"></svg>
+<div class=scroll><table><thead><tr><th>Metric<th>Start<th>After removal</tr></thead><tbody id=values></tbody></table></div>
+<p id=impact></p></div></article></div></section>
+<details><summary>How the calculator works</summary>
+<p>The protocol specification describes a configurable tax on non-root pool reserves. The 18% preset is an example. With annual fraction r, both balances retain (1 − r) raised to days / 365. The model assumes a constant rate and ignores integer rounding, inflows, emissions and intervening trades.</p>
+<p>For a simplified constant-product pool, output equals output reserve × input / (input reserve + input). The spot price is TAO divided by alpha before trading. Impact is the absolute percentage change from spot to average execution price in TAO per alpha. A zero input uses the limiting spot price.</p>
+<p>Real execution may differ due to liquidity distribution, fees and chain rules. This model does not simulate any specific subnet or forecast returns. Market caps in Atlas are not reserve balances.</p></details></main>
+<footer><nav><a href="https://preview.bittensor.com/docs/lending/SPEC-v2.3">Pool tax specification · item 55 ↗</a><a href="https://www.bittensor.com/docs/concepts/emissions">Emission schedule ↗</a><a href="/atlas.html">Explore subnets →</a></nav></footer>
+<script src="/economics.js"></script>
+<script>
+const $=id=>document.getElementById(id),num=id=>$(id).valueAsNumber;
+const fmt=x=>x!==0&&(Math.abs(x)<.00001||Math.abs(x)>=1e9)?x.toExponential(3):x.toLocaleString('en-US',{maximumSignificantDigits:7}),pct=x=>fmt(x*100)+'%';
+function draw(){
+ $('rLabel').value=num('r')+'%';$('dLabel').value=num('d');
+ const side=$('side').value,buy=side==='buy',unit=buy?'TAO':'alpha',out=buy?'alpha':'TAO';
+ $('units').textContent='Input in '+unit;
+ const invalid=!$('inputs').checkValidity();$('results').hidden=invalid;$('error').textContent=invalid?'Enter values within the stated limits.':'';
+ if(invalid)return;
+ const size=num('size'),args=[num('t'),num('a'),num('r'),num('d')],s=simulate(...args,size,side),b=s.before,c=s.after;
+ $('metric').textContent='OUTPUT AFTER REMOVAL · '+out.toUpperCase();
+ $('status').innerHTML='<strong>'+fmt(c.output)+'</strong><p>'+fmt(b.output-c.output)+' '+out+' less than the original pool. Both start at '+fmt(s.spot)+' TAO per alpha.</p>';
+ $('values').innerHTML=[['TAO reserve','tao'],['Alpha reserve','alpha'],['Output ('+out+')','output'],['Average price','average'],['Price impact','impact']].map(([label,k])=>{let f=k==='impact'?pct:fmt;return '<tr><td>'+label+'<td>'+f(b[k])+'<td>'+f(c[k])+'</tr>'}).join('');
+ $('impact').textContent='Removed '+fmt(b.tao-c.tao)+' TAO and '+fmt(b.alpha-c.alpha)+' alpha. The graph shows price impact against input in '+unit+'.';
+ const w=Math.max(240,$('chart').clientWidth),ymax=c.impact||.01,x=v=>12+v*(w-26),y=v=>146-108*v/ymax;
+ let svg='<g fill="#abc4c6" font-size="12"><text x="12" y="19">'+pct(ymax)+' impact</text><text x="12" y="166">0</text><text text-anchor="end" x="'+(w-14)+'" y="166">'+fmt(size)+' '+unit+'</text></g><path d="M12 38H'+(w-14)+'M12 146H'+(w-14)+'" stroke="#395359"/>';
+ for(const [k,color] of [['before','#90aaf9'],['after','#89ffd2']]){
+ const points=Array.from({length:65},(_,i)=>x(i/64)+','+y(simulate(...args,size*i/64,side)[k].impact));
+ svg+='<polyline points="'+points.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+(k==='before'?5:2.5)+'"/><circle cx="'+x(1)+'" cy="'+y(s[k].impact)+'" r="4" fill="'+color+'"/>'}
+ $('chart').setAttribute('viewBox','0 0 '+w+' 180');$('chart').innerHTML=svg;
+}
+$('inputs').onsubmit=e=>e.preventDefault();
+$('inputs').oninput=e=>{if(e.target.id==='side'&&$('inputs').checkValidity()){
+ const a=num('a'),t=num('t');$('size').value=Number((num('size')*($('side').value==='buy'?t/a:a/t)).toPrecision(10))}draw()};
+$('reset').onclick=()=>{$('inputs').reset();draw()};window.onresize=draw;draw();
+</script></html>

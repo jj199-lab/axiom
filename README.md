@@ -1,8 +1,10 @@
 <img src="assets/axiom.svg" alt="AXIOM" width="78">
 
-# AXIOM 2.8 · A read-only validator for engineering models
+# AXIOM 2.9 · A read-only validator for engineering models
 
 [Open the hosted lab](https://axiom-760.vercel.app) · [Watch the 67-second captioned demo](AXIOM-v2.3-demo.mp4)
+
+**v2.9 [Subnet economics](https://axiom-760.vercel.app/economics.html)** compares a dated burn report with approximate issuance. Explore a configurable proportional reserve reduction in a simplified fee-free constant-product pool. The example does not use live reserves or provide trade quotes. Run `node test_economics29.cjs` from the repository root to verify the calculator. No validator or wallet changes.
 
 **v2.8 [Subnet Atlas](https://axiom-760.vercel.app/atlas.html)** lets you search and compare 145 mainnet entries. [Snapshot](website/atlas.json) transcribed from Chain Ink (@0xchainink), 29 December 2026, citing TaoStats. USD figures are rounded historical estimates. Categories and summaries are editorial. IDs may be reassigned. AXIOM is shown separately on testnet. Run `python -m unittest test_atlas28` to check rank order, IDs and concentration.
 
