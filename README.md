@@ -1,8 +1,10 @@
 <img src="assets/axiom.svg" alt="AXIOM" width="78">
 
-# AXIOM 2.6 · A read-only validator for engineering models
+# AXIOM 2.7 · A read-only validator for engineering models
 
 [Open the hosted lab](https://axiom-760.vercel.app) · [Watch the 67-second captioned demo](AXIOM-v2.3-demo.mp4)
+
+**v2.7 [Adaptive miner](https://axiom-760.vercel.app/adaptive.html)** qualified on 2 of 17 public series, including a numerical near-tie on pump head. It lowered error on 6 of 15 comparable series. Search remains the default. [Offline replay and limitations](ADAPTIVE.md).
 
 **v2.6 [Research lab](https://axiom-760.vercel.app/research.html)** compares four methods at three training sizes. Five of 15 comparable series changed leaders. Two had no valid final fit. [Method and replay](RESEARCH.md). Timing is descriptive only.
 

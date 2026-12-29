@@ -1,0 +1,49 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Adaptive miner · AXIOM</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f8f6;color:#102924;font:17px/1.5 system-ui;margin:0 auto;padding:24px 5% 80px;max-width:1130px}header,section{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{margin-bottom:58px}a,summary{color:#126357;cursor:pointer}header a:first-child{background:#102924;color:white;padding:9px 16px;display:flex;gap:10px;border-radius:25px;font-weight:800;text-decoration:none;letter-spacing:3px}small{font:13px monospace;letter-spacing:1px;color:#186458}h1{font-size:clamp(38px,6vw,70px);line-height:1.04;letter-spacing:-.055em;margin:16px 0}p{max-width:710px}article{padding:clamp(14px,3vw,36px);background:white;border:1px solid #d9e3dd;border-radius:24px;margin:32px 0}select,button{font:inherit;padding:10px;border:1px solid #aac3ba;border-radius:12px;background:white;color:inherit;max-width:100%}button{cursor:pointer;background:#bcf6dd}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right}td,th{padding:12px 4px;border-bottom:1px solid #e8edeb}td:first-child,th:first-child{text-align:left}#bars div{height:7px;background:#20806c;border-radius:6px}details{overflow:auto;margin-top:24px}#status{color:#92411e}#bars{margin:24px 0}footer{font-size:15px}
+</style>
+<header><a href="/"><img width=26 src="/axiom.svg" alt="">AXIOM</a><a href="/docs/#adaptive">Docs ↗</a></header>
+<style>
+#strip{display:flex;gap:24px;flex-wrap:wrap;background:#102924;color:white;border-radius:20px;padding:24px;margin:28px 0}#strip b{color:#94faca;font-size:34px;display:block}#strip span{flex:1;min-width:108px}h2{letter-spacing:-.04em}#bars p{margin:14px 0 4px}#bars div{height:9px}#bars .alt{background:#5a71bb}#bars .base{background:#91a69f}#status{font-weight:600}#box{overflow:auto}code{overflow-wrap:anywhere}td,th{padding:10px 6px;white-space:nowrap}button{padding:6px 10px;font-size:14px}article{scroll-margin-top:12px}#rule{color:#4f635e}#bars section{gap:4px}#list{font-size:15px}
+</style>
+<small>RESEARCH LAB · 02 / AXIOM 2.7</small>
+<h1>Which equation<br>travels further?</h1>
+<p>Adaptive tries six equation shapes. It learns which one predicts the next training point best, then faces the same higher inputs as Search.</p>
+<div id=strip aria-live=polite>Loading study…</div>
+<p>Two fits passed. The pump fit was effectively tied with linear regression. On all six ribbed heat transfer series, Adaptive increased error.</p>
+<article id=focus>
+<section><label for=series>Explore a series</label><select id=series></select></section>
+<h2 id=title></h2>
+<small>MEAN ABSOLUTE PERCENTAGE ERROR · LOWER IS BETTER</small>
+<div id=bars></div><p id=status></p><p id=note></p>
+<details open><summary>Selected model</summary><p id=eq></p><code id=tokens></code></details>
+<details><summary>Training comparisons</summary><table id=choices></table></details>
+<details><summary>Held-out predictions</summary><table id=points></table></details>
+</article>
+<h2>All 17 series</h2><p>Select any row to inspect the result. Invalid predictions are shown for diagnosis and cannot earn credit.</p>
+<div id=box><table id=list></table></div>
+<p id=rule>Qualification requires lower mean error than both valid baselines, physically valid predictions and no point above 5% error. Complexity reduces passing credit. The public holdouts are known, so these results cannot prove discovery. No testnet weights changed.</p>
+<section><a href="/research.html">Previous study</a><a href="https://github.com/jj199-lab/axiom/blob/main/ADAPTIVE.md">Methods and limits</a><a download href="/adaptive27.json">Results JSON ↓</a></section>
+<script>
+const el=id=>document.getElementById(id),menu=el('series'),pct=x=>(100*x).toFixed(5)+'%';
+const features={'a':'a','1 a /':'1/a','a a *':'a²','1 a a * /':'1/a²','a 1 a + /':'a/(1+a)','a a * 1 a a * + /':'a²/(1+a²)'};
+fetch('/adaptive27.json').then(r=>r.json()).then(rows=>{
+ rows.forEach((r,i)=>menu.add(new Option(r.series,i)));
+ const both=rows.filter(r=>r.valid&&r.search_valid);
+ el('strip').innerHTML='<span><b>'+rows.filter(r=>r.qualified).length+' / 17</b>Adaptive qualified</span><span><b>0 / 17</b>Search qualified</span><span><b>'+both.filter(r=>r.mape<r.search-1e-12).length+' / '+both.length+'</b>Adaptive lower error when both valid</span>';
+ menu.onchange=()=>{
+ const r=rows[menu.value],c=r.choices[0],vals=[r.mape,r.search,...r.baselines];
+ el('title').textContent=r.series==='pump'?'Pump flow → total head':r.series.startsWith('VLE')?'Liquid → vapor mole fraction':'Reynolds number → '+(r.series.startsWith('Nu')?'Nusselt number':'friction factor');
+ el('bars').innerHTML=vals.map((v,i)=>'<section><p>'+['Adaptive','Search','Linear','Power law'][i]+((i===0&&!r.valid||i===1&&!r.search_valid||i>1&&!r.baseline_valid[i-2])?' · invalid':'')+'</p><b>'+pct(v)+'</b></section><div class="'+['','alt','base','base'][i]+'" style="width:'+100*v/Math.max(...vals)+'%"></div>').join('');
+ el('status').textContent=r.reason+' · Worst Adaptive error '+pct(r.worst);
+ el('note').textContent=r.series==='pump'?'Rounded linear coefficients reduced mean error by only 0.00013 percentage points. This is a numerical near-tie.':'Credit after complexity penalty · '+r.credit.toFixed(2)+' / 100';
+ el('eq').textContent='Feature '+features[c.feature]+' with a = input / '+r.scale[0]+'. Multiply the postfix result by '+r.scale[1]+'.';
+ el('tokens').textContent=c.tokens.join(' ');
+ el('choices').innerHTML='<tr><th>Eligible feature<th>Next-point error</tr>'+r.choices.map(x=>'<tr><td>'+features[x.feature]+'<td>'+pct(x.validation)+'</tr>').join('');
+ el('points').innerHTML='<tr><th>Input<th>Observed<th>Adaptive</tr>'+r.held.map(([x,y],i)=>'<tr><td>'+x+'<td>'+y+'<td>'+Number(r.predictions[i].toPrecision(6))+'</tr>').join('');
+ };
+ menu.value=rows.findIndex(r=>r.series==='friction-smooth');menu.onchange();
+ el('list').innerHTML='<tr><th>Series<th>Search<th>Adaptive<th>Result</tr>'+rows.map((r,i)=>'<tr><td><button value="'+i+'">'+r.series+'</button><td>'+pct(r.search)+'<td>'+pct(r.mape)+'<td>'+r.reason+'</tr>').join('');
+ el('list').onclick=e=>{if(e.target.tagName==='BUTTON'){menu.value=e.target.value;menu.onchange();el('focus').scrollIntoView()}};
+}).catch(()=>el('strip').textContent='Study unavailable. Please reload.');
+</script></html>
