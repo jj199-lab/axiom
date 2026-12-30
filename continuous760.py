@@ -86,6 +86,29 @@ def command(log, p):
     return cmd+['--yes']
 
 
+def audit_allocation(report, plan, before, after):
+    """Rebuild the vector independently of operator760.plan after report verification."""
+    guard(before['hotkeys'] == after['hotkeys'] and
+          before['activity_cutoff'] == after['activity_cutoff'],
+          'Roster or cutoff changed during round')
+    scores = report['results']
+    ids = report['manifest']['network']['uids']
+    guard(report['commit'] == plan['commit'] and scores['unallocated'] == 0,
+          'Report commitment or budget mismatch')
+    expected = {}
+    for name, row in scores['board'].items():
+        weight = row['share']
+        guard(type(weight) in (float, int) and 0 <= weight <= 1, 'Invalid share')
+        if weight == 0:
+            continue
+        uid = ids['formula' if name == 'search' else name]
+        guard(type(uid) is int and 0 < uid < len(after['hotkeys']) and
+              uid not in expected and row['qualified'] > 0, 'Ineligible recipient')
+        expected[uid] = weight
+    guard(expected and sorted(expected.items()) ==
+          list(zip(plan['uids'], plan['weights'], strict=True)), 'Allocation mismatch')
+
+
 def submit(folder, cmd, p):
     # Persist intent before signing. A crash or ambiguous response blocks further sends.
     path=folder/'pending.json'
@@ -143,12 +166,14 @@ def tick(folder, live=False, once=False, peers=()):
             guard(fresh['block']>s['block'] and fresh['last_update']==s['last_update'],
                   'Chain stalled or concurrent submission')
             p=op.plan(report,fresh,graph)
+            audit_allocation(report,p,g,graph)
             cmd=command(log,p)
             status.update(phase='preview complete',preview_at=int(time.time()),
                           round_id=p['commit'],external=log['external_coldkeys'],
                           qualified={k:v['qualified'] for k,v in log['board'].items()})
             if live:
                 guard(due(fresh,graph,now,old.get('last_send',0)), 'No longer due')
+                guard(0 <= time.time()-now < 600, 'Round exceeded freshness window')
                 job=submit(folder,cmd,p)
                 status.update(phase='submitted',last_send=job['started'],submitted_tx=job['tx'])
     status['next_block_estimate']=status['last_update']+min(1800,g['activity_cutoff']//2)

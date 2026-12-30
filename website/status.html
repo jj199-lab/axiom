@@ -6,24 +6,39 @@
 <header><a href="/"><img alt="" src="/axiom.svg">AXIOM</a><small>TESTNET / 760</small></header>
 <h1>Validator status</h1>
 <p id="message" role="status">Checking for a recent observation…</p><dl id="metrics"></dl>
+<section aria-labelledby="safety"><h2 id="safety">Security &amp; incidents</h2>
+<p id="signal" role="status">Waiting for testnet telemetry.</p>
+<p>Checks cover validator activity, permit, pending commitments and time to inactivity. This feed cannot detect wallet compromise or establish mainnet health.</p>
+<a href="https://github.com/jj199-lab/axiom/security">Report a security concern</a></section>
 <footer><p>Operator snapshots every 15 minutes when reporting is enabled. After 30 minutes the reading is stale. Active means the chain marked the validator active at that block. Registration alone does not show who answered a round.</p>
 <p>Qualification counts show tasks passed by each respondent in the last local run, sorted lowest first. The next round block is an estimate. The 24-hour sample count excludes gaps and does not measure continuous uptime.</p>
 <a href="https://github.com/jj199-lab/axiom/blob/main/CONTINUITY.md">Verify from the testnet ↗</a></footer>
 <script>
 const note=document.querySelector('#message'), grid=document.querySelector('#metrics');
+const signal=document.querySelector('#signal');
+function assessment(d,age){
+ if(age>1800)return 'Monitoring gap · snapshot older than 30 minutes';
+ if(typeof d.active!=='boolean'||typeof d.permit!=='boolean'||!Number.isInteger(d.remaining)||!Number.isInteger(d.pending)||d.pending<0)throw Error();
+ if(!d.permit)return 'Action required · validator permit missing';
+ if(!d.active)return 'Action required · validator inactive';
+ if(d.remaining<1500)return 'Warning · approaching inactivity cutoff';
+ if(d.pending)return 'Watching · commitment pending reveal';
+ return 'No activity or permit warning at last check';
+}
 async function update(){
  try{
  const r=await fetch('https://raw.githubusercontent.com/jj199-lab/axiom/validator-status/health760.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});
  if(!r.ok)throw Error();
  const d=await r.json(),age=Date.now()/1000-d.checked;
- if(!Number.isFinite(age)||age< -60||!Number.isInteger(d.block))throw Error();
+ if(!Number.isFinite(d.checked)||!Number.isFinite(age)||age< -60||!Number.isInteger(d.block))throw Error();
  const stale=age>1800;
+ signal.textContent=assessment(d,age);
  note.textContent=(stale?'Stale snapshot · current state unknown':'Last observation')+' · '+new Date(d.checked*1000).toUTCString();
  note.style.color=stale?'#ffd79d':'#7af0c4';
  const rows={'Validator at snapshot':d.active?'Active':'Inactive','Permit':d.permit?'Granted':'Missing','Finalized block':d.block,'Last weight update':d.last_update,'Blocks to cutoff':Math.max(0,d.remaining),'Registered UIDs':d.registered,'Pending commits':d.pending,'Worker mode':d.mode,'Cycle':d.phase,'Estimated next block':d.next_block_estimate,'External owners in run':d.external,'Tasks passed / 8':d.qualified?.join(' · '),'Last verified transaction':d.verified_tx,'Active samples / 24 h':d.samples.filter(x=>x[1]).length+' of '+d.samples.length};
  grid.replaceChildren();
  for(const [k,v] of Object.entries(rows)){let box=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v??'Unknown';box.append(a,b);grid.append(box)}
- }catch{grid.replaceChildren();note.style.color='#ffd79d';note.textContent='No verified recent feed available. Current validator state is unknown.'}
+ }catch{signal.textContent="Monitoring gap · current status unknown";grid.replaceChildren();note.style.color='#ffd79d';note.textContent='No verified recent feed available. Current validator state is unknown.'}
 }
 update();setInterval(update,60000)
 </script></html>

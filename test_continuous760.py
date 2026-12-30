@@ -26,6 +26,9 @@ class Continuous(unittest.TestCase):
         self.op=Mock()
         self.op.cycle.return_value=self.log
         self.op.plan.return_value=self.p
+        self.op.bundle.return_value=dict(commit='abc',
+            manifest={'network':{'uids':{'formula':1}}},
+            results={'unallocated':0,'board':{'search':{'qualified':8,'share':1.0}}})
         self.monitor=Mock()
         contexts=[patch.dict(sys.modules,{'operator760':self.op,'monitor760':self.monitor}),
                   patch.object(c.subprocess,'run'),patch.object(c.time,'time',return_value=200000)]
@@ -55,6 +58,29 @@ class Continuous(unittest.TestCase):
             self.assertEqual(c.tick(self.root,True)['phase'],'waiting')
         self.assertEqual(self.run_cli.call_count,2)
         self.assertEqual(self.run_cli.call_args.args[0][-1],'--yes')
+
+    def test_wrong_recipient_or_share(self):
+        self.op.bundle.return_value['results']['board']['search']['share']=0.5
+        self.monitor.observe.side_effect=[self.snap(9000000,8998200),self.snap(9000012,8998200)]
+        with self.assertRaisesRegex(ValueError,'Allocation mismatch'):
+            c.tick(self.root,True)
+        self.run_cli.assert_not_called()
+        self.assertFalse((self.root/'pending.json').exists())
+
+    def test_changed_roster(self):
+        fresh=self.snap(9000012,8998200)
+        fresh[1]['hotkeys']=[c.OWNER,'replacement']
+        self.monitor.observe.side_effect=[self.snap(9000000,8998200),fresh]
+        with self.assertRaisesRegex(ValueError,'Roster'):
+            c.tick(self.root,True)
+        self.run_cli.assert_not_called()
+
+    def test_expired_round(self):
+        self.monitor.observe.side_effect=[self.snap(9000000,8998200),self.snap(9000012,8998200)]
+        with patch.object(c.time,'time',side_effect=[200000,200599,200600]):
+            with self.assertRaisesRegex(ValueError,'freshness'):
+                c.tick(self.root,True)
+        self.run_cli.assert_not_called()
 
     def test_preview(self):
         self.monitor.observe.side_effect=[self.snap(9000000,8998200),self.snap(9000012,8998200)]

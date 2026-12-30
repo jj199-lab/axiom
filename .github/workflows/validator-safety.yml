@@ -1,0 +1,17 @@
+name: Validator safety
+on:
+  pull_request:
+  push:
+    branches: [main, validator-safety-760]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_continuous760
+      - run: node test_status760.cjs
