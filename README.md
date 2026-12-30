@@ -9,6 +9,14 @@ Can an equation fitted at low flow predict high-flow losses? AXIOM compares comp
 
 [Validator 3.1 setup](CONTINUITY.md) · [Testnet status](https://axiom-760.vercel.app/status.html)
 
+## Review a pump curve in two minutes
+
+[Open Pump review](https://axiom-760.vercel.app/pump.html) and save the audit JSON. Recalculate it independently with Python 3.10+ using `python verify_pump.py pump-example.json`. The checked-in example uses the [nine published pump readings](BENCHMARKS.md). On the three highest flows, the fixed squared-flow fit averaged 0.364% absolute error, linear 0.461% and power 1.394%. This retrospective example was selected after seeing the data. It is separate from the registered competition and the original 17-series study.
+
+For a private review use **Use my readings**, enter lower flows and reserve the highest third of flow levels. Include your current model’s predictions on every higher flow if available. Record the displayed digest with an independent custodian before obtaining high-flow measurements. Run `python verify_pump.py axiom-pump.json RECORDED_DIGEST`. The digest checks consistency. Independent custody establishes timing and data provenance. Never post confidential reports. For offline use serve the website directory on localhost with `python -m http.server 8845 --bind 127.0.0.1 --directory website` and open /pump.html.
+
+Run `python integrity_study.py` to reproduce the [80-scenario incentive check and commercial assumptions](PITCH.md#decision-evidence).
+
 ## Replay
 
 From the repository root on Linux or WSL with Python 3.12 installed, run
