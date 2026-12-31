@@ -40,6 +40,8 @@ An interrupted send leaves pending.json. Stop the worker and inspect the saved r
 
 ## Optional public reporting
 
-In another terminal with the same checkout and Python environment run `python statusfeed760.py` to inspect the exact fields locally. To publish those fields to the public validator-status branch every 15 minutes with your signed-in GitHub CLI, run `python statusfeed760.py --publish`. Stop with Ctrl+C. Reporting is separate from signing and must be restarted separately. It only sends the selected metrics and sample history. Do not give a hosted validator a GitHub token for this feature.
+[Scheduled observations](https://github.com/jj199-lab/axiom/actions/workflows/observe760.yml) run at minutes 07, 22, 37 and 52 UTC. To retry, use Run workflow on main. The read-only job queries the metagraph and pending commitments at one finalized block, checks the original registration and owner, and passes a public summary to a separate publishing job. Only that job receives repository write access through the temporary Actions token. No Azure login, wallet or laptop is required.
 
-[Status page](https://axiom-760.vercel.app/status.html) shows operator-reported data. After 30 minutes a reading is stale. Missing observations never count as uptime. Chain activity differs from service reachability. Public reporting does not publish full round evidence or private network details.
+If a check fails or the block fails to advance, the previous observation stays in place. Inspect the Actions logs before restarting the validator. For local worker information use `python statusfeed760.py` on the operator host. Leave the legacy `--publish` loop off to avoid competing writers.
+
+[Status page](https://axiom-760.vercel.app/status.html) shows public testnet observations. After 30 minutes a reading is stale. Missing observations never count as uptime. Chain activity differs from service reachability. Public reporting does not publish full round evidence or private network details.
