@@ -1,0 +1,54 @@
+name: AXIOM testnet observation
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['observe760.py', '.github/workflows/observe760.yml']
+permissions:
+  contents: read
+concurrency:
+  group: observe760
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest test_observe760
+      - run: python -m pip install -r requirements.txt
+      - run: python observe760.py > observation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: observation
+          path: observation.json
+          retention-days: 1
+  publish:
+    needs: observe
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: validator-status
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: observation
+      - name: Publish advancing observations only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          jq -e -s '.[0] as $old | .[1] | select(.block > $old.block and .checked > $old.checked) | .samples = ([$old.samples[] | select(.[0] > (now - 86400))] + [[.checked,.active]] | .[-96:])' health760.json observation.json > next.json
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/health760.json" -f branch=validator-status -f message="Testnet 760 observation [skip ci]" -f sha="$(git rev-parse HEAD:health760.json)" -f content="$(base64 -w0 next.json)" --silent
