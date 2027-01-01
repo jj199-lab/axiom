@@ -1,13 +1,13 @@
 {
-  "checked": 1798793827,
-  "block": 8787458,
-  "last_update": 8787418,
+  "checked": 1798823815,
+  "block": 8789957,
+  "last_update": 8789231,
   "active": true,
   "permit": true,
   "registered": 5,
-  "remaining": 4960,
+  "remaining": 4274,
   "validator_uid": 0,
-  "pending": 1,
+  "pending": 0,
   "source": "testnet-rpc",
   "samples": [
     [
@@ -24,6 +24,10 @@
     ],
     [
       1798793827,
+      true
+    ],
+    [
+      1798823815,
       true
     ]
   ]
